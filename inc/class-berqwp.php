@@ -1,0 +1,160 @@
+<?php
+if (!defined('ABSPATH')) exit;
+
+if (!class_exists('berqWP')) {
+	class berqWP
+	{
+
+		function __construct()
+		{
+			if (!is_admin()) {
+				add_action('wp_head', [$this, 'optifer_css']);
+			}
+
+			require_once optifer_PATH . '/api/register_apis.php';
+
+			add_action('admin_menu', [$this, 'register_menu']);
+			add_action('init', [$this, 'berq_post_types'], 20);
+			add_action('admin_notices', [$this, 'notices']);
+
+			if (get_option('berqwp_disable_emojis') == 1) {
+				add_action('init', [$this, 'disable_emoji']);
+			}
+			
+			add_filter('plugin_action_links_berqwp-lite/berqwp-lite.php', [$this, 'plugin_settings_links']);
+		}
+
+		function notices() {
+			if (berq_is_localhost()) {
+				?>
+                <div class="notice notice-error">
+                    <p><b>Localhost Detected:</b> BerqWP doesn't operate in a localhost environment.</p>
+                </div>
+                <?php
+			}
+
+			$conflicting_plugins = array(
+				'autoptimize/autoptimize.php',                       // Autoptimize
+				'wp-super-cache/wp-cache.php',                       // WP Super Cache
+				'w3-total-cache/w3-total-cache.php',                 // W3 Total Cache
+				'wp-fastest-cache/wpFastestCache.php',               // WP Fastest Cache
+				'litespeed-cache/litespeed-cache.php',               // LiteSpeed Cache
+				'cache-enabler/cache-enabler.php',                   // Cache Enabler
+				'hummingbird-performance/wp-hummingbird.php',        // Hummingbird – Speed up, Cache, Optimize Your CSS and JS
+				'sg-cachepress/sg-cachepress.php',                   // SiteGround Optimizer (for those hosted on SiteGround)
+				'wp-rocket/wp-rocket.php',                           // WP Rocket
+				'breeze/breeze.php',                                 // Breeze (Cloudways)
+				'comet-cache/comet-cache.php',                       // Comet Cache
+				'hyper-cache/plugin.php',                            // Hyper Cache
+				'simple-cache/simple-cache.php',                     // Simple Cache
+				'wp-optimize/wp-optimize.php',                       // WP-Optimize
+				'swift-performance-lite/performance.php',            // Swift Performance Lite
+				'nitropack/nitropack.php'                            // NitroPack
+				// Add more plugins to the list as needed
+			);
+			
+
+			foreach ($conflicting_plugins as $plugin) {
+				if (is_plugin_active($plugin)) {
+					echo '<div class="notice notice-error">';
+					echo '<p><strong>BerqWP Conflict Alert:</strong> Please deactivate the ' . $plugin . ' to ensure BerqWP functions properly.</p>';
+					echo '</div>';
+				}
+			}
+		}
+
+		function berq_post_types() {
+			 // Get post type names
+			 $post_type_names = get_post_types(array('public' => true), 'names');
+			 unset($post_type_names['attachment']);
+    
+			 // Save the names in a WordPress option
+			 update_option('berqwp_post_type_names', $post_type_names);
+		}
+
+		function plugin_settings_links($links) {
+			$mylinks = array(
+				'<a href="' . admin_url( 'admin.php?page=berqwp' ) . '">Settings</a>',
+			);
+			return array_merge( $links, $mylinks );
+		}
+
+		// Disable emoji functionality
+		function disable_emoji()
+		{
+			// Remove emoji-related actions and filters
+			remove_action('wp_head', 'print_emoji_detection_script', 7);
+			remove_action('admin_print_scripts', 'print_emoji_detection_script');
+			remove_action('wp_print_styles', 'print_emoji_styles');
+			remove_action('admin_print_styles', 'print_emoji_styles');
+			remove_filter('the_content_feed', 'wp_staticize_emoji');
+			remove_filter('comment_text_rss', 'wp_staticize_emoji');
+			remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
+
+			// Remove emoji-related TinyMCE plugins
+			add_filter('tiny_mce_plugins', [$this, 'disable_emoji_tinymce']);
+		}
+
+		// Filter function to disable emoji-related TinyMCE plugins
+		function disable_emoji_tinymce($plugins)
+		{
+			if (is_array($plugins)) {
+				return array_diff($plugins, array('wpemoji'));
+			} else {
+				return array();
+			}
+		}
+
+		function get_media_ids(WP_REST_Request $request)
+		{
+			require_once optifer_PATH . 'api/get_media_ids.php';
+		}
+
+		function optimize_images(WP_REST_Request $request)
+		{
+			require_once optifer_PATH . 'api/optimize_images.php';
+		}
+
+
+		function delete_images(WP_REST_Request $request)
+		{
+			require_once optifer_PATH . 'api/delete_images.php';
+		}
+		
+		function clear_cache(WP_REST_Request $request)
+		{
+			require_once optifer_PATH . 'api/clear_cache.php';
+		}
+
+		function warmup_cache(WP_REST_Request $request)
+		{
+			require_once optifer_PATH . 'api/warmup_cache.php';
+		}
+
+		function register_menu()
+		{
+			$svg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+			<path fill-rule="evenodd" clip-rule="evenodd" d="M6.43896 0H17.561C21.1172 0 24 2.88287 24 6.43903V17.561C24 21.1171 21.1172 24 17.561 24H6.43896C2.88281 24 0 21.1171 0 17.561V6.43903C0 2.88287 2.88281 0 6.43896 0ZM15.7888 4.09753L8.59961 12.7534H12.3517L7.02441 20.4878L16.3903 11.0222L12.7814 10.3799L15.7888 4.09753Z" fill="#1F71FF"/>
+			</svg>';
+
+			add_menu_page('BerqWP', 'BerqWP', 'manage_options', 'berqwp', [$this, 'admin_page'], 'data:image/svg+xml;base64,' . base64_encode( $svg ), 10);
+		}
+
+		function admin_page()
+		{
+			require_once optifer_PATH . 'admin/admin-page.php';
+		}
+
+
+		function optifer_css()
+		{
+			if (is_user_logged_in() && get_option('berqwp_enable_cache_for_loggedin') == 0) {
+				return;
+			}
+			require_once optifer_PATH . 'inc/optifer_css.php';
+		}
+
+
+	}
+	$berqWP = new berqWP();
+}
