@@ -3,8 +3,16 @@
         let search = $('#search_query');
         let results = $('.sp-search-results');
         let timeout;
+
+        $(document).keydown(function(event) {
+            if(event.keyCode == 191) {
+                search.focus();
+                return false;
+            }
+        });
     
         search.on('input', function () {
+            let self = $(this);
             $('.sp-search-results').hide();
             clearTimeout(timeout);
             if (search.val() == '') {
@@ -22,6 +30,7 @@
                         } else {
                             $(response).each(function() {
                                 let post = $(this)[0];
+                               
                                 html = html + `<li class="sp-s-result ${post.post_type}">`;
                                 if (post.post_type == 'page') {
                                     html = html + `<div class="icon" title="Page">
@@ -42,6 +51,14 @@
                                     <img width="100" src="${post.featured_img}">
                                     </a>
                                     </div>`;
+                                } else if (post.post_type == 'tag') {
+                                    html = html + `<div class="icon tag">#</div>`;
+                                } else if (post.post_type == 'user') {
+                                    html = html + `<div class="icon user">
+                                    <a href="${post.user_url}">
+                                    <img width="50" height="50" src="${post.avatar}"></div>
+                                    </a>
+                                    `;
                                 } else {
                                     html = html + `<div class="icon">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" viewBox="0 0 20 20" fill="none">
@@ -50,9 +67,23 @@
                                     </div>`;
                                 }
                                 html = html + `<div class="main-content">`;
-                                html = html + `<a href="${post.guid}" class="link-title">${post.post_title}
-                                ${post.post_type == 'product' ? '('+post.price_html+')' : ''}
-                                </a>`;
+                                if (post.post_type == 'tag') {
+                                    html = html + `<a href="${post.url}" class="link-title">${post.name}
+                                    <span class="count">${post.count}</span>
+                                    </a>`;
+                                } else if (post.post_type == 'user') {
+                                    html = html + `<a href="${post.user_url}" class="link-title">${post.display_name}
+                                    <span class="count">${post.count}</span>
+                                    </a>`;
+                                } else if (post.term_link) {
+                                    html = html + `<a href="${post.term_link}" class="link-title t">${post.cat_name}
+                                    </a>`;
+
+                                } else {
+                                    html = html + `<a href="${post.guid}" class="link-title t">${post.post_title}
+                                    ${post.post_type == 'product' ? '('+post.price_html+')' : ''}
+                                    </a>`;
+                                }
                                 if (post.post_type == 'product') {
                                     html = html + `<div class="excerpt">${post.post_excerpt}</div>`;
                                 }
@@ -60,7 +91,8 @@
                                 html = html + `</li>`;
                             })
                         }
-                        results.html(html);
+                        self.parents().siblings('ul.sp-search-results').html(html);
+                        // results.html(html);
                         $('label.sp-lable').toggleClass('loading');
                     })
                     .fail(function () {
