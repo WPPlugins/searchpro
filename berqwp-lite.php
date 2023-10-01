@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       BerqWP Lite
  * Plugin URI:        https://berqwp.com
- * Description:       Automated Core Web Vitals Solution For WordPress.
- * Version:           1.3
+ * Description:       Automated Core Web Vitals Solution For WordPress. Optimize user experience, SEO and your growth.
+ * Version:           1.3.1
  * Requires at least: 5.4
  * Requires PHP:      7.4
  * Author:            Berqier

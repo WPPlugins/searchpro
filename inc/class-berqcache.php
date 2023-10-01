@@ -347,7 +347,7 @@ if (class_exists('berqWP')) {
             }
 
 
-          
+
             // Attempt to retrieve the cached HTML from the cache directory
             $cache_directory = optifer_cache . '/html/';
 
@@ -579,41 +579,39 @@ if (class_exists('berqWP')) {
             // $supports_webp = strpos($_SERVER['HTTP_ACCEPT'], 'image/webp') !== false;
 
             // If the browser supports WebP, replace image URLs
-            if (true) {
-                $buffer = preg_replace_callback(
-                    '/<img(.*?)src=["\'](.*?)["\'](.*?)>/i',
-                    function ($matches) {
-                        $image_url = $matches[2];
+            $buffer = preg_replace_callback(
+                '/<img(.*?)src=["\'](.*?)["\'](.*?)>/is',
+                function ($matches) {
+                    $image_url = $matches[2];
 
-                        // Replace image URL with WebP version
-                        $webp_url = str_replace(array('.jpg', '.jpeg', '.png'), '.webp', $image_url);
+                    // Replace image URL with WebP version
+                    $webp_url = str_replace(array('.jpg', '.jpeg', '.png'), '.webp', $image_url);
 
-                        // Build the updated image tag
-                        // $updated_image_tag = '<img' . $matches[1] . 'data-src="' . $webp_url . '" src="'.$webp_url.'"' . ' loading="lazy" ' . $matches[3] . '>';
-                        $file_path = str_replace(get_site_url(), ABSPATH, $webp_url);
-                        if (file_exists($file_path) && filesize($file_path) > 0) {
-                            $updated_image_tag = '<img' . $matches[3] . $matches[1] . 'data-src="' . $webp_url . '" src="' . $webp_url . '"' . ' loading="lazy">';
-                        } else {
-                            $updated_image_tag = '<img' . $matches[3] . $matches[1] . 'data-src="' . $image_url . '" src="' . $image_url . '"' . ' loading="lazy">';
-                        }
+                    // Build the updated image tag
+                    // $updated_image_tag = '<img' . $matches[1] . 'data-src="' . $webp_url . '" src="'.$webp_url.'"' . ' loading="lazy" ' . $matches[3] . '>';
+                    $file_path = str_replace(get_site_url(), ABSPATH, $webp_url);
+                    if (file_exists($file_path) && filesize($file_path) > 0) {
+                        $updated_image_tag = '<img' . $matches[3] . $matches[1] . 'data-src="' . $webp_url . '" src="' . $webp_url . '"' . ' loading="lazy">';
+                    } else {
+                        $updated_image_tag = '<img' . $matches[3] . $matches[1] . 'data-src="' . $image_url . '" src="' . $image_url . '"' . ' loading="lazy">';
+                    }
 
-                        return $updated_image_tag;
-                    },
-                    $buffer
-                );
+                    return $updated_image_tag;
+                },
+                $buffer
+            );
 
-                $buffer = preg_replace_callback(
-                    '/(background-image\s*:\s*url\(["\']?)([^"\'\)]+\.jpg|\.jpeg|\.png)(["\']?\))/',
-                    function ($matches) {
-                        $webpUrl = preg_replace('/\.(jpg|jpeg|png)$/', '.webp', $matches[2]);
-                        $file_path = str_replace(get_site_url(), ABSPATH, $webpUrl);
-                        if (file_exists($file_path) && filesize($file_path) > 0) {
-                            return $matches[1] . $webpUrl . $matches[3];
-                        }
-                    },
-                    $buffer
-                );
-            }
+            $buffer = preg_replace_callback(
+                '/(background-image\s*:\s*url\(["\']?)([^"\'\)]+\.jpg|\.jpeg|\.png)(["\']?\))/',
+                function ($matches) {
+                    $webpUrl = preg_replace('/\.(jpg|jpeg|png)$/', '.webp', $matches[2]);
+                    $file_path = str_replace(get_site_url(), ABSPATH, $webpUrl);
+                    if (file_exists($file_path) && filesize($file_path) > 0) {
+                        return $matches[1] . $webpUrl . $matches[3];
+                    }
+                },
+                $buffer
+            );
 
 
 
