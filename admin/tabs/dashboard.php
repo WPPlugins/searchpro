@@ -7,7 +7,7 @@ if (!defined('ABSPATH'))
     <div class="berq-info-box unlock-js-optimization">
         <h3>🚀 Unlock Full Potential with BerqWP Premium!</h3>
         <p>While BerqWP Lite offers fantastic features, our premium version enhances performance even further with <b>JavaScript Optimization</b>. Boost speed, improve SEO, and deliver a seamless user experience.</p>
-        <a href="https://berqwp.com/" target="_blank" class="upgrade-btn">Upgrade Now and Elevate Your Site!</a>
+        <a href="https://berqwp.com/" target="_blank" class="upgrade-btn">Unlock JavaScript Optimization</a>
     </div>
     <div class="berq-info-box before-after-comparision">
         <h3 class="berq-box-title">Google PageSpeed Score Comparison</h3>

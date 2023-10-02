@@ -25,6 +25,13 @@ if (!class_exists('berqWP')) {
 		}
 
 		function notices() {
+			$notice = '<div class="notice notice-info is-dismissible">';
+			$notice .= '<p>';
+			$notice .= '🎉 <b>Loving BerqWP\'s performance? 🚀</b> Show some love and help us grow 👉 - <a href="https://wordpress.org/support/plugin/searchpro/reviews/#new-post" target="_blank">Rate us 5 Stars ⭐️⭐️⭐️⭐️⭐️</a>. Your insights shape our journey.';
+			$notice .= '</p>';
+			$notice .= '</div>';
+			echo $notice;
+			
 			if (berq_is_localhost()) {
 				?>
                 <div class="notice notice-error">

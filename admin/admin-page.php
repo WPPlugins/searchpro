@@ -45,13 +45,13 @@ if (isset($_POST['berqwp_save_nonce'])) {
     } else {
         update_option('berqwp_disable_emojis', 0);
     }
-    
+
     if (isset($_POST['berqwp_lazyload_youtube_embed'])) {
         update_option('berqwp_lazyload_youtube_embed', 1);
     } else {
         update_option('berqwp_lazyload_youtube_embed', 0);
     }
-    
+
     if (isset($_POST['berqwp_javascript_execution_mode'])) {
         $val = (int) sanitize_text_field($_POST['berqwp_javascript_execution_mode']);
         update_option('berqwp_javascript_execution_mode', $val);
@@ -81,19 +81,13 @@ $cached_pages = count($cache_files);
 <link rel="stylesheet" href="<?php echo optifer_URL . '/admin/css/style.css?v=' . BERQWP_VERSION; ?>">
 
 <div class="wrap">
+    <h1 style="display:none">BerqWP</h1>
     <div></div>
-    <div class="berq-optimization-guide">
-        <p class="p2">Boost Your Website's Performance in Just Two Simple Steps!</p>
-        <p class="p3">Step-1: Image optimization</p>
-        <p class="text">Click on the "Image Optimization" tab, then click the "Bulk convert to WebP" button to start the image optimization process. This procedure might take a while, depending on the number of images on your website. If you encounter any errors, please report them on our support page.</p>
-        <p class="p3">Step-2: Cache warmup</p>
-        <p class="text">After image optimization, our "Cache Warmup" feature will start caching pages. This can take 5-10 minutes to begin. Once initiated, a dashboard notice will appear, and the "Cached Pages" count will rise. For quicker results, open a page in incognito mode, and BerqWP will cache it immediately.</p>
-    </div>
     <div class="berqwp-dashbaord">
         <div class="berqwp-header">
             <img src="<?php echo optifer_URL . '/admin/img/logo.png'; ?>" alt="BerqWP Logo">
             <div class="berqwp-header-right">
-            <a href="https://berqwp.com/" target="_blank" class="upgrade-btn">Unlock JavaScript Optimization!</a>
+                <a href="https://berqwp.com/" target="_blank" class="upgrade-btn">Unlock JavaScript Optimization!</a>
                 <a href="#" class="berqwp-upgrade" style="display:none">
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path fill-rule="evenodd" clip-rule="evenodd"
@@ -106,10 +100,21 @@ $cached_pages = count($cache_files);
         </div>
         <div class="berqwp-dashbord-body">
             <div class="berqwp-tabs">
-                <div class="berqwp-tab active" data-tab="dashboard">Dashboard</div>
-                <div class="berqwp-tab" data-tab="cache-management">Cache Management</div>
-                <div class="berqwp-tab" data-tab="image-optimization">Image Optimization</div>
-                <div class="berqwp-tab" data-tab="script-manager">Script Manager</div>
+                <div class="berqwp-tab active" data-tab="dashboard">Dashboard
+                    <p>Flush Cache, Sandbox Mode, Cached Pages</p>
+                </div>
+                <div class="berqwp-tab" data-tab="cache-management">Cache Management
+                    <p>Cache Lifespan, Cache For Loggedin Users</p>
+                </div>
+                <div class="berqwp-tab" data-tab="image-optimization">Image Optimization
+                    <p>WebP Images, Image Resize, LazyLoad</p>
+                </div>
+                <div class="berqwp-tab" data-tab="script-manager">Script Manager
+                    <p>JavaScript Modes, Emojis, YouTube, Fonts</p>
+                </div>
+                <div class="berqwp-tab" data-tab="optimization-guide">Optimization Guide
+                    <p>2-Step Optimization Guide</p>
+                </div>
             </div>
             <div class="berqwp-tab-content">
                 <form action="" method="post">
@@ -119,6 +124,7 @@ $cached_pages = count($cache_files);
                     require_once optifer_PATH . '/admin/tabs/cache-management.php';
                     require_once optifer_PATH . '/admin/tabs/image-optimization.php';
                     require_once optifer_PATH . '/admin/tabs/script-manager.php';
+                    require_once optifer_PATH . '/admin/tabs/optimization-guide.php';
                     ?>
                 </form>
             </div>
@@ -179,47 +185,47 @@ $cached_pages = count($cache_files);
                 }
             });
 
-            <?php 
+            <?php
             $cache_directory = optifer_cache . '/html/';
             $is_home_ready = file_exists($cache_directory . 'berq_cache_html_' . md5('/') . '.html');
             if ($is_home_ready) { ?>
-            $.ajax({
-                method: 'GET',
-                url: 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed',
-                data: {
-                    url: '<?php echo get_site_url(); ?>',
-                    strategy: 'mobile'
-                },
-                success: function (data) {
-                    let mobileSpeedScore = data.lighthouseResult.categories.performance.score * 100;
-                    if (mobileSpeedScore >= 90) {
-                        $('.with-berqwp .berq-speed-score').css('background', `radial-gradient(closest-side, white 79%, transparent 80% 100%), conic-gradient(#2eb91e ${mobileSpeedScore}%, #caffd1 0)`);
-                        $('.with-berqwp .berq-speed-score').css('color', '#2eb91e');
-                    } else if (mobileSpeedScore >= 50) {
-                        $('.with-berqwp .berq-speed-score').css('background', `radial-gradient(closest-side, white 79%, transparent 80%, transparent 100%), conic-gradient(rgb(246 174 76) ${mobileSpeedScore}%, rgb(255 248 202) 0deg)`);
-                        $('.with-berqwp .berq-speed-score').css('color', 'rgb(246 174 76)');
-                    } else if (mobileSpeedScore <= 49) {
-                        $('.with-berqwp .berq-speed-score').css('background', `radial-gradient(closest-side, white 79%, transparent 80%, transparent 100%), conic-gradient(rgb(246 76 76) ${mobileSpeedScore}%, rgb(255 202 202) 0deg)`);
-                        $('.with-berqwp .berq-speed-score').css('color', 'rgb(246 76 76)');
+                $.ajax({
+                    method: 'GET',
+                    url: 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed',
+                    data: {
+                        url: '<?php echo get_site_url(); ?>',
+                        strategy: 'mobile'
+                    },
+                    success: function (data) {
+                        let mobileSpeedScore = data.lighthouseResult.categories.performance.score * 100;
+                        if (mobileSpeedScore >= 90) {
+                            $('.with-berqwp .berq-speed-score').css('background', `radial-gradient(closest-side, white 79%, transparent 80% 100%), conic-gradient(#2eb91e ${mobileSpeedScore}%, #caffd1 0)`);
+                            $('.with-berqwp .berq-speed-score').css('color', '#2eb91e');
+                        } else if (mobileSpeedScore >= 50) {
+                            $('.with-berqwp .berq-speed-score').css('background', `radial-gradient(closest-side, white 79%, transparent 80%, transparent 100%), conic-gradient(rgb(246 174 76) ${mobileSpeedScore}%, rgb(255 248 202) 0deg)`);
+                            $('.with-berqwp .berq-speed-score').css('color', 'rgb(246 174 76)');
+                        } else if (mobileSpeedScore <= 49) {
+                            $('.with-berqwp .berq-speed-score').css('background', `radial-gradient(closest-side, white 79%, transparent 80%, transparent 100%), conic-gradient(rgb(246 76 76) ${mobileSpeedScore}%, rgb(255 202 202) 0deg)`);
+                            $('.with-berqwp .berq-speed-score').css('color', 'rgb(246 76 76)');
+                        }
+                        $('.with-berqwp .berq-speed-score').html(Math.round(mobileSpeedScore) + `<svg width="40" height="40" viewBox="0 0 40 40" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <g clip-path="url(#clip0_405_102)">
+                                                <path
+                                                    d="M29.2683 0H10.7317C4.80475 0 0 4.80475 0 10.7317V29.2683C0 35.1952 4.80475 40 10.7317 40H29.2683C35.1952 40 40 35.1952 40 29.2683V10.7317C40 4.80475 35.1952 0 29.2683 0Z"
+                                                    fill="#1F71FF" />
+                                                <path
+                                                    d="M14.3327 21.2558L26.3146 6.82928L21.3023 17.3L27.3171 18.3704L11.7073 34.1464L20.5862 21.2558H14.3327Z"
+                                                    fill="white" />
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_405_102">
+                                                    <rect width="40" height="40" fill="white" />
+                                                </clipPath>
+                                            </defs>
+                                        </svg>`);
                     }
-                    $('.with-berqwp .berq-speed-score').html(Math.round(mobileSpeedScore) + `<svg width="40" height="40" viewBox="0 0 40 40" fill="none"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <g clip-path="url(#clip0_405_102)">
-                                            <path
-                                                d="M29.2683 0H10.7317C4.80475 0 0 4.80475 0 10.7317V29.2683C0 35.1952 4.80475 40 10.7317 40H29.2683C35.1952 40 40 35.1952 40 29.2683V10.7317C40 4.80475 35.1952 0 29.2683 0Z"
-                                                fill="#1F71FF" />
-                                            <path
-                                                d="M14.3327 21.2558L26.3146 6.82928L21.3023 17.3L27.3171 18.3704L11.7073 34.1464L20.5862 21.2558H14.3327Z"
-                                                fill="white" />
-                                        </g>
-                                        <defs>
-                                            <clipPath id="clip0_405_102">
-                                                <rect width="40" height="40" fill="white" />
-                                            </clipPath>
-                                        </defs>
-                                    </svg>`);
-                }
-            });
+                });
             <?php } ?>
 
             $.ajax({

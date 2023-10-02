@@ -613,7 +613,8 @@ if (class_exists('berqWP')) {
                 $buffer
             );
 
-
+             // important webp bg images
+             $buffer = str_replace('.webp");', '.webp")!important;', $buffer);
 
             // Lazyload YouTube embeds
             if (get_option('berqwp_lazyload_youtube_embed') == 1) {
