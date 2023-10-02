@@ -587,6 +587,11 @@ if (class_exists('berqWP')) {
                     // Replace image URL with WebP version
                     $webp_url = str_replace(array('.jpg', '.jpeg', '.png'), '.webp', $image_url);
 
+                    // Fix relative image url
+                    if (!str_contains($webp_url, get_site_url()) && strpos($webp_url, '/') === 0) {
+                        $webp_url = get_site_url() . $webp_url;
+                    }
+
                     // Build the updated image tag
                     // $updated_image_tag = '<img' . $matches[1] . 'data-src="' . $webp_url . '" src="'.$webp_url.'"' . ' loading="lazy" ' . $matches[3] . '>';
                     $file_path = str_replace(get_site_url(), ABSPATH, $webp_url);
@@ -602,19 +607,28 @@ if (class_exists('berqWP')) {
             );
 
             $buffer = preg_replace_callback(
-                '/(background-image\s*:\s*url\(["\']?)([^"\'\)]+\.jpg|\.jpeg|\.png)(["\']?\))/',
+                '/background(?:-image)?\s*:\s*url\(["\']?(\/[^"\'\)]+\.(?:jpg|jpeg|png)|[^"\'\)]+\.(?:jpg|jpeg|png))["\']?\)/i',
                 function ($matches) {
-                    $webpUrl = preg_replace('/\.(jpg|jpeg|png)$/', '.webp', $matches[2]);
+                    $webpUrl = preg_replace('/\.(jpg|jpeg|png)$/', '.webp', $matches[1]); // Adjusted index to $matches[1]
+    
+                    // Fix relative bg image url
+                    if (!str_contains($webpUrl, get_site_url()) && strpos($webpUrl, '/') === 0) {
+                        $webpUrl = get_site_url() . $webpUrl;
+                    }
+
                     $file_path = str_replace(get_site_url(), ABSPATH, $webpUrl);
                     if (file_exists($file_path) && filesize($file_path) > 0) {
-                        return $matches[1] . $webpUrl . $matches[3];
+                        return 'background-image: url("' . $webpUrl . '")'; // Adjusted return string
                     }
+
+                    return $matches[0]; // Return the original string if the conditions aren't met
                 },
                 $buffer
             );
 
-             // important webp bg images
-             $buffer = str_replace('.webp");', '.webp")!important;', $buffer);
+
+            // important webp bg images
+            $buffer = str_replace('.webp");', '.webp")!important;', $buffer);
 
             // Lazyload YouTube embeds
             if (get_option('berqwp_lazyload_youtube_embed') == 1) {
