@@ -304,9 +304,9 @@ if (class_exists('berqWP')) {
             }
         }
 
-        function get_LCP_details($url)
+        function get_LCP_details($url, $device = 'mobile')
         {
-            $google_pagespeed_api_url = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=$url&strategy=mobile";
+            $google_pagespeed_api_url = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=$url&strategy=$device ";
 
             // Send a GET request to the Google PageSpeed Insights API
             $response = wp_remote_get($google_pagespeed_api_url, array('timeout' => 30));
@@ -479,17 +479,8 @@ if (class_exists('berqWP')) {
             }
         }
 
-
-        function berq_cache_capture_html($buffer)
+        function generate_lcp_preload_url($buffer, $LCP)
         {
-
-            $pattern = '/<!--(.*?)-->/s';
-            $buffer = preg_replace($pattern, '', $buffer);
-
-
-            $slug = explode('?creating_cache', $_SERVER['REQUEST_URI'])[0];
-            $preload = '';
-            $LCP = $this->get_LCP_details(get_site_url() . $slug);
 
             if (!empty($LCP['selector'])) {
                 $res = select_elements($LCP['selector'], $buffer);
@@ -526,9 +517,62 @@ if (class_exists('berqWP')) {
                 }
 
                 if (isset($image_src)) {
-                    $preload = '<!-- LCP Preloading Addedy By BerqWP --><link data-berqwp rel="preload" as="image" href="' . $image_src . '" fetchpriority="high">';
+                    // $preload = '<!-- LCP Preloading Addedy By BerqWP --><link data-berqwp rel="preload" as="image" href="' . $image_src . '" fetchpriority="high">';
+                    return $image_src;
                 }
             }
+
+        }
+
+
+        function berq_cache_capture_html($buffer)
+        {
+
+            $pattern = '/<!--(.*?)-->/s';
+            $buffer = preg_replace($pattern, '', $buffer);
+
+
+            $slug = explode('?creating_cache', $_SERVER['REQUEST_URI'])[0];
+            $preload = '';
+            $lcp_elements = [];
+
+            $LCP = $this->get_LCP_details(get_site_url() . $slug, 'mobile');
+            $lcp_img_url_mobile = $this->generate_lcp_preload_url($buffer, $LCP);
+
+            if (!empty($lcp_img_url_mobile)) {
+                $lcp_elements['mobile'] = $lcp_img_url_mobile;
+            }
+
+            $LCP = $this->get_LCP_details(get_site_url() . $slug, 'desktop');
+            $lcp_img_url_desktop = $this->generate_lcp_preload_url($buffer, $LCP);
+
+            if (!empty($lcp_img_url_desktop)) {
+                $lcp_elements['desktop'] = $lcp_img_url_desktop;
+            }
+
+            $preload = "<script data-berqwp async>
+            let lcp_ele = " . json_encode($lcp_elements) . ";
+
+            let linkElem = document.createElement('link');
+            linkElem.setAttribute('data-berqwp', '');
+            linkElem.setAttribute('rel', 'preload');
+            linkElem.setAttribute('as', 'image');
+            linkElem.setAttribute('fetchpriority', 'high');
+            
+            if (window.screen.width <= 999) {
+                if (lcp_ele.mobile) {
+                    linkElem.setAttribute('href', lcp_ele.mobile);
+                    document.head.prepend(linkElem);
+                }
+            } else {
+                if (lcp_ele.desktop) {
+                    linkElem.setAttribute('href', lcp_ele.desktop);
+                    document.head.prepend(linkElem);
+                }
+            }
+            </script>";
+
+
 
 
 
