@@ -309,7 +309,7 @@ if (class_exists('berqWP')) {
             $google_pagespeed_api_url = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=$url&strategy=$device ";
 
             // Send a GET request to the Google PageSpeed Insights API
-            $response = wp_remote_get($google_pagespeed_api_url, array('timeout' => 30));
+            $response = wp_remote_get($google_pagespeed_api_url, array('timeout' => 60));
 
             if (is_wp_error($response)) {
                 return 'Error: ' . $response->get_error_message();
@@ -550,6 +550,8 @@ if (class_exists('berqWP')) {
                 $lcp_elements['desktop'] = $lcp_img_url_desktop;
             }
 
+            define( 'berq_lcp_elements', $lcp_elements );
+
             $preload = "<script data-berqwp async>
             let lcp_ele = " . json_encode($lcp_elements) . ";
 
@@ -639,10 +641,64 @@ if (class_exists('berqWP')) {
                     // Build the updated image tag
                     // $updated_image_tag = '<img' . $matches[1] . 'data-src="' . $webp_url . '" src="'.$webp_url.'"' . ' loading="lazy" ' . $matches[3] . '>';
                     $file_path = str_replace(get_site_url(), ABSPATH, $webp_url);
+					$lazy_tag = '';
+					if (get_option('berqwp_image_lazyloading')) {
+                        $lcp_elements = berq_lcp_elements;
+
+                        if ($lcp_elements['mobile'] == $webp_url || $lcp_elements['desktop'] == $webp_url) {
+                            $lazy_tag = 'loading="eager"';
+                        } else {
+                            $lazy_tag = 'loading="lazy"';
+                        }
+					}
+
+                    $thumbnail_width = get_option('thumbnail_size_w');
+                    $thumbnail_height = get_option('thumbnail_size_h');
+
                     if (file_exists($file_path) && filesize($file_path) > 0) {
-                        $updated_image_tag = '<img' . $matches[3] . $matches[1] . 'data-src="' . $webp_url . '" src="' . $webp_url . '"' . ' loading="lazy">';
+                        $thumb_url = str_replace('.webp', '-'.$thumbnail_width.'x'.$thumbnail_height.'.webp', $webp_url);
+                        $thumb_path = str_replace(get_site_url(), ABSPATH, $thumb_url);
+                        
+                        $img_srcs = $lazy_tag == 'loading="lazy"' ? '' : $webp_url;
+
+                        if (file_exists($thumb_path) && filesize($thumb_path) > 0) {
+                            $img_srcs = $lazy_tag == 'loading="lazy"' ? $thumb_url : $webp_url;
+
+                        } else {
+
+                            if (strpos($image_url, '.png') !== false) {
+                                $thumb_url = str_replace('.webp', '-'.$thumbnail_width.'x'.$thumbnail_height.'.png', $webp_url);
+                                $thumb_path = str_replace(get_site_url(), ABSPATH, $thumb_url);
+
+                                if (file_exists($thumb_path) && filesize($thumb_path) > 0) {
+                                    $img_srcs = $lazy_tag == 'loading="lazy"' ? $thumb_url : $webp_url;
+                                }
+                            }
+
+                            if (strpos($image_url, '.jpg') !== false) {
+                                $thumb_url = str_replace('.webp', '-'.$thumbnail_width.'x'.$thumbnail_height.'.jpg', $webp_url);
+                                $thumb_path = str_replace(get_site_url(), ABSPATH, $thumb_url);
+
+                                if (file_exists($thumb_path) && filesize($thumb_path) > 0) {
+                                    $img_srcs = $lazy_tag == 'loading="lazy"' ? $thumb_url : $webp_url;
+                                }
+                            }
+
+                            if (strpos($image_url, '.jpeg') !== false) {
+                                $thumb_url = str_replace('.webp', '-'.$thumbnail_width.'x'.$thumbnail_height.'.jpeg', $webp_url);
+                                $thumb_path = str_replace(get_site_url(), ABSPATH, $thumb_url);
+
+                                if (file_exists($thumb_path) && filesize($thumb_path) > 0) {
+                                    $img_srcs = $lazy_tag == 'loading="lazy"' ? $thumb_url : $webp_url;
+                                }
+                            }
+                        }
+                        
+
+
+                        $updated_image_tag = '<img' . $matches[3] . $matches[1] . 'data-src="' . $webp_url . '" src="' . $img_srcs . '"' . ' '.$lazy_tag.'>';
                     } else {
-                        $updated_image_tag = '<img' . $matches[3] . $matches[1] . 'data-src="' . $image_url . '" src="' . $image_url . '"' . ' loading="lazy">';
+                        $updated_image_tag = '<img' . $matches[3] . $matches[1] . 'data-src="' . $image_url . '" src="' . $image_url . '"' . ' '.$lazy_tag.'>';
                     }
 
                     return $updated_image_tag;
@@ -706,10 +762,20 @@ if (class_exists('berqWP')) {
 
             $script = "
             <script defer>
+                var comment = document.createComment(' This website is optimized using the BerqWP plugin. ');
+                document.documentElement.insertBefore(comment, document.documentElement.firstChild);
+            </script>
+            <script defer>
             window.addEventListener('DOMContentLoaded', function () {
 
                 let styles = " . json_encode($styles) . ";
 
+                var berq_timeo;
+                if (window.screen.width <= 999) {
+                    berq_timeo = 3000;
+                } else {
+                    berq_timeo = 4000;
+                }
                 
                 setTimeout(() => {
 
@@ -726,45 +792,77 @@ if (class_exists('berqWP')) {
                         }
                     }
             
-                  }, 3000)
+                  }, berq_timeo)
             })
             </script>
 
             <script defer>
-            document.addEventListener('DOMContentLoaded', function () {
-                var options = {
-                    root: null, // null means the viewport
-                    rootMargin: '0px', // adjust as needed
-                    threshold: 0.1 // adjust as needed
-                };
+                document.addEventListener('DOMContentLoaded', function () {
+                    var options = {
+                        root: null, // null means the viewport
+                        rootMargin: '0px', // adjust as needed
+                        threshold: 0.1 // adjust as needed
+                    };
+                    
+                    var observer = new IntersectionObserver(function (entries, observer) {
+                        entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            let item = entry.target;
+                            let iframe = item.getAttribute('data-embed');
+                            
+                            let wrapper = document.createElement('div');
+                            wrapper.innerHTML = iframe;
+                            let iframeElement = wrapper.firstChild;
+
+                            // Insert the iframe next to the item
+                            item.insertAdjacentElement('afterend', iframeElement);
+
+                            // Remove the original item
+                            item.remove();
+
+                            observer.unobserve(item);
+                        }
+                    });
+                }, options);
                 
-                var observer = new IntersectionObserver(function (entries, observer) {
-                    entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        let item = entry.target;
-                        let iframe = item.getAttribute('data-embed');
-                        
-                        let wrapper = document.createElement('div');
-                        wrapper.innerHTML = iframe;
-                        let iframeElement = wrapper.firstChild;
-
-                        // Insert the iframe next to the item
-                        item.insertAdjacentElement('afterend', iframeElement);
-
-                        // Remove the original item
-                        item.remove();
-
-                        observer.unobserve(item);
-                    }
+                let yt_em = document.querySelectorAll('.berqwp-lazy-youtube');
+                    yt_em.forEach(function (item) {
+                        observer.observe(item);
+                    });
                 });
-            }, options);
+            </script>
+            <script defer>
+                document.addEventListener('DOMContentLoaded', function () {
+                    var options = {
+                        root: null, // null means the viewport
+                        rootMargin: '0px',
+                        threshold: 0.1
+                    };
+                    
+                    var observer = new IntersectionObserver(function (entries, observer) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                let img = entry.target;
+                                let imgSrc = img.getAttribute('data-src');
+                                
+                                // Set the actual image source from data-src
+                                img.src = imgSrc;
+                                
+                                // You might want to remove the data-src attribute after loading
+                                img.removeAttribute('data-src');
+                
+                                observer.unobserve(img);
+                            }
+                        });
+                    }, options);
+                    
+                    let lazyImages = document.querySelectorAll('img[data-src]');
+                    lazyImages.forEach(function (img) {
+                        observer.observe(img);
+                    });
+                });
             
-            let yt_em = document.querySelectorAll('.berqwp-lazy-youtube');
-                yt_em.forEach(function (item) {
-                    observer.observe(item);
-                });
-            });
-        </script>
+            </script>
             ";
 
 

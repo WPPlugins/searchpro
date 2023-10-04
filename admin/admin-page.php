@@ -163,7 +163,7 @@ $cached_pages = count($cache_files);
                 method: 'GET',
                 url: 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed',
                 data: {
-                    url: '<?php echo get_site_url(); ?>?nocache',
+                    url: '<?php echo get_site_url(); ?>?nocache&id=<?php echo uniqid(); ?>',
                     strategy: 'mobile'
                 },
                 success: function (data) {
