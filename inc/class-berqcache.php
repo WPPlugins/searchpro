@@ -648,52 +648,13 @@ if (class_exists('berqWP')) {
                         if ($lcp_elements['mobile'] == $webp_url || $lcp_elements['desktop'] == $webp_url) {
                             $lazy_tag = 'loading="eager"';
                         } else {
-                            $lazy_tag = 'loading="lazy"';
+                            $lazy_tag = 'loading="lazy" fetchpriority="low"';
                         }
 					}
 
-                    $thumbnail_width = get_option('thumbnail_size_w');
-                    $thumbnail_height = get_option('thumbnail_size_h');
-
                     if (file_exists($file_path) && filesize($file_path) > 0) {
-                        $thumb_url = str_replace('.webp', '-'.$thumbnail_width.'x'.$thumbnail_height.'.webp', $webp_url);
-                        $thumb_path = str_replace(get_site_url(), ABSPATH, $thumb_url);
-                        
-                        $img_srcs = $lazy_tag == 'loading="lazy"' ? '' : $webp_url;
-
-                        if (file_exists($thumb_path) && filesize($thumb_path) > 0) {
-                            $img_srcs = $lazy_tag == 'loading="lazy"' ? $thumb_url : $webp_url;
-
-                        } else {
-
-                            if (strpos($image_url, '.png') !== false) {
-                                $thumb_url = str_replace('.webp', '-'.$thumbnail_width.'x'.$thumbnail_height.'.png', $webp_url);
-                                $thumb_path = str_replace(get_site_url(), ABSPATH, $thumb_url);
-
-                                if (file_exists($thumb_path) && filesize($thumb_path) > 0) {
-                                    $img_srcs = $lazy_tag == 'loading="lazy"' ? $thumb_url : $webp_url;
-                                }
-                            }
-
-                            if (strpos($image_url, '.jpg') !== false) {
-                                $thumb_url = str_replace('.webp', '-'.$thumbnail_width.'x'.$thumbnail_height.'.jpg', $webp_url);
-                                $thumb_path = str_replace(get_site_url(), ABSPATH, $thumb_url);
-
-                                if (file_exists($thumb_path) && filesize($thumb_path) > 0) {
-                                    $img_srcs = $lazy_tag == 'loading="lazy"' ? $thumb_url : $webp_url;
-                                }
-                            }
-
-                            if (strpos($image_url, '.jpeg') !== false) {
-                                $thumb_url = str_replace('.webp', '-'.$thumbnail_width.'x'.$thumbnail_height.'.jpeg', $webp_url);
-                                $thumb_path = str_replace(get_site_url(), ABSPATH, $thumb_url);
-
-                                if (file_exists($thumb_path) && filesize($thumb_path) > 0) {
-                                    $img_srcs = $lazy_tag == 'loading="lazy"' ? $thumb_url : $webp_url;
-                                }
-                            }
-                        }
-                        
+                        // Placeholder image
+                        $img_srcs = $lazy_tag == 'loading="lazy" fetchpriority="low"' ? '/wp-includes/js/tinymce/skins/lightgray/img/loader.gif' : $webp_url;
 
 
                         $updated_image_tag = '<img' . $matches[3] . $matches[1] . 'data-src="' . $webp_url . '" src="' . $img_srcs . '"' . ' '.$lazy_tag.'>';

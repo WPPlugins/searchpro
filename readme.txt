@@ -3,7 +3,7 @@ Contributors: thevisionofhamza
 Tags: cache, optimization, WebP images, lazyload, critical css, optimize fonts, core web vitals, pagespeed, seo, optimize, image optimization, caching, defer css javascript,
 Requires at least: 5.4
 Tested up to: 6.3.1
-Stable tag: 1.3.5
+Stable tag: 1.3.51
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -46,7 +46,7 @@ We value both BerqWP Lite and Premium users. If you encounter any issues, please
 
 ## More about BerqWP
 
-BerqWP isn't just an ordinary plugin; it's specially designed to enhance and improve the core web vitals of your WordPress website. BerqWP aims to address and boost all Google PageSpeed/GTmetrix speed optimization metrics, including:
+BerqWP isn't just an ordinary plugin; it's specially designed to enhance and improve the core web vitals of your WordPress website. BerqWP aims to address and boost all Google PageSpeed Insights speed optimization metrics, including:
 
 - **Largest Contentful Paint (LCP)**
 - **First Input Delay (FID)**
@@ -101,6 +101,10 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 5. BerqWP Testimonials.
 
 == Changelog ==
+
+= 1.3.51 =
+* Ehanced JavaScript-based lazy loading for images.
+* Added placeholder image for lazy loading.
 
 = 1.3.5 =
 * Added JavaScript-based lazy loading for images.
