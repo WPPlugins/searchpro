@@ -24,6 +24,39 @@ if (!class_exists('berqWP')) {
 			add_filter('plugin_action_links_berqwp-lite/berqwp-lite.php', [$this, 'plugin_settings_links']);
 		}
 
+		function berqwp_cleanup_completed_and_failed_tasks()
+		{
+			if (!get_transient('berqwp_action_cleanup')) {
+				set_transient('berqwp_action_cleanup', true, 1800);
+
+				global $wpdb;
+
+				// Define the hook name
+				$hook_name = 'warmup_cache_by_slug';
+
+				// Count the number of completed and failed actions for the given hook
+				$count = $wpdb->get_var(
+					$wpdb->prepare(
+						"SELECT COUNT(*) FROM {$wpdb->prefix}actionscheduler_actions WHERE hook = %s AND (status = 'complete' OR status = 'failed')",
+						$hook_name
+					)
+				);
+
+				// Check if the count exceeds 50
+				if ($count > 50) {
+					$delete_count = $count - 50; // Calculate how many rows to delete
+					$wpdb->query(
+						$wpdb->prepare(
+							"DELETE FROM {$wpdb->prefix}actionscheduler_actions WHERE hook = %s AND (status = 'complete' OR status = 'failed') ORDER BY scheduled_date_gmt ASC LIMIT %d",
+							$hook_name,
+							$delete_count
+						)
+					);
+				}
+
+			}
+		}
+
 		function notices() {
 			$notice = '<div class="notice notice-info is-dismissible">';
 			$notice .= '<p>';
@@ -77,6 +110,9 @@ if (!class_exists('berqWP')) {
     
 			 // Save the names in a WordPress option
 			 update_option('berqwp_post_type_names', $post_type_names);
+
+			 //  Cleanup actions
+			$this->berqwp_cleanup_completed_and_failed_tasks();
 		}
 
 		function plugin_settings_links($links) {
