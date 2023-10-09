@@ -1,38 +1,39 @@
-=== BerqWP - Speed Optimization, Core Web Vitals, Cache, Critical CSS, WebP Images, LazyLoad ===
+=== BerqWP - PageSpeed & Core Web Vitals Optimization ===
 Contributors: thevisionofhamza
 Tags: cache, optimization, WebP images, lazyload, critical css, optimize fonts, core web vitals, pagespeed, seo, optimize, image optimization, caching, defer css javascript,
 Requires at least: 5.4
 Tested up to: 6.3.1
-Stable tag: 1.3.52
+Stable tag: 1.3.53
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Automatically optimize Core Web Vitals & website speed with BerqWP. Pass Core Web Vitals issues in less than 5 minutes and rank higher on Google.
+Automatically optimize your website speed with BerqWP. Pass Core Web Vitals issues in less than 5 minutes and rank higher on Google.
 
 == Description ==
 
-**BerqWP** is an automated speed optimization plugin for WordPress, primarily designed for Core Web Vitals optimization. This ensures every WordPress website can address poor Core Web Vitals and enhance SEO. In addition to Core Web Vitals, [BerqWP](https://berqwp.com/?utm_source=wordpress-repo) emphasizes mobile optimization and delivers a speed score of **90+ for both mobile and desktop**.
+**BerqWP** is an automated speed optimization plugin for WordPress, specifically designed for Core Web Vitals optimization. It delivers exceptional speed scores on tools such as Google PageSpeed, GTmetrix, and Pingdom. Our plugin ensures every WordPress website can address poor Core Web Vitals and enhance SEO. In addition to Core Web Vitals, [BerqWP](https://berqwp.com/?utm_source=wordpress-repo) emphasizes mobile optimization and delivers a speed score of **90+ for both mobile and desktop**.
 
-## Why fix Core Web Vitals?
+## 🤔 Why fix Core Web Vitals?
 Website speed plays a crucial role in SEO. If your website loads slowly, you risk losing potential clients and customers. By optimizing all Core Web Vitals metrics, BerqWP ensures every visitor enjoys a swift web experience and converts seamlessly. By addressing Core Web Vitals, you'll begin to receive more traffic from search engines.
 
-## Free Features:
-- **Automatic Cache Warmup:** Keep your cache always ready.
-- **WebP Conversion:** Convert images to the efficient WebP format.
-- **Sandbox Optimization:** Test optimizations in a sandbox environment.
-- **LazyLoading for Images:** Load images only when they're in the viewport.
-- **Lazy Loading for YouTube Embeds:** Make your YouTube embeds faster.
-- **Critical CSS for Each Page Separately:** Optimize the critical path of each page.
-- **CSS Optimization:** Reduce the size of your stylesheets.
-- **Fonts Optimization:** Make your web fonts load faster.
-- **Much more!.**
+## 🔥 Free Features:
+- **Zero Configuration:** BerqWP comes with optimal settings that work perfectly for 99% of users. It requires no configurations.
+- **Automatic Cache Warmup:** Keep your cache always primed. Automatically generate new cache to ensure every user experiences fast loading times.
+- **WebP Conversion:** Convert images to the efficient WebP format. WebP conversion can reduce image file sizes by up to 85%.
+- **Sandbox Optimization:** Activate sandbox mode to test BerqWP optimizations without impacting actual website visitors."
+- **Lazy Load Images:** Lazy Loading for Images: Load images only when they're in the viewport, allowing other assets to download faster.
+- **Lazy Load YouTube Videos:** Load YouTube videos only when a user scrolls to them.
+- **Critical CSS:** BerqWP generates critical CSS for each page individually, ensuring a faster web experience by loading inline critical CSS.
+- **CSS Optimization:** BerqWP prioritizes CSS files without modifying them, preventing the website from breaking.
+- **Fonts Optimization:** BerqWP prioritizes your website's fonts, freeing up bandwidth to download other important assets on a slow network connection.
+- **Much more!**
 
-Looking for more? Check out our **Premium Features**:
+## ⚡️ Premium Features:
 
-- **JavaScript Optimization**: BerqWP Premium offers specialized JavaScript optimization features, including JS delay and JS defer. It comes with three distinct JavaScript optimization modes to address Core Web Vitals issues, such as render blocking. BerqWP Premium ensures your website not only passes Core Web Vitals but also achieves a speed score of 90+ for both mobile and desktop.
+- **JavaScript Optimization**: BerqWP Premium offers specialized JavaScript optimization features, including JS delay and JS defer. It provides three distinct JavaScript optimization modes to address Core Web Vitals issues, such as render blocking. BerqWP Premium ensures that your website not only passes Core Web Vitals but also achieves a speed score of 90+ for both mobile and desktop. We offer a 5-day free trial, with no card required.
 
-## How to set up BerqWP Lite/Premium in 4 Steps?
+## ⚙️ How to set up BerqWP Lite/Premium in 4 Steps?
 1. Install and activate the plugin.
 2. Activate the license key (for premium users only).
 3. Navigate to the "Image Optimization" tab and select "Bulk convert WebP" to initiate image optimization.
@@ -101,6 +102,9 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 5. BerqWP Testimonials.
 
 == Changelog ==
+
+= 1.3.53 =
+* Added interactions-based styles loading.
 
 = 1.3.52 =
 * Added automatic cleaning for BerqWP scheduled tasks.

@@ -731,6 +731,33 @@ if (class_exists('berqWP')) {
 
                 let styles = " . json_encode($styles) . ";
 
+                function berqwp_css_handleUserInteraction() {
+                    
+                    for (let key in styles) {
+                        if (styles[key].includes('//') && (styles[key].includes('.css') || styles[key].includes('fonts.googleapis.com')) ) {
+                            let url = styles[key];
+                            let link = document.createElement('link');
+                            link.rel = 'stylesheet';
+                            link.href = url;
+                            document.querySelector('head').appendChild(link);
+                        } else {
+                            let headElement = document.head;
+                            headElement.innerHTML = headElement.innerHTML + styles[key];
+                        }
+                    }
+                    
+                    // After running the function, remove all event listeners to ensure it runs only once
+                    for (let eventType of berqwp_css_interactionEventTypes) {
+                        document.removeEventListener(eventType, berqwp_css_handleUserInteraction);
+                    }
+                }
+                
+                const berqwp_css_interactionEventTypes = ['click', 'mousemove', 'keydown', 'touchstart', 'scroll'];
+                
+                for (let eventType of berqwp_css_interactionEventTypes) {
+                    document.addEventListener(eventType, berqwp_css_handleUserInteraction);
+                }
+
                 var berq_timeo;
                 if (window.screen.width <= 999) {
                     berq_timeo = 3000;
@@ -738,7 +765,7 @@ if (class_exists('berqWP')) {
                     berq_timeo = 4000;
                 }
                 
-                setTimeout(() => {
+                /*setTimeout(() => {
 
                     for (let key in styles) {
                         if (styles[key].includes('//') && (styles[key].includes('.css') || styles[key].includes('fonts.googleapis.com')) ) {
@@ -753,7 +780,7 @@ if (class_exists('berqWP')) {
                         }
                     }
             
-                  }, berq_timeo)
+                  }, berq_timeo)*/
             })
             </script>
 
