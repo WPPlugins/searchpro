@@ -11,14 +11,6 @@ if (isset($_GET['creating_cache'])) {
   $uri = explode('?creating_cache', $_SERVER['REQUEST_URI'])[0];
 }
 
-?>
-<style data-berqwp>
-  img {
-    width: 100%;
-  }
-</style>
-
-<?php
 $optifer_critical_css = optifer_cache . '/critical-css/' . '/desktop_' . md5($uri) . '.css';
 
 if (file_exists($optifer_critical_css)) {

@@ -3,7 +3,7 @@
  * Plugin Name:       BerqWP Lite
  * Plugin URI:        https://berqwp.com
  * Description:       Automated Core Web Vitals Solution For WordPress. Optimize user experience, SEO and your growth.
- * Version:           1.3.53
+ * Version:           1.3.54
  * Requires at least: 5.4
  * Requires PHP:      7.4
  * Author:            Berqier
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) exit;
 define('optifer_PATH', plugin_dir_path(__FILE__));
 define('optifer_URL', plugin_dir_url(__FILE__));
 define('optifer_cache', WP_CONTENT_DIR . '/cache/berqwp/');
-define('BERQWP_VERSION', '1.3.53');
+define('BERQWP_VERSION', '1.3.54');
 define('BERQWP_MAX_WARMUP_REQUESTS', 1);  // The maximum number of requests in our rate limit window.
 define('BERQWP_WARMUP_RATE_LIMIT_WINDOW', 125);  // Time window for rate limit in seconds, i.e., 5 minutes.
 

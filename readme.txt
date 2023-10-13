@@ -2,8 +2,8 @@
 Contributors: thevisionofhamza
 Tags: cache, optimization, WebP images, lazyload, critical css, optimize fonts, core web vitals, pagespeed, seo, optimize, image optimization, caching, defer css javascript,
 Requires at least: 5.4
-Tested up to: 6.3.1
-Stable tag: 1.3.53
+Tested up to: 6.3.2
+Stable tag: 1.3.54
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -102,6 +102,9 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 5. BerqWP Testimonials.
 
 == Changelog ==
+
+= 1.3.54 =
+* Fixed bugs.
 
 = 1.3.53 =
 * Added interactions-based styles loading.
