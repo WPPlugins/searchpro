@@ -57,6 +57,91 @@ if (class_exists('berqWP')) {
 
         }
 
+        function send_image_to_api($image_url, $quality, $maxwidth)
+        {
+            // Define the API endpoint
+            $api_url = 'https://berqwp.com/wp-json/berqwp-api/webp';
+
+            // Use the following format for file uploads with wp_remote_post
+            $body = array(
+                'image' => $image_url,
+                'quality' => $quality,
+                'maxwidth' => $maxwidth
+            );
+
+            // You don't need to manually set the Content-Type header to 'multipart/form-data';
+            // wp_remote_post() will handle it for you when it detects you're sending files.
+
+            // Send the request
+            $response = wp_remote_post(
+                $api_url,
+                array(
+                    'body' => $body,
+                    'timeout' => 45 // You can adjust the timeout as needed
+                )
+            );
+
+            // Check for errors
+            if (is_wp_error($response)) {
+                $error_message = $response->get_error_message();
+                return "Something went wrong: $error_message";
+            } else {
+                return wp_remote_retrieve_body($response);
+            }
+        }
+
+        function handle_not_webp($image_url, $quality, $max_width, $webp_path)
+        {
+
+            if (!function_exists('download_url')) {
+                require_once(ABSPATH . 'wp-admin/includes/file.php');
+            }
+
+            if (is_array($image_url)) {
+                $image_url = $image_url[0];
+            }
+
+            $resp = $this->send_image_to_api($image_url, $quality, $max_width);
+
+            $json = json_decode($resp, true);
+
+            if (empty($json['success']) || $json['success'] !== true) {
+                return false;
+            }
+
+            // Use the WordPress function to download the file
+            $temp_file = download_url($json['webp_url']);
+
+            // Check for errors
+            if (is_wp_error($temp_file)) {
+                return false;
+            }
+
+            // Copy the temp file to the specified path
+            $result = copy($temp_file, $webp_path);
+
+            // Clean up the temporary file
+            unlink($temp_file);
+        }
+
+        function is_webp_supported() {
+            if (function_exists('imagewebp') && function_exists('imagecreatetruecolor')) {
+                $test_image = imagecreatetruecolor(1, 1); // Create a 1x1 blank image
+        
+                if ($test_image === false) {
+                    return false;
+                }
+        
+                ob_start();
+                $webp_support = imagewebp($test_image, null, 100);
+                ob_end_clean();
+                imagedestroy($test_image);
+                
+                return $webp_support;
+            } 
+            return false;
+        }        
+
 
         function generate_webp_images($attachment_id)
         {
@@ -76,10 +161,17 @@ if (class_exists('berqWP')) {
                 // Generate webP version of the image for each size
                 foreach ($image_sizes as $size_name) {
                     if ($size = wp_get_attachment_image_src($attachment_id, $size_name)) {
+                        $image_url = wp_get_attachment_image_src($attachment_id, $size_name);
                         $webp_file = $file_info['dirname'] . '/' . $file_info['filename'] . '-' . $size[1] . 'x' . $size[2] . '.webp';
-                        // var_dump($webp_file);
 
                         if (!file_exists($webp_file)) {
+
+                            // if webp generation is not supported
+                            if (!$this->is_webp_supported()) {
+                                $this->handle_not_webp($image_url, $quality, $max_width, $webp_file);
+                                continue;
+                            }
+
                             // Load the original image
                             $image = null;
                             $extension = strtolower($file_info['extension']);
@@ -115,9 +207,16 @@ if (class_exists('berqWP')) {
 
                 // Generate webP version for the original size
                 $webp_file_original = $file_info['dirname'] . '/' . $file_info['filename'] . '.webp';
-                // var_dump($webp_file_original);
+                $image_url = wp_get_attachment_url($attachment_id);
 
                 if (!file_exists($webp_file_original)) {
+
+                    // if webp generation is not supported
+                    if (!$this->is_webp_supported()) {
+                        $this->handle_not_webp($image_url, $quality, $max_width, $webp_file_original);
+                        return;
+                    }
+
                     // Load the original image
                     $image_original = null;
                     $extension_original = strtolower($file_info['extension']);
