@@ -3,7 +3,7 @@ Contributors: thevisionofhamza
 Tags: cache, optimization, WebP images, lazyload, critical css, optimize fonts, core web vitals, pagespeed, seo, optimize, image optimization, caching, defer css javascript,
 Requires at least: 5.3
 Tested up to: 6.3.2
-Stable tag: 1.3.55
+Stable tag: 1.3.56
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -71,7 +71,7 @@ To ensure BerqWP works smoothly and optimizes your website effectively, your ser
 - A live website.
 - A healthy server that doesn't go down for no reason.
 - PHP version 7.4 or above.
-- WordPress version 5.8 or above.
+- WordPress version 5.3 or above.
 
 = Do I need any technical knowledge to use this plugin? =
 No, BerqWP Lite is user-friendly and designed for all WordPress users, regardless of their technical expertise.
@@ -105,6 +105,9 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 5. BerqWP Testimonials.
 
 == Changelog ==
+
+= 1.3.56 =
+* Added support for Jetpack plugin.
 
 = 1.3.55 =
 * Added WebP support for hosts or servers that previously lacked compatibility.

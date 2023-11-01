@@ -73,6 +73,14 @@ if (!class_exists('berqWP')) {
                 <?php
 			}
 
+			if (class_exists( 'Jetpack' ) && Jetpack::is_module_active( 'photon' )) {
+				?>
+                <div class="notice notice-warning">
+                    <p><b>BerqWP Conflict Alert:</b> Please deactivate Jetpack's image optimization from <a href="<?php echo esc_attr(get_admin_url().'admin.php?page=jetpack#/performance')?>">here</a> and then <b>flush the cache</b>.</p>
+                </div>
+                <?php
+			}
+
 			$conflicting_plugins = array(
 				'autoptimize/autoptimize.php',                       // Autoptimize
 				'wp-super-cache/wp-cache.php',                       // WP Super Cache
@@ -96,7 +104,7 @@ if (!class_exists('berqWP')) {
 
 			foreach ($conflicting_plugins as $plugin) {
 				if (is_plugin_active($plugin)) {
-					echo '<div class="notice notice-error">';
+					echo '<div class="notice notice-warning">';
 					echo '<p><strong>BerqWP Conflict Alert:</strong> Please deactivate the ' . $plugin . ' to ensure BerqWP functions properly.</p>';
 					echo '</div>';
 				}
