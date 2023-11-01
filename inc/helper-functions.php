@@ -22,9 +22,30 @@ function get_file_age_in_hours($file_path)
 
     return $age_hours;
 }
+
+function berqwp_is_slug_excludable($slug) {
+    if (empty($slug)) {
+        return true;
+    }
+
+    $exclude_items = ["elementor_library=", "post_type=", "add_to_wishlist="];
+
+    foreach ($exclude_items as $item) {
+        if (strpos($slug, $item) !== false) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 function warmup_cache_by_slug($slug)
 {
     if (empty($slug)) {
+        return;
+    }
+
+    if (berqwp_is_slug_excludable($slug)) {
         return;
     }
 

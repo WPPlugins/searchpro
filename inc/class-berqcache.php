@@ -375,7 +375,7 @@ if (class_exists('berqWP')) {
                 echo file_get_contents($cache_file);
                 exit;
             } elseif (!isset($_GET['creating_cache'])) {
-                if (!str_contains($slug, '?creating_cache')) {
+                if (!str_contains($slug, '?creating_cache') && !is_404()) {
                     error_log('front-' . $slug);
                     $args = array(
                         'timeout' => 0.01,
@@ -679,7 +679,7 @@ if (class_exists('berqWP')) {
 
                     $file_path = str_replace(get_site_url(), ABSPATH, $webpUrl);
                     if (file_exists($file_path) && filesize($file_path) > 0) {
-                        return 'background-image: url("' . $webpUrl . '")'; // Adjusted return string
+                        return 'background-image: url(' . $webpUrl . ')'; // removed double quotes for url()
                     }
 
                     return $matches[0]; // Return the original string if the conditions aren't met
@@ -689,7 +689,7 @@ if (class_exists('berqWP')) {
 
 
             // important webp bg images
-            $buffer = str_replace('.webp");', '.webp")!important;', $buffer);
+            $buffer = str_replace('.webp);', '.webp)!important;', $buffer);
 
             // Lazyload YouTube embeds
             if (get_option('berqwp_lazyload_youtube_embed') == 1) {

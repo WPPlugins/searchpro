@@ -3,7 +3,7 @@ Contributors: thevisionofhamza
 Tags: cache, optimization, WebP images, lazyload, critical css, optimize fonts, core web vitals, pagespeed, seo, optimize, image optimization, caching, defer css javascript,
 Requires at least: 5.3
 Tested up to: 6.3.2
-Stable tag: 1.3.56
+Stable tag: 1.3.57
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -105,6 +105,10 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 5. BerqWP Testimonials.
 
 == Changelog ==
+
+= 1.3.57 =
+* Fixed some bugs.
+* Prevented 404 pages from being cached.
 
 = 1.3.56 =
 * Added support for Jetpack plugin.
