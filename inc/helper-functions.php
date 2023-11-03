@@ -28,7 +28,7 @@ function berqwp_is_slug_excludable($slug) {
         return true;
     }
 
-    $exclude_items = ["elementor_library=", "post_type=", "add_to_wishlist="];
+    $exclude_items = ["elementor_library=", "post_type=", "add_to_wishlist=", "robots.txt", ".html", ".php"];
 
     foreach ($exclude_items as $item) {
         if (strpos($slug, $item) !== false) {
