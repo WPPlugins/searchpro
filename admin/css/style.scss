@@ -9,7 +9,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #E8F0FF;
+    background: #f7faff;
+    // border-bottom: 1px solid #E8F0FF;
 }
 
 .berqwp-header img {
@@ -66,13 +67,14 @@ a.berqwp-support {
     border-bottom: 1px solid #ffffff21;
     cursor: pointer;
     color: #fff;
+    font-weight: 500;
 }
 
 .berqwp-tab-content {
     width: calc(100% - 350px);
     padding: 0 25px;
     padding-top: 25px;
-    height: 80vh;
+    height: 100vh;
     overflow-y: scroll;
     background: #F7FAFF;
 }
@@ -410,6 +412,33 @@ table.berq-image-settings {
     font-size: 15px;
 }
 
+.berqwp-tab p {
+    margin: 0;
+    margin-top: 10px;
+    font-size: 13px;
+    opacity: 0.7;
+    font-weight: normal;
+}
+
+.berqwp-header::before {
+    content: '';
+    background: #0d2958;
+    position: absolute;
+    width: 300px;
+    height: 102%;
+    left: 0;
+    top: 0;
+    z-index: 0;
+}
+
+.berqwp-header {
+    position: relative;
+}
+
+.berqwp-header img {
+    z-index: 9;
+}
+
 .berq-info-box.unlock-js-optimization {
     background-color: #1bc0a5;
     color: #fff;
@@ -435,12 +464,4 @@ table.berq-image-settings {
     padding: 15px 20px;
     display: inline-block;
     border-radius: 5px;
-}
-
-.berqwp-tab p {
-    margin: 0;
-    margin-top: 10px;
-    font-size: 13px;
-    opacity: 0.7;
-    font-weight: normal;
 }

@@ -2,12 +2,12 @@
 if (!defined('ABSPATH'))
     exit;
 
-require_once optifer_PATH . 'php-selector/selector.inc';
 if (class_exists('berqWP')) {
     class berqCache extends berqWP
     {
         function __construct()
         {
+
             // Generate HTML Cache
             add_action('template_redirect', [$this, 'html_cache'], 999);
 
@@ -16,12 +16,6 @@ if (class_exists('berqWP')) {
 
             // Flush cache
             add_action('admin_post_clear_cache', [$this, 'handle_clear_cache_action']);
-
-            // Delete and regenerate critical CSS
-            add_action('admin_post_delete_critical_css', [$this, 'handle_delete_critical_css_action']);
-
-            // Delete and regenerate a page critical CSS
-            add_action('admin_post_regen_critical_css_page', [$this, 'handle_regen_critical_css_page_action']);
 
             // Purge a page cache
             add_action('admin_post_berq_purge_page', [$this, 'handle_berq_purge_page_action']);
@@ -120,7 +114,7 @@ if (class_exists('berqWP')) {
 
             $post_url = get_permalink($post_id);
             $slug = str_replace(get_site_url(), '', $post_url);
-            $cache_key = 'berq_cache_html_' . md5($slug);
+            $cache_key = md5($slug);
             $cache_directory = optifer_cache . '/html/';
             $cache_file = $cache_directory . $cache_key . '.html';
 
@@ -149,28 +143,10 @@ if (class_exists('berqWP')) {
             if (isset($_GET['action']) && $_GET['action'] === 'berq_purge_page' && wp_verify_nonce($_GET['_wpnonce'], 'berq_purge_page_action')) {
 
                 $slug = sanitize_text_field($_GET['uri']);
-                $cache_file = optifer_cache . '/html/berq_cache_html_' . md5($slug) . '.html';
+                $cache_file = optifer_cache . '/html/' . md5($slug) . '.html';
 
                 if (is_file($cache_file)) {
                     unlink($cache_file);
-                }
-
-                // Redirect back to the referring page after clearing the cache
-                wp_safe_redirect(wp_get_referer());
-                exit;
-            }
-        }
-
-        function handle_regen_critical_css_page_action()
-        {
-            // Check if the user has the necessary nonce and the action matches
-            if (isset($_GET['action']) && $_GET['action'] === 'regen_critical_css_page' && wp_verify_nonce($_GET['_wpnonce'], 'regen_critical_css_page_action')) {
-
-                $slug = sanitize_text_field($_GET['uri']);
-                $css_file = optifer_cache . '/critical-css/desktop_' . md5($slug) . '.css';
-
-                if (is_file($css_file)) {
-                    unlink($css_file);
                 }
 
                 // Redirect back to the referring page after clearing the cache
@@ -196,20 +172,6 @@ if (class_exists('berqWP')) {
             }
         }
 
-        function handle_delete_critical_css_action()
-        {
-            // Check if the user has the necessary nonce and the action matches
-            if (isset($_GET['action']) && $_GET['action'] === 'delete_critical_css' && wp_verify_nonce($_GET['_wpnonce'], 'delete_critical_css_action')) {
-                // Call your custom cache clearing function here
-                $this->delete_critical_css_files();
-
-                // Redirect back to the referring page after clearing the cache
-                wp_safe_redirect(wp_get_referer());
-                exit;
-            }
-        }
-
-
         function delete_cache_files()
         {
             // Define the cache directory
@@ -226,20 +188,6 @@ if (class_exists('berqWP')) {
             delete_transient('berqwp_warmup_running');
             delete_transient('cache_warmup_in_progress');
             delete_transient('berqwp_doing_cache_warmup');
-        }
-
-        function delete_critical_css_files()
-        {
-            // Define the cache directory
-            $css_directory = optifer_cache . '/critical-css/';
-
-            // Delete all cache files within the directory
-            $files = glob($css_directory . '*.css');
-            foreach ($files as $file) {
-                if (is_file($file)) {
-                    unlink($file);
-                }
-            }
         }
 
         function add_clear_cache_link_to_admin_bar()
@@ -287,41 +235,10 @@ if (class_exists('berqWP')) {
                         )
                     );
 
-                    $wp_admin_bar->add_menu(
-                        array(
-                            'parent' => 'berqWP',
-                            // ID of the parent menu item
-                            'id' => 'regen-critical-page',
-                            'title' => 'Regenerate Critical CSS',
-                            'href' => wp_nonce_url(admin_url('admin-post.php?action=regen_critical_css_page&uri=' . urlencode($_SERVER['REQUEST_URI'])), 'regen_critical_css_page_action'),
-                            'meta' => array(
-                                'class' => 'regen-critical-css-link',
-                                'title' => 'Regenerate critical CSS for this page',
-                            ),
-                        )
-                    );
                 }
             }
         }
 
-        function get_LCP_details($url, $device = 'mobile')
-        {
-            $google_pagespeed_api_url = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=$url&strategy=$device ";
-
-            // Send a GET request to the Google PageSpeed Insights API
-            $response = wp_remote_get($google_pagespeed_api_url, array('timeout' => 60));
-
-            if (is_wp_error($response)) {
-                return 'Error: ' . $response->get_error_message();
-            }
-
-            // Convert the JSON response to a PHP array
-            $body = wp_remote_retrieve_body($response);
-            $output = json_decode($body, true);
-
-            // Get the LCP data        
-            return $output['lighthouseResult']['audits']['largest-contentful-paint-element']['details']['items'][0]['items'][0]['node'];
-        }
 
         function html_cache()
         {
@@ -334,10 +251,10 @@ if (class_exists('berqWP')) {
                 return;
             }
 
-            $slug = $_SERVER['REQUEST_URI'];
+            $slug = berqwp_remove_tracking_params($_SERVER['REQUEST_URI']);
 
             if (isset($_GET['creating_cache'])) {
-                $slug = explode('?creating_cache', $_SERVER['REQUEST_URI'])[0];
+                return;
             }
 
             if (get_option('berqwp_enable_sandbox') == 1 && isset($_GET['berqwp'])) {
@@ -347,12 +264,11 @@ if (class_exists('berqWP')) {
             }
 
 
-
             // Attempt to retrieve the cached HTML from the cache directory
             $cache_directory = optifer_cache . '/html/';
 
             // Generate a unique cache key based on the current page URL
-            $cache_key = 'berq_cache_html_' . md5($slug);
+            $cache_key = md5($slug);
             if (is_user_logged_in()) {
                 $current_user = wp_get_current_user();
                 $user_id = $current_user->ID;
@@ -375,7 +291,7 @@ if (class_exists('berqWP')) {
                 echo file_get_contents($cache_file);
                 exit;
             } elseif (!isset($_GET['creating_cache'])) {
-                if (!str_contains($slug, '?creating_cache') && !is_404()) {
+                if (!str_contains($slug, '?creating_cache')) {
                     error_log('front-' . $slug);
                     $args = array(
                         'timeout' => 0.01,
@@ -392,11 +308,9 @@ if (class_exists('berqWP')) {
 
                     wp_remote_post(get_site_url() . '/wp-json/optifer/v1/warmup-cache', $args);
                 }
-                return;
             }
+            return;
 
-            // Start output buffering to capture the HTML content
-            ob_start([$this, 'berq_cache_capture_html']);
         }
 
 
@@ -479,391 +393,6 @@ if (class_exists('berqWP')) {
             }
         }
 
-        function generate_lcp_preload_url($buffer, $LCP)
-        {
-
-            if (!empty($LCP['selector'])) {
-                $res = select_elements($LCP['selector'], $buffer);
-                $flattened_array = $this->flatten_array($res);
-                $html = implode(" ", $flattened_array);
-
-                // Regular expression to find an image URL
-                $image_regex = '/(http(s?):)([\/|.|\w|\s|-])*\.(?:jpg|webp|png|jpeg)/';
-
-                // Find the first match
-                preg_match($image_regex, $html, $matches);
-                $image_src = $matches[0];
-                $image_path = str_replace(get_site_url(), ABSPATH, $image_src);
-
-                if (strpos($image_path, '.png') !== false) {
-                    $preload_src = str_replace('.png', '.webp', $image_path);
-                    if (file_exists($preload_src)) {
-                        $image_src = str_replace('.png', '.webp', $image_src);
-                    }
-                }
-
-                if (strpos($image_path, '.jpg') !== false) {
-                    $preload_src = str_replace('.jpg', '.webp', $image_path);
-                    if (file_exists($preload_src)) {
-                        $image_src = str_replace('.jpg', '.webp', $image_src);
-                    }
-                }
-
-                if (strpos($image_path, '.jpeg') !== false) {
-                    $preload_src = str_replace('.jpeg', '.webp', $image_path);
-                    if (file_exists($preload_src)) {
-                        $image_src = str_replace('.jpeg', '.webp', $image_src);
-                    }
-                }
-
-                if (isset($image_src)) {
-                    // $preload = '<!-- LCP Preloading Addedy By BerqWP --><link data-berqwp rel="preload" as="image" href="' . $image_src . '" fetchpriority="high">';
-                    return $image_src;
-                }
-            }
-
-        }
-
-
-        function berq_cache_capture_html($buffer)
-        {
-
-            $pattern = '/<!--(.*?)-->/s';
-            $buffer = preg_replace($pattern, '', $buffer);
-
-
-            $slug = explode('?creating_cache', $_SERVER['REQUEST_URI'])[0];
-            $preload = '';
-            $lcp_elements = [];
-
-            $LCP = $this->get_LCP_details(get_site_url() . $slug, 'mobile');
-            $lcp_img_url_mobile = $this->generate_lcp_preload_url($buffer, $LCP);
-
-            if (!empty($lcp_img_url_mobile)) {
-                $lcp_elements['mobile'] = $lcp_img_url_mobile;
-            }
-
-            $LCP = $this->get_LCP_details(get_site_url() . $slug, 'desktop');
-            $lcp_img_url_desktop = $this->generate_lcp_preload_url($buffer, $LCP);
-
-            if (!empty($lcp_img_url_desktop)) {
-                $lcp_elements['desktop'] = $lcp_img_url_desktop;
-            }
-
-            define( 'berq_lcp_elements', $lcp_elements );
-
-            $preload = "<script data-berqwp async>
-            let lcp_ele = " . json_encode($lcp_elements) . ";
-
-            let linkElem = document.createElement('link');
-            linkElem.setAttribute('data-berqwp', '');
-            linkElem.setAttribute('rel', 'preload');
-            linkElem.setAttribute('as', 'image');
-            linkElem.setAttribute('fetchpriority', 'high');
-            
-            if (window.screen.width <= 999) {
-                if (lcp_ele.mobile) {
-                    linkElem.setAttribute('href', lcp_ele.mobile);
-                    document.head.prepend(linkElem);
-                }
-            } else {
-                if (lcp_ele.desktop) {
-                    linkElem.setAttribute('href', lcp_ele.desktop);
-                    document.head.prepend(linkElem);
-                }
-            }
-            </script>";
-
-
-
-
-
-            $styles = [];
-
-            // Combine patterns for CSS links and style tags
-            $pattern = '/(<link[^>]+rel=["\']stylesheet["\'][^>]+>|<style\b[^>]*>(.*?)<\/style>)/is';
-            preg_match_all($pattern, $buffer, $matches, PREG_OFFSET_CAPTURE);
-            $matches = $matches[0];
-
-            // Sort the matches by their original positions
-            usort($matches, function ($a, $b) {
-                return $a[1] - $b[1];
-            });
-
-            $inline_css = '';
-
-            // Output the extracted CSS links and style tags
-            foreach (array_column($matches, 0) as $style) {
-                // Extract href value
-                $pattern = '/href=["\'](.*?)["\']/i';
-                preg_match($pattern, $style, $matches);
-                $hrefValue = isset($matches[1]) ? $matches[1] : '';
-
-                if (!empty($hrefValue)) {
-                    array_push($styles, $hrefValue);
-                } else {
-                    if (!str_contains($style, 'data-berqwp')) {
-                        $inline_css .= $style;
-                        array_push($styles, $style);
-                    }
-                }
-            }
-
-            // Define the regular expression pattern for CSS links and style tags
-            $pattern = '/(<link[^>]+rel=["\']stylesheet["\'][^>]+>|<style\b[^>]*>(.*?)<\/style>)/is';
-
-            // Remove CSS links and style tags using preg_replace_callback
-            $buffer = preg_replace_callback($pattern, function ($matches) {
-                $tag = $matches[0];
-                if (strpos($tag, 'data-berqwp') !== false) {
-                    return $tag; // Keep the CSS link or style tag with id="berqWP"
-                } else {
-                    return ''; // Remove other CSS links and style tags
-                }
-            }, $buffer);
-
-            // $supports_webp = strpos($_SERVER['HTTP_ACCEPT'], 'image/webp') !== false;
-
-            // If the browser supports WebP, replace image URLs
-            $buffer = preg_replace_callback(
-                '/<img(.*?)src=["\'](.*?)["\'](.*?)>/is',
-                function ($matches) {
-                    $image_url = $matches[2];
-
-                    // Replace image URL with WebP version
-                    $webp_url = str_replace(array('.jpg', '.jpeg', '.png'), '.webp', $image_url);
-
-                    // Fix relative image url
-                    if (!str_contains($webp_url, get_site_url()) && strpos($webp_url, '/') === 0) {
-                        $webp_url = get_site_url() . $webp_url;
-                    }
-
-                    // Build the updated image tag
-                    // $updated_image_tag = '<img' . $matches[1] . 'data-src="' . $webp_url . '" src="'.$webp_url.'"' . ' loading="lazy" ' . $matches[3] . '>';
-                    $file_path = str_replace(get_site_url(), ABSPATH, $webp_url);
-					$lazy_tag = '';
-					if (get_option('berqwp_image_lazyloading')) {
-                        $lcp_elements = berq_lcp_elements;
-
-                        if ($lcp_elements['mobile'] == $webp_url || $lcp_elements['desktop'] == $webp_url) {
-                            $lazy_tag = 'loading="eager"';
-                        } else {
-                            $lazy_tag = 'loading="lazy" fetchpriority="low"';
-                        }
-					}
-
-                    if (file_exists($file_path) && filesize($file_path) > 0) {
-                        // Placeholder image
-                        $img_srcs = $lazy_tag == 'loading="lazy" fetchpriority="low"' ? '/wp-includes/js/tinymce/skins/lightgray/img/loader.gif' : $webp_url;
-
-
-                        $updated_image_tag = '<img' . $matches[3] . $matches[1] . 'data-src="' . $webp_url . '" src="' . $img_srcs . '"' . ' '.$lazy_tag.'>';
-                    } else {
-                        $updated_image_tag = '<img' . $matches[3] . $matches[1] . 'data-src="' . $image_url . '" src="' . $image_url . '"' . ' '.$lazy_tag.'>';
-                    }
-
-                    return $updated_image_tag;
-                },
-                $buffer
-            );
-
-            $buffer = preg_replace_callback(
-                '/background(?:-image)?\s*:\s*url\(["\']?(\/[^"\'\)]+\.(?:jpg|jpeg|png)|[^"\'\)]+\.(?:jpg|jpeg|png))["\']?\)/i',
-                function ($matches) {
-                    $webpUrl = preg_replace('/\.(jpg|jpeg|png)$/', '.webp', $matches[1]); // Adjusted index to $matches[1]
-    
-                    // Fix relative bg image url
-                    if (!str_contains($webpUrl, get_site_url()) && strpos($webpUrl, '/') === 0) {
-                        $webpUrl = get_site_url() . $webpUrl;
-                    }
-
-                    $file_path = str_replace(get_site_url(), ABSPATH, $webpUrl);
-                    if (file_exists($file_path) && filesize($file_path) > 0) {
-                        return 'background-image: url(' . $webpUrl . ')'; // removed double quotes for url()
-                    }
-
-                    return $matches[0]; // Return the original string if the conditions aren't met
-                },
-                $buffer
-            );
-
-
-            // important webp bg images
-            $buffer = str_replace('.webp);', '.webp)!important;', $buffer);
-
-            // Lazyload YouTube embeds
-            if (get_option('berqwp_lazyload_youtube_embed') == 1) {
-                $buffer = preg_replace_callback(
-                    '/<iframe(.*?)<\/iframe>/s',
-                    function ($matches) {
-                        $attrs = str_replace('"', '\'', $matches[1]);
-                        return '<div class="berqwp-lazy-youtube" data-embed="<iframe' . $attrs . '</iframe>"></div>';
-                    },
-                    $buffer
-                );
-            }
-
-
-            // Generate a unique cache key based on the current page URL
-            $cache_key = 'berq_cache_html_' . md5($slug);
-            if (is_user_logged_in()) {
-                $current_user = wp_get_current_user();
-                $user_id = $current_user->ID;
-                $cache_key = 'berq_cache_html_loggedin_' . $user_id . md5($slug);
-            }
-
-            // Define the cache directory
-            $cache_directory = optifer_cache . '/html/';
-
-            // Create the cache directory if it doesn't exist
-            if (!file_exists($cache_directory)) {
-                mkdir($cache_directory, 0755, true);
-            }
-
-
-            $script = "
-            <script defer>
-                var comment = document.createComment(' This website is optimized using the BerqWP plugin. ');
-                document.documentElement.insertBefore(comment, document.documentElement.firstChild);
-            </script>
-            <script defer>
-            window.addEventListener('DOMContentLoaded', function () {
-
-                let styles = " . json_encode($styles) . ";
-
-                function berqwp_css_handleUserInteraction() {
-                    
-                    for (let key in styles) {
-                        if (styles[key].includes('//') && (styles[key].includes('.css') || styles[key].includes('fonts.googleapis.com')) ) {
-                            let url = styles[key];
-                            let link = document.createElement('link');
-                            link.rel = 'stylesheet';
-                            link.href = url;
-                            document.querySelector('head').appendChild(link);
-                        } else {
-                            let headElement = document.head;
-                            headElement.innerHTML = headElement.innerHTML + styles[key];
-                        }
-                    }
-                    
-                    // After running the function, remove all event listeners to ensure it runs only once
-                    for (let eventType of berqwp_css_interactionEventTypes) {
-                        document.removeEventListener(eventType, berqwp_css_handleUserInteraction);
-                    }
-                }
-                
-                const berqwp_css_interactionEventTypes = ['click', 'mousemove', 'keydown', 'touchstart', 'scroll'];
-                
-                for (let eventType of berqwp_css_interactionEventTypes) {
-                    document.addEventListener(eventType, berqwp_css_handleUserInteraction);
-                }
-
-                var berq_timeo;
-                if (window.screen.width <= 999) {
-                    berq_timeo = 3000;
-                } else {
-                    berq_timeo = 4000;
-                }
-                
-                /*setTimeout(() => {
-
-                    for (let key in styles) {
-                        if (styles[key].includes('//') && (styles[key].includes('.css') || styles[key].includes('fonts.googleapis.com')) ) {
-                            let url = styles[key];
-                            let link = document.createElement('link');
-                            link.rel = 'stylesheet';
-                            link.href = url;
-                            document.querySelector('head').appendChild(link);
-                        } else {
-                            let headElement = document.head;
-                            headElement.innerHTML = headElement.innerHTML + styles[key];
-                        }
-                    }
-            
-                  }, berq_timeo)*/
-            })
-            </script>
-
-            <script defer>
-                document.addEventListener('DOMContentLoaded', function () {
-                    var options = {
-                        root: null, // null means the viewport
-                        rootMargin: '0px', // adjust as needed
-                        threshold: 0.1 // adjust as needed
-                    };
-                    
-                    var observer = new IntersectionObserver(function (entries, observer) {
-                        entries.forEach(function (entry) {
-                        if (entry.isIntersecting) {
-                            let item = entry.target;
-                            let iframe = item.getAttribute('data-embed');
-                            
-                            let wrapper = document.createElement('div');
-                            wrapper.innerHTML = iframe;
-                            let iframeElement = wrapper.firstChild;
-
-                            // Insert the iframe next to the item
-                            item.insertAdjacentElement('afterend', iframeElement);
-
-                            // Remove the original item
-                            item.remove();
-
-                            observer.unobserve(item);
-                        }
-                    });
-                }, options);
-                
-                let yt_em = document.querySelectorAll('.berqwp-lazy-youtube');
-                    yt_em.forEach(function (item) {
-                        observer.observe(item);
-                    });
-                });
-            </script>
-            <script defer>
-                document.addEventListener('DOMContentLoaded', function () {
-                    var options = {
-                        root: null, // null means the viewport
-                        rootMargin: '0px',
-                        threshold: 0.1
-                    };
-                    
-                    var observer = new IntersectionObserver(function (entries, observer) {
-                        entries.forEach(function (entry) {
-                            if (entry.isIntersecting) {
-                                let img = entry.target;
-                                let imgSrc = img.getAttribute('data-src');
-                                
-                                // Set the actual image source from data-src
-                                img.src = imgSrc;
-                                
-                                // You might want to remove the data-src attribute after loading
-                                img.removeAttribute('data-src');
-                
-                                observer.unobserve(img);
-                            }
-                        });
-                    }, options);
-                    
-                    let lazyImages = document.querySelectorAll('img[data-src]');
-                    lazyImages.forEach(function (img) {
-                        observer.observe(img);
-                    });
-                });
-            
-            </script>
-            ";
-
-
-            $buffer = str_replace('</head>', $preload . $inline_css . '</head>', $buffer);
-            $buffer = str_replace('</body>', $script . '</body>', $buffer);
-            $buffer = str_replace('?creating_cache', '', $buffer);
-
-            // Save the HTML content to a cached HTML file
-            $cache_file = $cache_directory . $cache_key . '.html';
-            file_put_contents($cache_file, $buffer);
-
-            return $buffer;
-        }
     }
 
     $cache = new berqCache();

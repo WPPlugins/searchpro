@@ -1,5 +1,6 @@
 <?php
-if (!defined('ABSPATH')) exit;
+if (!defined('ABSPATH'))
+    exit;
 
 function get_file_age_in_hours($file_path)
 {
@@ -23,7 +24,8 @@ function get_file_age_in_hours($file_path)
     return $age_hours;
 }
 
-function berqwp_is_slug_excludable($slug) {
+function berqwp_is_slug_excludable($slug)
+{
     if (empty($slug)) {
         return true;
     }
@@ -50,34 +52,50 @@ function warmup_cache_by_slug($slug)
     }
 
     $url = get_site_url() . $slug;
-    $cache_key = 'berq_cache_html_' . md5($slug);
+    $key = md5(berqwp_get_html($url));
+    $slug_md5 = md5($slug);
+
     $cache_directory = optifer_cache . '/html/';
-    $cache_file = $cache_directory . $cache_key . '.html';
-    $optifer_folder = optifer_cache . '/critical-css/';
+    $cache_file = $cache_directory . $slug_md5 . '.html';
 
-    // Delete cache file if expired
-    if (get_option('berqwp_cache_lifespan') !== 0) {
-        if (get_file_age_in_hours($cache_file) > get_option('berqwp_cache_lifespan')) {
-            if (is_file($cache_file)) {
-                unlink($cache_file);
-            }
-        }
+    if (get_option($slug_md5) == $key && file_exists($cache_file)) {
+        return;
     }
 
-    if (!file_exists($optifer_folder . '/desktop_' . md5($slug) . '.css')) {
-        
-        $critical_css_url = add_query_arg('generating_critical_css', '', $url);
-        berqwp_gen_critical_css($critical_css_url);
+    // API endpoint URL
+    $api_endpoint = 'https://boost.berqwp.com/photon';
 
-        if (is_file($cache_file)) {
-            unlink($cache_file);
-        }
+    // Data to send as POST parameters
+    $post_data = array(
+        'license_key'               => get_option('berqwp_license_key'),
+        'page_url'                  => $url,
+        'page_slug'                 => $slug,
+        'site_url'                  => get_site_url(),
+        'webp_max_width'            => (int) get_option('berqwp_webp_max_width'),
+        'webp_quality'              => (int) get_option('berqwp_webp_quality'),
+        'img_lazyloading'           => get_option('berqwp_image_lazyloading'),
+        'youtube_lazyloading'       => get_option('berqwp_lazyload_youtube_embed'),
+        'js_mode'                   => get_option('berqwp_javascript_execution_mode'),
+    );
 
-    }
+    // Set up the request arguments
+    $args = array(
+        'body'                  => $post_data,  // Pass the POST data here
+        'method'                => 'POST',
+        // 'blocking'              => false,
+        'timeout'               => 30,
+        'headers' => array(
+            'Content-Type' => 'application/x-www-form-urlencoded', // Adjust content type if needed
+        ),
+    );
 
-    if (!file_exists($cache_file) && file_exists($optifer_folder . '/desktop_' . md5($slug) . '.css')) {
-        $url = add_query_arg('creating_cache', '', $url);
-        wp_remote_get($url, array('timeout' => 20));
+    // Send the POST request
+    $response = wp_remote_post($api_endpoint, $args);
+
+    // Check for errors and handle the response
+    if (is_wp_error($response)) {
+        // There was an error with the request
+        error_log( 'Error: ' . $response->get_error_message());
     }
 }
 
@@ -146,7 +164,8 @@ function berqwp_gen_critical_css($critical_css_url)
 }
 
 
-function berqwp_extract_most_used_font_face($css) {
+function berqwp_extract_most_used_font_face($css)
+{
     // Match all font-face declarations
     preg_match_all('/@font-face\s*{[^}]*}/is', $css, $font_face_matches);
 
@@ -175,4 +194,54 @@ function berqwp_extract_most_used_font_face($css) {
     }
 
     return null; // Return null if no font-face found
+}
+
+function berqwp_get_html($url)
+{
+    $response = wp_remote_get($url.'?creating_cache', ['timeout' => 30]);
+
+    if (is_wp_error($response)) {
+        // There was an error making the request
+        return false;
+    }
+
+    $pageHTML = wp_remote_retrieve_body($response);
+
+    return $pageHTML;
+
+}
+
+function berqwp_remove_tracking_params($slug) {
+    // List of tracking parameters to remove
+    $tracking_params = array(
+        'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+        'gclid', 'fbclid', 'msclkid'
+    );
+
+    // Parse the provided slug
+    $url_parts = parse_url($slug);
+
+    // Get the current URL parameters
+    $url_params = array();
+    if (isset($url_parts['query'])) {
+        parse_str($url_parts['query'], $url_params);
+    }
+
+    // Remove specified tracking parameters from the URL
+    foreach ($tracking_params as $param) {
+        if (isset($url_params[$param])) {
+            unset($url_params[$param]);
+        }
+    }
+
+    // Build the new query string
+    $new_query_string = http_build_query($url_params);
+
+    // Reconstruct the URL with the new query string
+    $new_slug = $url_parts['path'];
+    if (!empty($new_query_string)) {
+        $new_slug .= '?' . $new_query_string;
+    }
+
+    return $new_slug;
 }

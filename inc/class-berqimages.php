@@ -7,18 +7,38 @@ if (class_exists('berqWP')) {
     {
         function __construct()
         {
-            add_action('add_attachment', [$this, 'generate_webp_images']);
-            add_filter('wp_calculate_image_srcset', [$this, 'replace_srcset_with_webp']);
-            
+            $license_key = get_option('berqwp_license_key');
+            $key_response = $this->verify_license_key($license_key);
+
+            if (!empty($key_response) && $key_response->result == 'success' && $key_response->status == 'active') {
+                add_action('add_attachment', [$this, 'generate_webp_images']);
+                add_filter('wp_calculate_image_srcset', [$this, 'replace_srcset_with_webp'], 999, 5);
+                // add_action('init', [$this, 'delete_webp_images_for_existing']);
+                // add_action('init', [$this, 'generate_webp_images_for_existing']);
+            }
         }
 
-        function replace_srcset_with_webp($sources)
+        function replace_srcset_with_webp($sources, $size_array, $image_src, $image_meta, $attachment_id)
         {
-            foreach ($sources as &$source) {
-                $webp_url = str_replace(array('.jpg', '.jpeg', '.png'), '.webp', $source['url']);
-                $file_path = str_replace(get_site_url(), ABSPATH, $webp_url);
-                if (file_exists($file_path) && filesize($file_path) > 0) {
-                    $source['url'] = $webp_url;
+            if (isset($_GET['creating_cache'])) {
+                foreach ($sources as &$source) {
+    
+                    if (
+                        stripos($source['url'], '.jpg') !== false ||
+                        stripos($source['url'], '.jpeg') !== false ||
+                        stripos($source['url'], '.png') !== false
+                    ) {
+                        $webp_url = str_replace(array('.jpg', '.jpeg', '.png'), '.webp', $source['url']);
+                        $file_path = str_replace(get_site_url(), ABSPATH, $webp_url);
+        
+                        if (!file_exists($file_path) && isset($_GET['creating_cache'])) {
+                            $this->generate_webp_images($attachment_id);
+                        }
+        
+                        if (file_exists($file_path) && filesize($file_path) > 0) {
+                            $source['url'] = $webp_url;
+                        }
+                    }
                 }
             }
             return $sources;
@@ -140,7 +160,7 @@ if (class_exists('berqWP')) {
                 return $webp_support;
             } 
             return false;
-        }        
+        }
 
 
         function generate_webp_images($attachment_id)
@@ -245,7 +265,7 @@ if (class_exists('berqWP')) {
                 }
             }
         }
-        
+
         function delete_webp_images($attachment_id)
         {
             $file = get_attached_file($attachment_id);
@@ -302,7 +322,38 @@ if (class_exists('berqWP')) {
             }
         }
 
+        // Generate webP images for existing images in the media library
+        function generate_webp_images_for_existing()
+        {
+            $args = array(
+                'post_type' => 'attachment',
+                'post_mime_type' => 'image',
+                'post_status' => 'inherit',
+                'posts_per_page' => -1,
+            );
 
+            $attachments = get_posts($args);
+
+            foreach ($attachments as $attachment) {
+                $this->generate_webp_images($attachment->ID);
+            }
+        }
+
+        function delete_webp_images_for_existing()
+        {
+            $args = array(
+                'post_type' => 'attachment',
+                'post_mime_type' => 'image',
+                'post_status' => 'inherit',
+                'posts_per_page' => -1,
+            );
+
+            $attachments = get_posts($args);
+
+            foreach ($attachments as $attachment) {
+                $this->remove_webp_image($attachment->ID);
+            }
+        }
     }
 
     $berqImages = new berqImages();

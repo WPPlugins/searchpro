@@ -1,16 +1,17 @@
 <?php
-if (!defined('ABSPATH'))
-    exit;
+if (!defined('ABSPATH')) exit;
 ?>
 <div id="dashboard">
     <h2 class="berq-tab-title">Dashboard</h2>
+    <?php if (!$this->is_key_verified) { ?>
     <div class="berq-info-box unlock-js-optimization">
         <h3>🚀 Unlock Full Potential with BerqWP Premium!</h3>
         <p>While BerqWP Lite offers fantastic features, our premium version enhances performance even further with <b>JavaScript Optimization</b>. Boost speed, improve SEO, and deliver a seamless user experience.</p>
-        <a href="https://berqwp.com/" target="_blank" class="upgrade-btn">Unlock JavaScript Optimization</a>
+        <a href="https://berqwp.com/" target="_blank" class="upgrade-btn">Unlock 90+ Mobile & Desktop Score</a>
     </div>
+    <?php } ?>
     <div class="berq-info-box before-after-comparision">
-        <h3 class="berq-box-title">Google PageSpeed Score Comparison</h3>
+    <h3 class="berq-box-title">Google PageSpeed Score Comparison</h3>
         <div class="without-berqwp">
             <div class="berq-speed-score"></div>
             <p class="device-type">Device: Mobile</p>
@@ -23,9 +24,9 @@ if (!defined('ABSPATH'))
             <div class="berq-speed-score"></div>
             <p class="device-type">Device: Mobile</p>
             <p class="website-url">
-                <?php
+                <?php 
                 $cache_directory = optifer_cache . '/html/';
-                $is_home_ready = file_exists($cache_directory . 'berq_cache_html_' . md5('/') . '.html');
+                $is_home_ready = file_exists($cache_directory . md5('/') . '.html');
                 $msg = '';
                 if ($is_home_ready == false) {
                     $msg = '<br>This page is currently being optimized';
@@ -35,6 +36,22 @@ if (!defined('ABSPATH'))
             <h4>With BerqWP</h4>
         </div>
     </div>
+    <?php if ($this->is_key_verified) { ?>
+    <div class="berq-info-box">
+        <h3 class="berq-box-title">My Account</h3>
+        <div class="berq-box-content">
+            <p>License:
+                <?php echo sanitize_text_field( $this->key_response->product_ref ); ?>
+            </p>
+            <p>License status:
+                <?php echo sanitize_text_field( $this->key_response->status ); ?>
+            </p>
+            <p>Expiration date:
+                <?php echo sanitize_text_field( $this->key_response->date_expiry ); ?>
+            </p>
+        </div>
+    </div>
+    <?php } ?>
     <div class="berq-dual-box">
         <div class="berq-info-box">
             <h3 class="berq-box-title">Cached Pages</h3>
@@ -48,12 +65,8 @@ if (!defined('ABSPATH'))
         <div class="berq-info-box">
             <h3 class="berq-box-title">Quick Actions</h3>
             <div class="berq-box-content">
-                <a href="<?php echo esc_attr(wp_nonce_url(admin_url('admin-post.php?action=clear_cache'), 'clear_cache_action')); ?>"
-                    class="berq-btn">Flush cache</a>
-                <a href="<?php echo esc_attr(wp_nonce_url(admin_url('admin-post.php?action=berq_warmup_cache'), 'berq_warmup_cache_action')); ?>"
-                    class="berq-btn" style="display:none">Force cache warmup</a>
-                <a href="<?php echo esc_attr(wp_nonce_url(admin_url('admin-post.php?action=delete_critical_css'), 'delete_critical_css_action')); ?>"
-                    class="berq-btn">Regenerate critical CSS</a>
+                <a href="<?php echo esc_attr(wp_nonce_url(admin_url('admin-post.php?action=clear_cache'), 'clear_cache_action')); ?>" class="berq-btn">Flush cache</a>
+                <a href=https://berqwp.com/dashboard/" target="_blank" class="berq-btn">View dashboard</a>
             </div>
         </div>
 

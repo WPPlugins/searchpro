@@ -2,8 +2,8 @@
 Contributors: thevisionofhamza
 Tags: cache, optimization, WebP images, lazyload, critical css, optimize fonts, core web vitals, pagespeed, seo, optimize, image optimization, caching, defer css javascript,
 Requires at least: 5.3
-Tested up to: 6.3.2
-Stable tag: 1.3.58
+Tested up to: 6.4.1
+Stable tag: 1.4.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -31,16 +31,15 @@ Website speed plays a crucial role in SEO. If your website loads slowly, you ris
 
 ## ⚡️ Premium Features:
 
-- **JavaScript Optimization**: BerqWP Premium offers specialized JavaScript optimization features, including JS delay and JS defer. It provides three distinct JavaScript optimization modes to address Core Web Vitals issues, such as render blocking. BerqWP Premium ensures that your website not only passes Core Web Vitals but also achieves a speed score of 90+ for both mobile and desktop. We offer a 5-day free trial, with no card required.
+- **JavaScript Optimization**: BerqWP Premium offers specialized JavaScript optimization features, including JS delay and JS defer. It provides three distinct JavaScript optimization modes to address Core Web Vitals issues, such as render blocking. BerqWP Premium ensures that your website not only passes Core Web Vitals but also achieves a speed score of 90+ for both mobile and desktop.
 
 ## 🧪 Test your website for free:
 [Visit our website](https://berqwp.com/?utm_source=wordpress-repo-test), enter your website URL, and click the "Boost Now" button to test BerqWP Premium’s optimization. See the difference our plugin can make for your website's Google PageSpeed scores.
 
-## ⚙️ How to set up BerqWP Lite/Premium in 4 Steps?
+## ⚙️ How to set up BerqWP Lite/Premium in 3 Steps?
 1. Install and activate the plugin.
 2. Activate the license key (for premium users only).
-3. Navigate to the "Image Optimization" tab and select "Bulk convert WebP" to initiate image optimization.
-4. Relax and take it easy. Our automatic cache warm-up mechanism will handle the rest for you.
+3. Relax and take it easy. Our automatic cache warm-up mechanism will handle the rest for you.
 
 ## 🤔 Who should purchase BerqWP Premium?
 BerqWP Premium is designed to optimize JavaScript-heavy websites. If you have a simple business website or blog with minimal JavaScript, you can opt for BerqWP Lite."
@@ -82,9 +81,6 @@ BerqWP is designed to be compatible with the majority of WordPress themes and pl
 = Does BerqWP support e-commerce websites? =
 Absolutely! BerqWP is compatible with popular e-commerce plugins like WooCommerce, ensuring your online store runs smoothly and quickly.
 
-= Do you offer a free trial for BerqWP? =
-Yes, we offer a 5-day free trial for new users to test out all the premium features of BerqWP.
-
 = Will BerqWP break my website? =
 BerqWP is designed to optimize without causing issues. However, if you experience any problems, simply clear the cache or contact our support.
 
@@ -99,12 +95,19 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 
 == Screenshots ==
 1. BerqWP Premium dashboard.
-2. BerqWP Premium results comparision.
+2. BerqWP Premium results comparison.
 3. BerqWP Lite sandbox optimization mode.
 4. BerqWP Lite dashboard.
 5. BerqWP Testimonials.
 
 == Changelog ==
+
+= 1.4.1 =
+* Combined BerqWP Lite & Premium.
+* Integrated the Photon Engine for cloud based optimization.
+* BerqWP has become a 100% automatic speed optimization tool.
+* Automatically converts images into WebP.
+* Fixed bugs.
 
 = 1.3.58 =
 * Fixed some bugs.
@@ -129,7 +132,7 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 * Added automatic cleaning for BerqWP scheduled tasks.
 
 = 1.3.51 =
-* Ehanced JavaScript-based lazy loading for images.
+* Enhanced JavaScript-based lazy loading for images.
 * Added placeholder image for lazy loading.
 
 = 1.3.5 =

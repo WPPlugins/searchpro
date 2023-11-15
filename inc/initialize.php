@@ -34,7 +34,7 @@ if (get_option('berqwp_lazyload_youtube_embed') == null) {
 }
 
 if (get_option('berqwp_javascript_execution_mode') == null) {
-    update_option('berqwp_javascript_execution_mode', 0);
+    update_option('berqwp_javascript_execution_mode', 1);
 }
 
 if (get_option('berqwp_enable_preload_mostly_used_font') == null) {

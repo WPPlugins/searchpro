@@ -3,11 +3,6 @@ if (!defined('ABSPATH')) exit;
 ?>
 <div id="script-manager" style="display:none">
     <h2 class="berq-tab-title">Script Manager</h2>
-    <div class="berq-info-box unlock-js-optimization">
-        <h3>🚀 Unlock Full Potential with BerqWP Premium!</h3>
-        <p>While BerqWP Lite offers fantastic features, our premium version enhances performance even further with <b>JavaScript Optimization</b>. Boost speed, improve SEO, and deliver a seamless user experience.</p>
-        <a href="https://berqwp.com/" target="_blank" class="upgrade-btn">Unlock JavaScript Optimization</a>
-    </div>
     <div class="berq-info-box">
         <h3 class="berq-box-title">Disable emojis</h3>
         <div class="berq-box-content">
@@ -23,13 +18,33 @@ if (!defined('ABSPATH')) exit;
     <div class="berq-info-box">
         <h3 class="berq-box-title">LazyLoad YouTube embeds</h3>
         <div class="berq-box-content">
-            <p>Load YouTube videos only when the user scrolls to them.</p>
             <label class="berq-check">
                 <input type="checkbox" name="berqwp_lazyload_youtube_embed" <?php checked(1, get_option('berqwp_lazyload_youtube_embed'), true); ?>>
                 Enable lazyload for YouTube videos
             </label>
         </div>
     </div>
+
+    <?php if ($this->is_key_verified) { ?>
+    <div class="berq-info-box">
+        <h3 class="berq-box-title">JavaScript execution mode</h3>
+        <div class="berq-box-content">
+            <p>BerqWP offers three JavaScript optimization modes, so every JavaScript-heavy website can unlock its true potential.</p>
+            <label class="berq-check">
+                <input type="radio" name="berqwp_javascript_execution_mode" value="1" <?php echo get_option('berqwp_javascript_execution_mode') == 1 ? 'checked': ''; ?>>
+                Delay & inline first execution
+            </label>
+            <label class="berq-check">
+                <input type="radio" name="berqwp_javascript_execution_mode" value="0" <?php echo get_option('berqwp_javascript_execution_mode') == 0 ? 'checked': ''; ?>>
+                Delay & sequential execution
+            </label>
+            <label class="berq-check">
+                <input type="radio" name="berqwp_javascript_execution_mode" value="2" <?php echo get_option('berqwp_javascript_execution_mode') == 2 ? 'checked': ''; ?>>
+                Defer JavaScript (Safe)
+            </label>
+        </div>
+    </div>
+    <?php } ?>
     <div class="berq-info-box">
         <h3 class="berq-box-title">Preload mostly used font-face</h3>
         <div class="berq-box-content">

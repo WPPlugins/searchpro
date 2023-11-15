@@ -27,6 +27,7 @@ if (file_exists($optifer_critical_css)) {
   echo '<style data-berqwp id="berqwp-critical-css">' . $criticalCSS . '</style>';
 }
 ?>
+
 <script data-berqwp>
   var preloadLinks = document.querySelectorAll('link[rel="preload"]');
   preloadLinks.forEach(function (link) {

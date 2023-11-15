@@ -1,12 +1,18 @@
 <?php
-if (!defined('ABSPATH')) exit;
+if (!defined('ABSPATH'))
+	exit;
 
 if (!class_exists('berqWP')) {
 	class berqWP
 	{
 
+		public $is_key_verified = false;
+		public $key_response = false;
+
 		function __construct()
 		{
+			add_action('init', [$this, 'initialize']);
+
 			if (!is_admin()) {
 				add_action('wp_head', [$this, 'optifer_css']);
 			}
@@ -14,14 +20,42 @@ if (!class_exists('berqWP')) {
 			require_once optifer_PATH . '/api/register_apis.php';
 
 			add_action('admin_menu', [$this, 'register_menu']);
-			add_action('init', [$this, 'berq_post_types'], 20);
+			// add_action('init', [$this, 'berq_post_types'], 20);
 			add_action('admin_notices', [$this, 'notices']);
 
+			// if (get_option('berqwp_disable_emojis') == 1) {
+			// 	add_action('init', [$this, 'disable_emoji']);
+			// }
+
+			add_filter('plugin_action_links_searchpro/berqwp.php', [$this, 'plugin_settings_links']);
+		}
+
+		function initialize()
+		{
+			$this->save_settings();
+			$this->berq_post_types();
+
 			if (get_option('berqwp_disable_emojis') == 1) {
-				add_action('init', [$this, 'disable_emoji']);
+				$this->disable_emoji();
 			}
-			
-			add_filter('plugin_action_links_berqwp-lite/berqwp-lite.php', [$this, 'plugin_settings_links']);
+
+			if (!empty(get_option('berqwp_license_key'))) {
+				$license_key = get_option('berqwp_license_key');
+				$key_response = $this->verify_license_key($license_key);
+
+				if (!empty($key_response) && $key_response->result == 'success' && $key_response->status == 'active') {
+					$this->is_key_verified = true;
+					$this->key_response = $key_response;
+
+				} else {
+					$this->is_key_verified = false;
+				}
+			}
+		}
+
+		function save_settings()
+		{
+			require_once optifer_PATH . '/admin/save-settings.php';
 		}
 
 		function berqwp_cleanup_completed_and_failed_tasks()
@@ -57,50 +91,68 @@ if (!class_exists('berqWP')) {
 			}
 		}
 
-		function notices() {
+		function notices()
+		{
 			$notice = '<div class="notice notice-info is-dismissible">';
 			$notice .= '<p>';
 			$notice .= '🎉 <b>Loving BerqWP\'s performance? 🚀</b> Show some love and help us grow 👉 - <a href="https://wordpress.org/support/plugin/searchpro/reviews/#new-post" target="_blank">Rate us 5 Stars ⭐️⭐️⭐️⭐️⭐️</a>. Your insights shape our journey.';
 			$notice .= '</p>';
 			$notice .= '</div>';
 			echo $notice;
-			
+
 			if (berq_is_localhost()) {
 				?>
-                <div class="notice notice-error">
-                    <p><b>Localhost Detected:</b> BerqWP doesn't operate in a localhost environment.</p>
-                </div>
-                <?php
+				<div class="notice notice-error">
+					<p><b>Localhost Detected:</b> BerqWP doesn't operate in a localhost environment.</p>
+				</div>
+				<?php
 			}
 
-			if (class_exists( 'Jetpack' ) && Jetpack::is_module_active( 'photon' )) {
+			if (class_exists('Jetpack') && Jetpack::is_module_active('photon')) {
 				?>
-                <div class="notice notice-warning">
-                    <p><b>BerqWP Conflict Alert:</b> Please deactivate Jetpack's image optimization from <a href="<?php echo esc_attr(get_admin_url().'admin.php?page=jetpack#/performance')?>">here</a> and then <b>flush the cache</b>.</p>
-                </div>
-                <?php
+				<div class="notice notice-warning">
+					<p><b>BerqWP Conflict Alert:</b> Please deactivate Jetpack's image optimization from <a
+							href="<?php echo esc_attr(get_admin_url() . 'admin.php?page=jetpack#/performance') ?>">here</a> and then
+						<b>flush the cache</b>.</p>
+				</div>
+				<?php
 			}
 
 			$conflicting_plugins = array(
-				'autoptimize/autoptimize.php',                       // Autoptimize
-				'wp-super-cache/wp-cache.php',                       // WP Super Cache
-				'w3-total-cache/w3-total-cache.php',                 // W3 Total Cache
-				'wp-fastest-cache/wpFastestCache.php',               // WP Fastest Cache
-				'litespeed-cache/litespeed-cache.php',               // LiteSpeed Cache
-				'cache-enabler/cache-enabler.php',                   // Cache Enabler
-				'hummingbird-performance/wp-hummingbird.php',        // Hummingbird – Speed up, Cache, Optimize Your CSS and JS
-				'sg-cachepress/sg-cachepress.php',                   // SiteGround Optimizer (for those hosted on SiteGround)
-				'wp-rocket/wp-rocket.php',                           // WP Rocket
-				'breeze/breeze.php',                                 // Breeze (Cloudways)
-				'comet-cache/comet-cache.php',                       // Comet Cache
-				'hyper-cache/plugin.php',                            // Hyper Cache
-				'simple-cache/simple-cache.php',                     // Simple Cache
-				'wp-optimize/wp-optimize.php',                       // WP-Optimize
-				'swift-performance-lite/performance.php',            // Swift Performance Lite
-				'nitropack/nitropack.php'                            // NitroPack
+				'autoptimize/autoptimize.php',
+				// Autoptimize
+				'wp-super-cache/wp-cache.php',
+				// WP Super Cache
+				'w3-total-cache/w3-total-cache.php',
+				// W3 Total Cache
+				'wp-fastest-cache/wpFastestCache.php',
+				// WP Fastest Cache
+				'litespeed-cache/litespeed-cache.php',
+				// LiteSpeed Cache
+				'cache-enabler/cache-enabler.php',
+				// Cache Enabler
+				'hummingbird-performance/wp-hummingbird.php',
+				// Hummingbird – Speed up, Cache, Optimize Your CSS and JS
+				'sg-cachepress/sg-cachepress.php',
+				// SiteGround Optimizer (for those hosted on SiteGround)
+				'wp-rocket/wp-rocket.php',
+				// WP Rocket
+				'breeze/breeze.php',
+				// Breeze (Cloudways)
+				'comet-cache/comet-cache.php',
+				// Comet Cache
+				'hyper-cache/plugin.php',
+				// Hyper Cache
+				'simple-cache/simple-cache.php',
+				// Simple Cache
+				'wp-optimize/wp-optimize.php',
+				// WP-Optimize
+				'swift-performance-lite/performance.php',
+				// Swift Performance Lite
+				'nitropack/nitropack.php' // NitroPack
 				// Add more plugins to the list as needed
 			);
-			
+
 
 			foreach ($conflicting_plugins as $plugin) {
 				if (is_plugin_active($plugin)) {
@@ -111,23 +163,75 @@ if (!class_exists('berqWP')) {
 			}
 		}
 
-		function berq_post_types() {
-			 // Get post type names
-			 $post_type_names = get_post_types(array('public' => true), 'names');
-			 unset($post_type_names['attachment']);
-    
-			 // Save the names in a WordPress option
-			 update_option('berqwp_post_type_names', $post_type_names);
+		function berq_post_types()
+		{
+			// Get post type names
+			$post_type_names = get_post_types(array('public' => true), 'names');
+			unset($post_type_names['attachment']);
 
-			 //  Cleanup actions
+			// Save the names in a WordPress option
+			update_option('berqwp_post_type_names', $post_type_names);
+
+			//  Cleanup actions
 			$this->berqwp_cleanup_completed_and_failed_tasks();
 		}
 
-		function plugin_settings_links($links) {
+		function plugin_settings_links($links)
+		{
 			$mylinks = array(
-				'<a href="' . admin_url( 'admin.php?page=berqwp' ) . '">Settings</a>',
+				'<a href="' . admin_url('admin.php?page=berqwp') . '">Settings</a>',
 			);
-			return array_merge( $links, $mylinks );
+
+			return array_merge($links, $mylinks);
+		}
+
+		function verify_license_key($license_key, $action = 'slm_check')
+		{
+			// Action
+			// slm_activate
+			// slm_deactivate
+			// slm_check
+
+			$api_params = array(
+				'slm_action' => $action,
+				'secret_key' => BERQ_SECRET,
+				'license_key' => $license_key,
+				'registered_domain' => $_SERVER['SERVER_NAME'],
+			);
+
+			// Send query to the license manager server
+			$response = (array) wp_remote_get(add_query_arg($api_params, BERQ_SERVER), array('timeout' => 20, 'sslverify' => false));
+
+
+			// if wp_remote_get didn't work
+			if (is_array($response) && empty($response['body'])) {
+				// Create context options with headers
+				$context_options = [
+					"ssl" => array(
+						"verify_peer" => false,
+						"verify_peer_name" => false,
+					),
+					'http' => [
+						'method' => 'GET',
+						'header' => [
+							'Content-Type: application/json',
+						],
+					],
+				];
+
+				// Create a stream context
+				$context = stream_context_create($context_options);
+
+				// Make the GET request
+				$response = json_decode(file_get_contents(add_query_arg($api_params, BERQ_SERVER), false, $context));
+			}
+
+			if (is_array($response)) {
+				return json_decode($response['body']);
+			} else {
+				return $response;
+			}
+
 		}
 
 		// Disable emoji functionality
@@ -171,7 +275,7 @@ if (!class_exists('berqWP')) {
 		{
 			require_once optifer_PATH . 'api/delete_images.php';
 		}
-		
+
 		function clear_cache(WP_REST_Request $request)
 		{
 			require_once optifer_PATH . 'api/clear_cache.php';
@@ -182,18 +286,29 @@ if (!class_exists('berqWP')) {
 			require_once optifer_PATH . 'api/warmup_cache.php';
 		}
 
+		function store_webp(WP_REST_Request $request)
+		{
+			require_once optifer_PATH . 'api/store_webp.php';
+		}
+
+		function store_cache(WP_REST_Request $request)
+		{
+			require_once optifer_PATH . 'api/store_cache.php';
+		}
+
 		function register_menu()
 		{
 			$svg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 			<path fill-rule="evenodd" clip-rule="evenodd" d="M6.43896 0H17.561C21.1172 0 24 2.88287 24 6.43903V17.561C24 21.1171 21.1172 24 17.561 24H6.43896C2.88281 24 0 21.1171 0 17.561V6.43903C0 2.88287 2.88281 0 6.43896 0ZM15.7888 4.09753L8.59961 12.7534H12.3517L7.02441 20.4878L16.3903 11.0222L12.7814 10.3799L15.7888 4.09753Z" fill="#1F71FF"/>
 			</svg>';
 
-			add_menu_page('BerqWP', 'BerqWP', 'manage_options', 'berqwp', [$this, 'admin_page'], 'data:image/svg+xml;base64,' . base64_encode( $svg ), 10);
+			add_menu_page('BerqWP', 'BerqWP', 'manage_options', 'berqwp', [$this, 'admin_page'], 'data:image/svg+xml;base64,' . base64_encode($svg), 10);
 		}
 
 		function admin_page()
 		{
 			require_once optifer_PATH . 'admin/admin-page.php';
+
 		}
 
 
@@ -205,7 +320,7 @@ if (!class_exists('berqWP')) {
 			require_once optifer_PATH . 'inc/optifer_css.php';
 		}
 
-
 	}
+
 	$berqWP = new berqWP();
 }

@@ -47,5 +47,23 @@ add_action('rest_api_init', function () {
             'callback' => [$this, 'warmup_cache'],
         )
     );
+
+    register_rest_route(
+        'optifer/v1',
+        '/store-webp',
+        array(
+            'methods' => 'POST',
+            'callback' => [$this, 'store_webp'],
+        )
+    );
+
+    register_rest_route(
+        'optifer/v1',
+        '/store-cache',
+        array(
+            'methods' => 'POST',
+            'callback' => [$this, 'store_cache'],
+        )
+    );
     
 });
