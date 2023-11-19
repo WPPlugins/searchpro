@@ -13,9 +13,9 @@ if (!class_exists('berqWP')) {
 		{
 			add_action('init', [$this, 'initialize']);
 
-			if (!is_admin()) {
-				add_action('wp_head', [$this, 'optifer_css']);
-			}
+			// if (!is_admin()) {
+			// 	add_action('wp_head', [$this, 'optifer_css']);
+			// }
 
 			require_once optifer_PATH . '/api/register_apis.php';
 

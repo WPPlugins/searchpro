@@ -12,7 +12,7 @@ if (!defined('ABSPATH'))
                     website
                     performance by reducing image file sizes without compromising quality. It does
                     not
-                    modify the original images.</p>
+                    modify the original images. <br><br> <a href="https://berqwp.com/help-center/should-i-bulk-convert-all-images-into-webp/" target="_blank">Read why you shouldn't bulk convert to WebP</a></p>
                 <table class="berq-image-settings">
                     <tr>
                         <td>

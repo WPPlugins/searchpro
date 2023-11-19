@@ -211,12 +211,9 @@ function berqwp_get_html($url)
 
 }
 
-function berqwp_remove_tracking_params($slug) {
+function berqwp_remove_ignore_params($slug) {
     // List of tracking parameters to remove
-    $tracking_params = array(
-        'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
-        'gclid', 'fbclid', 'msclkid'
-    );
+    $tracking_params = get_option('berq_ignore_urls_params', []);
 
     // Parse the provided slug
     $url_parts = parse_url($slug);

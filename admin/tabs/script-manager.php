@@ -32,7 +32,7 @@ if (!defined('ABSPATH')) exit;
             <p>BerqWP offers three JavaScript optimization modes, so every JavaScript-heavy website can unlock its true potential.</p>
             <label class="berq-check">
                 <input type="radio" name="berqwp_javascript_execution_mode" value="1" <?php echo get_option('berqwp_javascript_execution_mode') == 1 ? 'checked': ''; ?>>
-                Delay & inline first execution
+                Delay & inline first execution (Recommended)
             </label>
             <label class="berq-check">
                 <input type="radio" name="berqwp_javascript_execution_mode" value="0" <?php echo get_option('berqwp_javascript_execution_mode') == 0 ? 'checked': ''; ?>>

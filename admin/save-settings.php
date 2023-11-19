@@ -64,9 +64,9 @@ if (isset($_POST['berqwp_save_nonce'])) {
     }
 
     if (!empty($_POST['berqwp_license_key'])) {
-        // if (berq_is_localhost()) {
-        //     return;
-        // }
+        if (berq_is_localhost()) {
+            return;
+        }
         $key = sanitize_text_field($_POST['berqwp_license_key']);
         $key_response = $this->verify_license_key($key, 'slm_activate');
 
@@ -91,6 +91,27 @@ if (isset($_POST['berqwp_save_nonce'])) {
         if (!empty($key_response) && $key_response->result == 'success') {
             update_option('berqwp_license_key', '');
         }
+    }
+
+    if (!empty($_POST['berq_exclude_urls'])) {
+        $urls = sanitize_textarea_field($_POST['berq_exclude_urls']);
+        $urls_array = explode("\n", $urls);
+
+        if (!empty($urls_array)) {
+            update_option('berq_exclude_urls', $urls_array);
+        }
+
+    }
+    
+
+    if (!empty($_POST['berq_ignore_urls_params'])) {
+        $urls = sanitize_textarea_field($_POST['berq_ignore_urls_params']);
+        $urls_array = explode("\n", $urls);
+
+        if (!empty($urls_array)) {
+            update_option('berq_ignore_urls_params', $urls_array);
+        }
+
     }
 
     ?>

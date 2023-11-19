@@ -3,7 +3,7 @@ Contributors: thevisionofhamza
 Tags: cache, optimization, WebP images, lazyload, critical css, optimize fonts, core web vitals, pagespeed, seo, optimize, image optimization, caching, defer css javascript,
 Requires at least: 5.3
 Tested up to: 6.4.1
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -101,6 +101,13 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 5. BerqWP Testimonials.
 
 == Changelog ==
+
+= 1.4.2 =
+* Added page exclusions for caching.
+* Added option to ignore URL parameters for caching.
+* Removed caching for logged-in users.
+* Removed caching lifespan.
+* Resolved the issue with the Gutenberg image block "Click to expand" feature.
 
 = 1.4.1 =
 * Combined BerqWP Lite & Premium.

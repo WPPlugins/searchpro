@@ -66,7 +66,7 @@ if (!defined('ABSPATH')) exit;
             <h3 class="berq-box-title">Quick Actions</h3>
             <div class="berq-box-content">
                 <a href="<?php echo esc_attr(wp_nonce_url(admin_url('admin-post.php?action=clear_cache'), 'clear_cache_action')); ?>" class="berq-btn">Flush cache</a>
-                <a href=https://berqwp.com/dashboard/" target="_blank" class="berq-btn">View dashboard</a>
+                <a href=https://berqwp.com/help-center/" target="_blank" class="berq-btn">Visit help center</a>
             </div>
         </div>
 
@@ -75,7 +75,7 @@ if (!defined('ABSPATH')) exit;
         <h3 class="berq-box-title">Sandbox</h3>
         <div class="berq-box-content">
             <p>The Sandbox feature allows you to test BerqWP's optimizations without impacting real
-                visitors.</p>
+                visitors. <a href="https://berqwp.com/help-center/sandbox-mode-and-how-to-use-it/" target="_blank">Learn more</a> </p>
             <label class="berq-check">
                 <input type="checkbox" name="berqwp_enable_sandbox" <?php checked(1, get_option('berqwp_enable_sandbox'), true); ?>>
                 Enable sandbox

@@ -5,14 +5,6 @@ if (get_option('berqwp_enable_sandbox') == null) {
     update_option('berqwp_enable_sandbox', 0);
 }
 
-if (get_option('berqwp_enable_cache_for_loggedin') == null) {
-    update_option('berqwp_enable_cache_for_loggedin', 0);
-}
-
-if (get_option('berqwp_cache_lifespan') == null) {
-    update_option('berqwp_cache_lifespan', 10);
-}
-
 if (get_option('berqwp_webp_max_width') == null) {
     update_option('berqwp_webp_max_width', 1920);
 }
@@ -39,4 +31,8 @@ if (get_option('berqwp_javascript_execution_mode') == null) {
 
 if (get_option('berqwp_enable_preload_mostly_used_font') == null) {
     update_option('berqwp_enable_preload_mostly_used_font', 0);
+}
+
+if (get_option('berq_ignore_urls_params') == null) {
+    update_option('berq_ignore_urls_params', ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'msclkid']);
 }

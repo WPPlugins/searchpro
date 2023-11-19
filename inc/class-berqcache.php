@@ -243,7 +243,7 @@ if (class_exists('berqWP')) {
         function html_cache()
         {
             // Check if the current user is logged in or if it's a POST request
-            if ((is_user_logged_in() && get_option('berqwp_enable_cache_for_loggedin') == 0) || $_SERVER['REQUEST_METHOD'] === 'POST') {
+            if (is_user_logged_in() || $_SERVER['REQUEST_METHOD'] === 'POST') {
                 return;
             }
 
@@ -251,9 +251,15 @@ if (class_exists('berqWP')) {
                 return;
             }
 
-            $slug = berqwp_remove_tracking_params($_SERVER['REQUEST_URI']);
+            $slug = berqwp_remove_ignore_params($_SERVER['REQUEST_URI']);
 
             if (isset($_GET['creating_cache'])) {
+                return;
+            }
+
+            $pages_to_exclude = get_option('berq_exclude_urls', []);
+
+            if (in_array(get_site_url() . $_SERVER['REQUEST_URI'], $pages_to_exclude)) {
                 return;
             }
 
@@ -269,21 +275,7 @@ if (class_exists('berqWP')) {
 
             // Generate a unique cache key based on the current page URL
             $cache_key = md5($slug);
-            if (is_user_logged_in()) {
-                $current_user = wp_get_current_user();
-                $user_id = $current_user->ID;
-                $cache_key = 'berq_cache_html_loggedin_' . $user_id . md5($slug);
-            }
-
             $cache_file = $cache_directory . $cache_key . '.html';
-
-            if (is_user_logged_in()) {
-                if (get_file_age_in_hours($cache_file) > 0.5) {
-                    if (is_file($cache_file)) {
-                        unlink($cache_file);
-                    }
-                }
-            }
 
 
             // If the cached HTML file exists, serve it and stop further execution

@@ -42,16 +42,13 @@ $cached_pages = count($cache_files);
                     <p>Flush Cache, Sandbox Mode, Cached Pages</p>
                 </div>
                 <div class="berqwp-tab" data-tab="cache-management">Cache Management
-                    <p>Cache Lifespan, Cache For Loggedin Users</p>
+                    <p>Exclude Pages, Ignore URL Parameters</p>
                 </div>
                 <div class="berqwp-tab" data-tab="image-optimization">Image Optimization
                     <p>WebP Images, Image Resize, LazyLoad</p>
                 </div>
                 <div class="berqwp-tab" data-tab="script-manager">Script Manager
                     <p>JavaScript Modes, Emojis, YouTube, Fonts</p>
-                </div>
-                <div class="berqwp-tab" data-tab="optimization-guide">Optimization Guide
-                    <p>2-Step Optimization Guide</p>
                 </div>
                 <div class="berqwp-tab" data-tab="activate-license">License
                     <p>Unlock BerqWP Premium Features</p>
@@ -65,7 +62,6 @@ $cached_pages = count($cache_files);
                     require_once optifer_PATH . '/admin/tabs/cache-management.php';
                     require_once optifer_PATH . '/admin/tabs/image-optimization.php';
                     require_once optifer_PATH . '/admin/tabs/script-manager.php';
-                    require_once optifer_PATH . '/admin/tabs/optimization-guide.php';
                     require_once optifer_PATH . '/admin/tabs/activate-license.php';
                     ?>
                 </form>
