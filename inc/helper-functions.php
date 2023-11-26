@@ -91,6 +91,39 @@ function berq_is_localhost()
     return false;
 }
 
+
+function berqwp_extract_most_used_font_face($css)
+{
+    // Match all font-face declarations
+    preg_match_all('/@font-face\s*{[^}]*}/is', $css, $font_face_matches);
+
+    $font_faces = $font_face_matches[0];
+    $font_usage_count = [];
+
+    foreach ($font_faces as $font_face) {
+        // Extract font family name from the font-face declaration
+        if (preg_match('/font-family:\s*([\'"])(.+?)\1/', $font_face, $family_matches)) {
+            $font_family = $family_matches[2];
+
+            // Count how many times this font family is used in the CSS
+            $font_usage_count[$font_family] = substr_count($css, $font_family);
+        }
+    }
+
+    // Find the most used font family
+    arsort($font_usage_count);
+    $most_used_font_family = key($font_usage_count);
+
+    // Return the corresponding font-face declaration
+    foreach ($font_faces as $font_face) {
+        if (strpos($font_face, $most_used_font_family) !== false) {
+            return $font_face;
+        }
+    }
+
+    return null; // Return null if no font-face found
+}
+
 function berqwp_remove_ignore_params($slug) {
     // List of tracking parameters to remove
     $tracking_params = get_option('berq_ignore_urls_params', []);
