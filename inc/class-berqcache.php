@@ -251,15 +251,16 @@ if (class_exists('berqWP')) {
                 return;
             }
 
-            $slug = berqwp_remove_ignore_params($_SERVER['REQUEST_URI']);
-
-            if (isset($_GET['creating_cache'])) {
-                return;
-            }
-
+            // Return if page is excluded from cache
             $pages_to_exclude = get_option('berq_exclude_urls', []);
 
             if (in_array(get_site_url() . $_SERVER['REQUEST_URI'], $pages_to_exclude)) {
+                return;
+            }
+
+            $slug = berqwp_remove_ignore_params($_SERVER['REQUEST_URI']);
+
+            if (isset($_GET['creating_cache'])) {
                 return;
             }
 
@@ -283,18 +284,19 @@ if (class_exists('berqWP')) {
                 echo file_get_contents($cache_file);
                 exit;
             } elseif (!isset($_GET['creating_cache'])) {
-                if (!str_contains($slug, '?creating_cache')) {
+                if (strpos($slug, '?creating_cache') == false) {
+                // if (!str_contains($slug, '?creating_cache')) {
                     error_log('front-' . $slug);
                     $args = array(
                         'timeout' => 0.01,
                         'blocking' => false,
-                        //'sslverify' => apply_filters('https_local_ssl_verify', false),
                         'body' => array(
                             'slug' => $slug,
                         ),
                     );
 
-                    if (!str_contains(get_site_url(), 'https')) {
+                    if (strpos(get_site_url(), 'https') == false) {
+                    // if (!str_contains(get_site_url(), 'https')) {
                         $args['sslverify'] = apply_filters('https_local_ssl_verify', false);
                     }
 

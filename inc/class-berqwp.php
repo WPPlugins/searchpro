@@ -32,7 +32,13 @@ if (!class_exists('berqWP')) {
 
 		function initialize()
 		{
+
+			// Set default settings
+			require_once optifer_PATH . '/inc/initialize.php';
+
+			// Save settings from BerqWP admin page
 			$this->save_settings();
+			
 			$this->berq_post_types();
 
 			if (get_option('berqwp_disable_emojis') == 1) {
@@ -93,12 +99,14 @@ if (!class_exists('berqWP')) {
 
 		function notices()
 		{
-			$notice = '<div class="notice notice-info is-dismissible">';
-			$notice .= '<p>';
-			$notice .= '🎉 <b>Loving BerqWP\'s performance? 🚀</b> Show some love and help us grow 👉 - <a href="https://wordpress.org/support/plugin/searchpro/reviews/#new-post" target="_blank">Rate us 5 Stars ⭐️⭐️⭐️⭐️⭐️</a>. Your insights shape our journey.';
-			$notice .= '</p>';
-			$notice .= '</div>';
-			echo $notice;
+			if (isset($_GET['page']) && $_GET['page'] == 'berqwp') {
+				$notice = '<div class="notice notice-info is-dismissible">';
+				$notice .= '<p>';
+				$notice .= '🎉 <b>Loving BerqWP\'s performance? 🚀</b> Show some love and help us grow 👉 - <a href="https://wordpress.org/support/plugin/searchpro/reviews/#new-post" target="_blank">Rate us 5 Stars ⭐️⭐️⭐️⭐️⭐️</a>. Your insights shape our journey.';
+				$notice .= '</p>';
+				$notice .= '</div>';
+				echo $notice;
+			}
 
 			if (berq_is_localhost()) {
 				?>

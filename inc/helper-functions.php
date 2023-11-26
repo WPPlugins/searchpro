@@ -2,27 +2,6 @@
 if (!defined('ABSPATH'))
     exit;
 
-function get_file_age_in_hours($file_path)
-{
-    // Check if the file exists
-    if (!file_exists($file_path)) {
-        return false;
-    }
-
-    // Get the file modification time
-    $file_modification_time = filemtime($file_path);
-
-    // Get the current time
-    $current_time = time();
-
-    // Find the difference in seconds
-    $age_seconds = $current_time - $file_modification_time;
-
-    // Convert the difference to hours
-    $age_hours = $age_seconds / 3600;
-
-    return $age_hours;
-}
 
 function berqwp_is_slug_excludable($slug)
 {
@@ -52,15 +31,15 @@ function warmup_cache_by_slug($slug)
     }
 
     $url = get_site_url() . $slug;
-    $key = md5(berqwp_get_html($url));
     $slug_md5 = md5($slug);
 
     $cache_directory = optifer_cache . '/html/';
     $cache_file = $cache_directory . $slug_md5 . '.html';
 
-    if (get_option($slug_md5) == $key && file_exists($cache_file)) {
-        return;
+    if (!file_exists($cache_file)) {
+        update_option($slug_md5, '');
     }
+
 
     // API endpoint URL
     $api_endpoint = 'https://boost.berqwp.com/photon';
@@ -76,6 +55,8 @@ function warmup_cache_by_slug($slug)
         'img_lazyloading'           => get_option('berqwp_image_lazyloading'),
         'youtube_lazyloading'       => get_option('berqwp_lazyload_youtube_embed'),
         'js_mode'                   => get_option('berqwp_javascript_execution_mode'),
+        'key'                       => get_option($slug_md5), // We'll match it on the cloud
+        'v'                         => BERQWP_VERSION
     );
 
     // Set up the request arguments
@@ -83,7 +64,7 @@ function warmup_cache_by_slug($slug)
         'body'                  => $post_data,  // Pass the POST data here
         'method'                => 'POST',
         // 'blocking'              => false,
-        'timeout'               => 30,
+        'timeout'               => 60,
         'headers' => array(
             'Content-Type' => 'application/x-www-form-urlencoded', // Adjust content type if needed
         ),
@@ -108,59 +89,6 @@ function berq_is_localhost()
     }
 
     return false;
-}
-
-function berqwp_gen_critical_css($critical_css_url)
-{
-    $slug = str_replace(get_site_url(), "", $critical_css_url);
-    // $slug = str_replace('?generating_critical_css','',$slug);
-    $slug = explode('?generating_critical_css', $slug)[0];
-
-
-    if (empty($critical_css_url)) {
-        return false;
-    }
-
-    $url = 'https://api-critical.hamzamairaj.dev/';
-    // API URL
-    if (str_contains($_SERVER['HTTP_HOST'], '.local')) {
-        $url = 'http://critical.local/critical/';
-    }
-    $optifer_folder = optifer_cache . '/critical-css/';
-
-    // For Desktop
-
-    // Query parameters
-    $params = [
-        'url' => $critical_css_url,
-        'w' => '1440',
-        'h' => '100000',
-    ];
-
-    // Add the parameters to the API URL
-    $api_url_with_params = add_query_arg($params, $url);
-
-    // Make the API request
-    $response = wp_remote_get($api_url_with_params, array('timeout' => 60, 'sslverify' => str_contains($_SERVER['HTTP_HOST'], '.local') ? false : true));
-
-    // Check for errors
-    if (is_wp_error($response)) {
-        // Handle the error
-        $error_message = $response->get_error_message();
-        echo "Error: $error_message";
-        return false;
-    } else {
-        // Retrieve the response body
-        $response_body = wp_remote_retrieve_body($response);
-        if (isset(json_decode($response_body, true)['status']) && json_decode($response_body, true)['status'] == 'error') {
-            return false;
-        }
-
-        if (!is_dir($optifer_folder)) {
-            mkdir($optifer_folder, 0755, true);
-        }
-        file_put_contents($optifer_folder . '/desktop_' . md5($slug) . '.css', $response_body);
-    }
 }
 
 
@@ -194,21 +122,6 @@ function berqwp_extract_most_used_font_face($css)
     }
 
     return null; // Return null if no font-face found
-}
-
-function berqwp_get_html($url)
-{
-    $response = wp_remote_get($url.'?creating_cache', ['timeout' => 30]);
-
-    if (is_wp_error($response)) {
-        // There was an error making the request
-        return false;
-    }
-
-    $pageHTML = wp_remote_retrieve_body($response);
-
-    return $pageHTML;
-
 }
 
 function berqwp_remove_ignore_params($slug) {
