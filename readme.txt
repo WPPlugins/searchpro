@@ -4,7 +4,7 @@ Donate link: https://buy.stripe.com/dR61549fX1cjacwfYY
 Tags: core web vitals, cache, css, javascript, pagespeed, optimize, critical css, webp, minify, lazy loading, speed, performance
 Requires at least: 5.3
 Tested up to: 6.4.1
-Stable tag: 1.4.4
+Stable tag: 1.4.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -138,7 +138,7 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 
 == Changelog ==
 
-= 1.4.4 =
+= 1.4.5 =
 * Removed unused code and files.
 
 = 1.4.36 =
