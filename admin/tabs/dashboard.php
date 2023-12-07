@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) exit;
     <?php if (!$this->is_key_verified) { ?>
     <div class="berq-info-box unlock-js-optimization">
         <h3><?php _e('🚀 Unlock Full Potential with BerqWP Premium!', 'searchpro'); ?></h3>
-        <p><?php _e('While BerqWP Lite offers fantastic features, our premium version enhances performance even further with <b>JavaScript Optimization</b>. Boost speed, improve SEO, and deliver a seamless user experience.', 'searchpro'); ?></p>
+        <p><?php _e('While BerqWP free version offers fantastic features, our premium version enhances performance even further with <b>JavaScript Optimization</b>. Boost speed, improve SEO, and deliver a seamless user experience.', 'searchpro'); ?></p>
         <a href="https://berqwp.com/" target="_blank" class="upgrade-btn"><?php _e('Unlock 90+ Mobile & Desktop Score', 'searchpro'); ?></a>
     </div>
     <?php } ?>

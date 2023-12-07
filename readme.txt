@@ -3,8 +3,8 @@ Contributors: thevisionofhamza
 Donate link: https://buy.stripe.com/dR61549fX1cjacwfYY
 Tags: core web vitals, cache, css, javascript, pagespeed, optimize, critical css, webp, minify, lazy loading, speed, performance
 Requires at least: 5.3
-Tested up to: 6.4.1
-Stable tag: 1.5.2
+Tested up to: 6.4.2
+Stable tag: 1.5.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -78,7 +78,7 @@ Website speed plays a crucial role in SEO. If your website loads slowly, you ris
 [Visit our website](https://berqwp.com/?utm_source=wordpress-repo-test), enter your website URL, and click the "Boost Now" button to test BerqWP Premium’s optimization. See the difference our plugin can make for your website's Google PageSpeed scores.
 
 ## ⚙️ How to set up BerqWP in 3 Steps?
-1. Install and activate the plugin.
+1. Ensure that you have deactivated any speed optimization plugins on your website. Then, install and activate the BerqWP plugin.
 2. Activate the license key (for premium users only).
 3. Relax and take it easy. Our automatic cache warm-up mechanism will handle the rest for you.
 
@@ -138,6 +138,10 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 4. Monitor core web vitals in real time with Web Vitals Analytics.
 
 == Changelog ==
+
+= 1.5.3 =
+* Changed the hook for delivering cache from the `template_redirect` hook to the `wp` hook.
+* Added some more speed optimization plugins to BerqWP's plugin conflict list.
 
 = 1.5.2 =
 * BerqWP plugin is now translation ready.

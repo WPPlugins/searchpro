@@ -126,38 +126,34 @@ if (!class_exists('berqWP')) {
 			}
 
 			$conflicting_plugins = array(
-				'autoptimize/autoptimize.php',
-				// Autoptimize
-				'wp-super-cache/wp-cache.php',
-				// WP Super Cache
-				'w3-total-cache/w3-total-cache.php',
-				// W3 Total Cache
-				'wp-fastest-cache/wpFastestCache.php',
-				// WP Fastest Cache
-				'litespeed-cache/litespeed-cache.php',
-				// LiteSpeed Cache
-				'cache-enabler/cache-enabler.php',
-				// Cache Enabler
-				'hummingbird-performance/wp-hummingbird.php',
-				// Hummingbird – Speed up, Cache, Optimize Your CSS and JS
-				'sg-cachepress/sg-cachepress.php',
-				// SiteGround Optimizer (for those hosted on SiteGround)
-				'wp-rocket/wp-rocket.php',
-				// WP Rocket
-				'breeze/breeze.php',
-				// Breeze (Cloudways)
-				'comet-cache/comet-cache.php',
-				// Comet Cache
-				'hyper-cache/plugin.php',
-				// Hyper Cache
-				'simple-cache/simple-cache.php',
-				// Simple Cache
-				'wp-optimize/wp-optimize.php',
-				// WP-Optimize
-				'swift-performance-lite/performance.php',
-				// Swift Performance Lite
-				'nitropack/nitropack.php' // NitroPack
-				// Add more plugins to the list as needed
+				'autoptimize/autoptimize.php', // Autoptimize
+				'wp-super-cache/wp-cache.php', // WP Super Cache
+				'w3-total-cache/w3-total-cache.php', // W3 Total Cache
+				'wp-fastest-cache/wpFastestCache.php', // WP Fastest Cache
+				'litespeed-cache/litespeed-cache.php', // LiteSpeed Cache
+				'cache-enabler/cache-enabler.php', // Cache Enabler
+				'hummingbird-performance/wp-hummingbird.php', // Hummingbird – Speed up, Cache, Optimize Your CSS and JS
+				'sg-cachepress/sg-cachepress.php', // SiteGround Optimizer (for those hosted on SiteGround)
+				'wp-rocket/wp-rocket.php', // WP Rocket
+				'breeze/breeze.php', // Breeze (Cloudways)
+				'comet-cache/comet-cache.php', // Comet Cache
+				'hyper-cache/plugin.php', // Hyper Cache
+				'simple-cache/simple-cache.php', // Simple Cache
+				'wp-optimize/wp-optimize.php', // WP-Optimize
+				'swift-performance-lite/performance.php', // Swift Performance Lite
+				'nitropack/nitropack.php', // NitroPack
+				'jetpack-boost/jetpack-boost.php', // Jetpack Boost
+				'tenweb-speed-optimizer/tenweb_speed_optimizer.php', // 10Web Booster
+				'sg-cachepress/sg-cachepress.php', // Siteground Optimizer
+				'speed-booster-pack/speed-booster-pack.php', // Speed booster pack
+				'wp-speed-of-light/wp-speed-of-light.php', // WP speed of light
+				'speedycache/speedycache.php', // Speedy cache
+				'powered-cache/powered-cache.php', // Powered cache
+				'clearfy/clearfy.php', // Clearfy
+				'wp-cloudflare-page-cache/wp-cloudflare-super-page-cache.php',
+				'rabbit-loader/rabbit-loader.php',
+				'psn-pagespeed-ninja/pagespeedninja.php',
+				
 			);
 
 

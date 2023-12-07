@@ -9,7 +9,10 @@ if (class_exists('berqWP')) {
         {
 
             // Generate HTML Cache
-            add_action('template_redirect', [$this, 'html_cache'], 999);
+            if (!is_admin()) {
+                add_action('wp', [$this, 'html_cache']);
+            }
+            // add_action('template_redirect', [$this, 'html_cache'], 999);
 
             // Add clear cache link to admin bar
             add_action('admin_bar_menu', [$this, 'add_clear_cache_link_to_admin_bar'], 999);
