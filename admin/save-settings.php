@@ -121,7 +121,7 @@ if (isset($_POST['berqwp_save_nonce'])) {
 
     ?>
     <div class="notice notice-success is-dismissible">
-        <p>Changes have been saved! Please flush the cache to make changes visible for the visitors.</p>
+        <p><?php _e('Changes have been saved! Please flush the cache to make changes visible for the visitors.', 'searchpro'); ?></p>
     </div>
     <?php
 }

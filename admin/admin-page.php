@@ -20,7 +20,7 @@ $cached_pages = count($cache_files);
             <img src="<?php echo optifer_URL . '/admin/img/berqwp-logo-light.png'; ?>" alt="BerqWP Logo">
             <div class="berqwp-header-right">
                 <?php if ($this->is_key_verified) { ?>
-                <a href="https://berqwp.com/support/" target="_blank" class="berqwp-support">Contact support
+                <a href="https://berqwp.com/support/" target="_blank" class="berqwp-support"><?php _e('Contact support', 'searchpro'); ?>
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
                             d="M11.0001 3C10.7349 3 10.4805 3.10536 10.293 3.29289C10.1054 3.48043 10.0001 3.73478 10.0001 4C10.0001 4.26522 10.1054 4.51957 10.293 4.70711C10.4805 4.89464 10.7349 5 11.0001 5H13.5861L7.29308 11.293C7.19757 11.3852 7.12139 11.4956 7.06898 11.6176C7.01657 11.7396 6.98898 11.8708 6.98783 12.0036C6.98668 12.1364 7.01198 12.2681 7.06226 12.391C7.11254 12.5139 7.18679 12.6255 7.28069 12.7194C7.37458 12.8133 7.48623 12.8875 7.60913 12.9378C7.73202 12.9881 7.8637 13.0134 7.99648 13.0123C8.12926 13.0111 8.26048 12.9835 8.38249 12.9311C8.50449 12.8787 8.61483 12.8025 8.70708 12.707L15.0001 6.414V9C15.0001 9.26522 15.1054 9.51957 15.293 9.70711C15.4805 9.89464 15.7349 10 16.0001 10C16.2653 10 16.5197 9.89464 16.7072 9.70711C16.8947 9.51957 17.0001 9.26522 17.0001 9V4C17.0001 3.73478 16.8947 3.48043 16.7072 3.29289C16.5197 3.10536 16.2653 3 16.0001 3H11.0001Z"
@@ -32,26 +32,26 @@ $cached_pages = count($cache_files);
 
                 </a>
                 <?php } else { ?>
-                    <a href="https://berqwp.com/" target="_blank" class="upgrade-btn">Unlock 90+ Mobile & Desktop Score</a>
+                    <a href="https://berqwp.com/" target="_blank" class="upgrade-btn"><?php _e('Unlock 90+ Mobile & Desktop Score', 'searchpro'); ?></a>
                 <?php } ?>
             </div>
         </div>
         <div class="berqwp-dashbord-body">
             <div class="berqwp-tabs">
-                <div class="berqwp-tab active" data-tab="dashboard">Dashboard
-                    <p>Flush Cache, Sandbox Mode, Cached Pages</p>
+                <div class="berqwp-tab active" data-tab="dashboard"><?php _e('Dashboard', 'searchpro'); ?>
+                <p><?php _e('Flush Cache, Sandbox Mode, Cached Pages', 'searchpro'); ?></p>
                 </div>
-                <div class="berqwp-tab" data-tab="cache-management">Cache Management
-                    <p>Exclude Pages, Ignore URL Parameters</p>
+                <div class="berqwp-tab" data-tab="cache-management"><?php _e('Cache Management', 'searchpro'); ?>
+                    <p><?php _e('Exclude Pages, Ignore URL Parameters', 'searchpro'); ?></p>
                 </div>
-                <div class="berqwp-tab" data-tab="image-optimization">Image Optimization
-                    <p>WebP Images, Image Resize, LazyLoad</p>
+                <div class="berqwp-tab" data-tab="image-optimization"><?php _e('Image Optimization', 'searchpro'); ?>
+                    <p><?php _e('WebP Images, Image Resize, LazyLoad', 'searchpro'); ?></p>
                 </div>
-                <div class="berqwp-tab" data-tab="script-manager">Script Manager
-                    <p>JavaScript Modes, Emojis, YouTube, Fonts</p>
+                <div class="berqwp-tab" data-tab="script-manager"><?php _e('Script Manager', 'searchpro'); ?>
+                    <p><?php _e('JavaScript Modes, Emojis, YouTube, Fonts', 'searchpro'); ?></p>
                 </div>
-                <div class="berqwp-tab" data-tab="activate-license">License
-                    <p>Unlock BerqWP Premium Features</p>
+                <div class="berqwp-tab" data-tab="activate-license"><?php _e('License', 'searchpro'); ?>
+                    <p><?php _e('Unlock BerqWP Premium Features', 'searchpro'); ?></p>
                 </div>
             </div>
             <div class="berqwp-tab-content">
@@ -245,17 +245,17 @@ $cached_pages = count($cache_files);
                                     error: function (xhr, status, error) {
                                         loader.hide();
                                         // Handle errors that occur during the AJAX request
-                                        alert('Error: Unable to connect to the server. If the issue persists, please contact our support team.');
+                                        alert('<?php _e("Error: Unable to connect to the server. If the issue persists, please contact our support team.", "searchpro"); ?>');
                                     }
                                 });
                             } else {
                                 loader.hide();
                                 berq_clear_cache();
                                 if (deleting) {
-                                    alert('All WebP images have been deleted.');
+                                    alert('<?php _e("All WebP images have been deleted.", "searchpro"); ?>');
                                     location.reload();
                                 } else {
-                                    alert('Image optimization completed!');
+                                    alert('<?php _e("Image optimization completed!", "searchpro"); ?>');
                                 }
                             }
                         }
@@ -268,7 +268,7 @@ $cached_pages = count($cache_files);
                             loader.show();
                             sendBatch(unoptimized_images);
                         } else {
-                            alert('All images have already been optimized for speed.');
+                            alert('<?php _e("All images have already been optimized for speed.", "searchpro"); ?>');
                         }
                     })
 

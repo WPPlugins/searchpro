@@ -3,20 +3,20 @@ if (!defined('ABSPATH'))
     exit;
 ?>
 <div id="image-optimization" style="display:none">
-    <h2 class="berq-tab-title">Image Optimization</h2>
+    <h2 class="berq-tab-title"><?php _e('Image Optimization', 'searchpro'); ?></h2>
     <div class="berqwp-webp">
         <div class="berqwp-webp-content">
             <div class="berq-box-content">
-                <h3 class="berq-box-title">WebP conversion</h3>
-                <p>Images will be automatically converted to the WebP format. This helps improve
+                <h3 class="berq-box-title"><?php _e('WebP conversion', 'searchpro'); ?></h3>
+                <p><?php _e('Images will be automatically converted to the WebP format. This helps improve
                     website
                     performance by reducing image file sizes without compromising quality. It does
                     not
-                    modify the original images. <br><br> <a href="https://berqwp.com/help-center/should-i-bulk-convert-all-images-into-webp/" target="_blank">Read why you shouldn't bulk convert to WebP</a></p>
+                    modify the original images. <br><br> <a href="https://berqwp.com/help-center/should-i-bulk-convert-all-images-into-webp/" target="_blank">Read why you shouldn\'t bulk convert to WebP</a>', 'searchpro'); ?></p>
                 <table class="berq-image-settings">
                     <tr>
                         <td>
-                            <p>Max image width:</p>
+                            <p><?php _e('Max image width:', 'searchpro'); ?></p>
                         </td>
                         <td><input type="number" min="0" name="berqwp_webp_max_width"
                                 value="<?php echo esc_attr(get_option('berqwp_webp_max_width')); ?>" style="width:60px">
@@ -24,7 +24,7 @@ if (!defined('ABSPATH'))
                     </tr>
                     <tr>
                         <td>
-                            <p>Image quality:</p>
+                            <p><?php _e('Image quality:', 'searchpro'); ?></p>
                         </td>
                         <td><input type="number" min="0" max="100" name="berqwp_webp_quality"
                                 value="<?php echo esc_attr(get_option('berqwp_webp_quality')); ?>" style="width:60px"> %
@@ -33,8 +33,8 @@ if (!defined('ABSPATH'))
                 </table>
 
                 <div class="berq-img-action">
-                    <div class="berq-convert-webp">Bulk convert to WebP</div>
-                    <div class="berq-delete-webp">Delete all WebP images</div>
+                    <div class="berq-convert-webp"><?php _e('Bulk convert to WebP', 'searchpro'); ?></div>
+                    <div class="berq-delete-webp"><?php _e('Delete all WebP images', 'searchpro'); ?></div>
                 </div>
             </div>
             <div class="berqwp-webp-chart">
@@ -43,21 +43,21 @@ if (!defined('ABSPATH'))
                     <div class="berq-generating-images">
                         <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
                     </div>
-                    <div class="berq-optimized-images">Optimized Images: <span></span></div>
-                    <div class="berq-unoptimized-images">Unoptimized Images: <span></span></div>
+                    <div class="berq-optimized-images"><?php _e('Optimized Images:', 'searchpro'); ?> <span></span></div>
+                    <div class="berq-unoptimized-images"><?php _e('Unoptimized Images:', 'searchpro'); ?> <span></span></div>
                 </div>
             </div>
         </div>
     </div>
     <div class="berq-info-box">
-        <h3 class="berq-box-title">LazyLoad images</h3>
+        <h3 class="berq-box-title"><?php _e('LazyLoad images', 'searchpro'); ?></h3>
         <div class="berq-box-content">
-            <p>Optimize your web page loading time by loading only the images that are visible on
-                the screen. The remaining images will be loaded as soon as the user scrolls to them.
+            <p><?php _e('Optimize your web page loading time by loading only the images that are visible on
+                the screen. The remaining images will be loaded as soon as the user scrolls to them.', 'searchpro'); ?>
             </p>
             <label class="berq-check">
                 <input type="checkbox" name="berqwp_image_lazyloading" <?php checked(1, get_option('berqwp_image_lazyloading'), true); ?>>
-                Enable lazyload for images
+                <?php _e('Enable lazyload for images', 'searchpro'); ?>
             </label>
         </div>
     </div>
@@ -66,5 +66,5 @@ if (!defined('ABSPATH'))
             <path d="M4.16663 10.8333L7.49996 14.1667L15.8333 5.83334" stroke="white" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        Save changes</button>
+        <?php _e('Save changes', 'searchpro'); ?></button>
 </div>

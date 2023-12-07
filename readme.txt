@@ -1,10 +1,10 @@
-=== BerqWP - Core Web Vitals, PageSpeed & Mobile Optimization ===
+=== BerqWP - Core Web Vitals & Speed Optimization Using Cloud ===
 Contributors: thevisionofhamza
 Donate link: https://buy.stripe.com/dR61549fX1cjacwfYY
 Tags: core web vitals, cache, css, javascript, pagespeed, optimize, critical css, webp, minify, lazy loading, speed, performance
 Requires at least: 5.3
 Tested up to: 6.4.1
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -34,6 +34,8 @@ Website speed plays a crucial role in SEO. If your website loads slowly, you ris
 - **Zero Configuration:** BerqWP comes with optimal settings that work perfectly for 99% of users. It requires no configurations.
 
 - **Automatic Cache Warmup:** Keep your cache always primed. Automatically generate new cache to ensure every user experiences fast loading times.
+
+- **Cache Invalidation:** When you make a change on your website, BerqWP automatically detects the change and recreates the cache for that page.
 
 - **WebP Conversion:** Convert images to the efficient WebP format. WebP conversion can reduce image file sizes by up to 85%.
 
@@ -109,7 +111,7 @@ To ensure BerqWP works smoothly and optimizes your website effectively, your ser
 - WordPress version 5.3 or above.
 
 = Do I need any technical knowledge to use this plugin? =
-No, BerqWP Lite is user-friendly and designed for all WordPress users, regardless of their technical expertise.
+No, BerqWP is user-friendly and designed for all WordPress users, regardless of their technical expertise.
 
 = Is BerqWP compatible with my theme and other plugins? =
 BerqWP is designed to be compatible with the majority of WordPress themes and plugins. If you encounter any issues, our support team is always ready to assist.
@@ -130,13 +132,15 @@ Absolutely. BerqWP is designed with security in mind, ensuring your website and 
 You can easily deactivate and delete BerqWP from your WordPress plugins dashboard. Your website will revert to its previous state without the optimizations.
 
 == Screenshots ==
-1. BerqWP Premium dashboard.
-2. BerqWP Premium results comparison.
-3. BerqWP Lite sandbox optimization mode.
-4. BerqWP Lite dashboard.
-5. BerqWP Testimonials.
+1. Exceptional website performance results.
+2. All modern speed optimization features.
+3. Unnoticeable Image Optimization.
+4. Monitor core web vitals in real time with Web Vitals Analytics.
 
 == Changelog ==
+
+= 1.5.2 =
+* BerqWP plugin is now translation ready.
 
 = 1.5.1 =
 * Removed unused code and files.

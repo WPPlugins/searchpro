@@ -3,7 +3,7 @@ if (!defined('ABSPATH'))
     exit;
 ?>
 <div id="activate-license" style="display:none">
-    <h2 class="berq-tab-title">BerqWP License</h2>
+    <h2 class="berq-tab-title"><?php _e('BerqWP License', 'searchpro'); ?></h2>
     <style>
 
         div#berqwp-license-activation input[type="password"] {
@@ -22,15 +22,15 @@ if (!defined('ABSPATH'))
     </style>
     <div id="berqwp-license-activation">
         <div class="berq-info-box">
-            <h3 class="berq-box-title">BerqWP License Activation</h3>
+            <h3 class="berq-box-title"><?php _e('BerqWP License Activation', 'searchpro'); ?></h3>
             <div class="berq-box-content">
                 <?php if (!$this->is_key_verified) { ?>
                 
-                <input type="password" placeholder="Enter your license key" name="berqwp_license_key">
-                <input type="submit" value="Activate">
+                <input type="password" placeholder="<?php _e('Enter your license key', 'searchpro'); ?>" name="berqwp_license_key">
+                <input type="submit" value="<?php _e('Activate', 'searchpro'); ?>">
                 
                 <?php } else { ?>
-                    <input type="submit" name="berq_deactivate_key" value="Deactivate license key" style="background-color:red;">
+                    <input type="submit" name="berq_deactivate_key" value="<?php _e('Deactivate license key', 'searchpro'); ?>" style="background-color:red;">
                     <!-- <a href="" style="color:red;font-size:16px">Deactivate license key</a> -->
                 <?php } ?>
             </div>
@@ -38,15 +38,15 @@ if (!defined('ABSPATH'))
 
         <?php if ($this->is_key_verified) { ?>
         <div class="berq-info-box">
-            <h3 class="berq-box-title">My Account</h3>
+            <h3 class="berq-box-title"><?php _e('My Account', 'searchpro'); ?></h3>
             <div class="berq-box-content">
-                <p>License:
+                <p><?php _e('License:', 'searchpro'); ?>
                     <?php echo sanitize_text_field( $this->key_response->product_ref ); ?>
                 </p>
-                <p>License status:
+                <p><?php _e('License status:', 'searchpro'); ?>
                     <?php echo sanitize_text_field( $this->key_response->status ); ?>
                 </p>
-                <p>Expiration date:
+                <p><?php _e('Expiration date:', 'searchpro'); ?>
                     <?php echo sanitize_text_field( $this->key_response->date_expiry ); ?>
                 </p>
             </div>

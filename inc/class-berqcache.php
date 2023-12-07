@@ -362,8 +362,11 @@ if (class_exists('berqWP')) {
             if (get_transient('cache_warmup_in_progress')) {
                 ?>
                 <div class="notice notice-info is-dismissible">
-                    <p>Cache warmup is in progress... This process could take some time depending on the number of pages on your
-                        website.</p>
+                    <p>
+                        <?php
+                        _e('Cache warmup is in progress... This process could take some time depending on the number of pages on your website.', 'searchpro');
+                        ?>
+                    </p>
                 </div>
                 <?php
             }
@@ -371,7 +374,7 @@ if (class_exists('berqWP')) {
             if (!get_transient('cache_warmup_in_progress') && isset($_GET['berq_warmingup'])) {
                 ?>
                 <div class="notice notice-info is-dismissible">
-                    <p>BerqWP is starting cache warmup. Please wait.</p>
+                    <p><?php _e('BerqWP is starting cache warmup. Please wait.', 'searchpro'); ?></p>
                 </div>
                 <?php
             }
@@ -380,8 +383,8 @@ if (class_exists('berqWP')) {
                 delete_transient('berq_cache_cleared_notice');
                 ?>
                 <div class="notice notice-success is-dismissible">
-                    <p>The cache has been cleared. Our automatic cache warm-up system will generate the cache. Alternatively, you can
-                        visit any page to create its cache immediately.</p>
+                    <p><?php _e('The cache has been cleared. Our automatic cache warm-up system will generate the cache. Alternatively, you can
+                        visit any page to create its cache immediately.', 'searchpro'); ?></p>
                 </div>
                 <?php
             }

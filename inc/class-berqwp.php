@@ -13,19 +13,11 @@ if (!class_exists('berqWP')) {
 		{
 			add_action('init', [$this, 'initialize']);
 
-			// if (!is_admin()) {
-			// 	add_action('wp_head', [$this, 'optifer_css']);
-			// }
-
 			require_once optifer_PATH . '/api/register_apis.php';
 
 			add_action('admin_menu', [$this, 'register_menu']);
 			// add_action('init', [$this, 'berq_post_types'], 20);
 			add_action('admin_notices', [$this, 'notices']);
-
-			// if (get_option('berqwp_disable_emojis') == 1) {
-			// 	add_action('init', [$this, 'disable_emoji']);
-			// }
 
 			add_filter('plugin_action_links_searchpro/berqwp.php', [$this, 'plugin_settings_links']);
 		}
@@ -99,10 +91,10 @@ if (!class_exists('berqWP')) {
 
 		function notices()
 		{
-			if (isset($_GET['page']) && $_GET['page'] == 'berqwp') {
+			if (isset($_GET['page']) && $_GET['page'] == 'searchpro') {
 				$notice = '<div class="notice notice-info is-dismissible">';
 				$notice .= '<p>';
-				$notice .= '🎉 <b>Loving BerqWP\'s performance? 🚀</b> Show some love and help us grow 👉 - <a href="https://wordpress.org/support/plugin/searchpro/reviews/#new-post" target="_blank">Rate us 5 Stars ⭐️⭐️⭐️⭐️⭐️</a>. Your insights shape our journey.';
+				$notice .= __('🎉 <b>Loving BerqWP\'s performance? 🚀</b> Show some love and help us grow 👉 - <a href="https://wordpress.org/support/plugin/searchpro/reviews/#new-post" target="_blank">Rate us 5 Stars ⭐️⭐️⭐️⭐️⭐️</a>. Your insights shape our journey.', 'searchpro');
 				$notice .= '</p>';
 				$notice .= '</div>';
 				echo $notice;
@@ -111,7 +103,9 @@ if (!class_exists('berqWP')) {
 			if (berq_is_localhost()) {
 				?>
 				<div class="notice notice-error">
-					<p><b>Localhost Detected:</b> BerqWP doesn't operate in a localhost environment.</p>
+					<?php
+					_e("<p><b>Localhost Detected:</b> BerqWP doesn't operate in a localhost environment.</p>", 'searchpro');
+					?>
 				</div>
 				<?php
 			}
@@ -119,9 +113,14 @@ if (!class_exists('berqWP')) {
 			if (class_exists('Jetpack') && Jetpack::is_module_active('photon')) {
 				?>
 				<div class="notice notice-warning">
-					<p><b>BerqWP Conflict Alert:</b> Please deactivate Jetpack's image optimization from <a
-							href="<?php echo esc_attr(get_admin_url() . 'admin.php?page=jetpack#/performance') ?>">here</a> and then
-						<b>flush the cache</b>.</p>
+					<p>
+						<?php
+						$jetpack_url = esc_attr(get_admin_url() . 'admin.php?page=jetpack#/performance');
+						_e("<b>BerqWP Conflict Alert:</b> Please deactivate Jetpack's image optimization from <a
+							href='$jetpack_url'>here</a> and then
+						<b>flush the cache</b>.", "searchpro");
+						?>
+						</p>
 				</div>
 				<?php
 			}
@@ -165,7 +164,7 @@ if (!class_exists('berqWP')) {
 			foreach ($conflicting_plugins as $plugin) {
 				if (is_plugin_active($plugin)) {
 					echo '<div class="notice notice-warning">';
-					echo '<p><strong>BerqWP Conflict Alert:</strong> Please deactivate the ' . $plugin . ' to ensure BerqWP functions properly.</p>';
+					echo sprintf(__('<p><strong>BerqWP Conflict Alert:</strong> Please deactivate the %s to ensure BerqWP functions properly.</p>', 'searchpro'), $plugin);
 					echo '</div>';
 				}
 			}
