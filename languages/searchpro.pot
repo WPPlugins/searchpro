@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: BerqWP\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-12-06 18:21+0000\n"
+"POT-Creation-Date: 2023-12-10 18:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -16,191 +16,176 @@ msgstr ""
 "X-Loco-Version: 2.6.6; wp-6.4.2\n"
 "X-Domain: searchpro"
 
-#: inc/class-berqwp.php:115
+#: inc/class-berqwp.php:107
 msgid ""
 "<p><b>Localhost Detected:</b> BerqWP doesn't operate in a localhost "
 "environment.</p>"
 msgstr ""
-"<p><b>Lokale host gedetecteerd:</b> BerqWP werkt niet in een localhost "
-"omgeving.</p>"
 
-#: inc/class-berqwp.php:175
+#: inc/class-berqwp.php:169
 #, php-format
 msgid ""
 "<p><strong>BerqWP Conflict Alert:</strong> Please deactivate the %s to "
 "ensure BerqWP functions properly.</p>"
 msgstr ""
-"<p><strong>BerqWP Conflictmelding:</strong> Schakel alstublieft de %s uit om "
-"ervoor te zorgen dat BerqWP correct functioneert.</p>"
 
 #: admin/tabs/activate-license.php:30
 msgid "Activate"
-msgstr "Activeren"
+msgstr ""
 
 #: admin/admin-page.php:271
 msgid "All images have already been optimized for speed."
-msgstr "Alle afbeeldingen zijn al geoptimaliseerd voor snelheid."
+msgstr ""
 
 #: admin/admin-page.php:255
 msgid "All WebP images have been deleted."
-msgstr "Alle WebP-afbeeldingen zijn verwijderd."
+msgstr ""
 
 #. Description of the plugin
 msgid ""
 "Automated Core Web Vitals Solution For WordPress. Optimize user experience, "
 "SEO and your growth."
 msgstr ""
-"Geautomatiseerde oplossing voor Core Web Vitals voor WordPress. Optimaliseer "
-"gebruikerservaring, SEO en je groei."
 
 #. Author of the plugin
-msgid "Berqier LTD"
-msgstr "Berqier LTD"
+msgid "Berqier Ltd"
+msgstr ""
 
 #. Name of the plugin
 msgid "BerqWP"
-msgstr "BerqWP"
+msgstr ""
 
-#: inc/class-berqcache.php:377
+#: inc/class-berqcache.php:380
 msgid "BerqWP is starting cache warmup. Please wait."
-msgstr "BerqWP start met het opwarmen van de cache. Even geduld a.u.b."
+msgstr ""
 
 #: admin/tabs/activate-license.php:6
 msgid "BerqWP License"
-msgstr "BerqWP Licentie"
+msgstr ""
 
 #: admin/tabs/activate-license.php:25
 msgid "BerqWP License Activation"
-msgstr "BerqWP Licentie Activering"
+msgstr ""
 
 #: admin/tabs/script-manager.php:32
 msgid ""
 "BerqWP offers three JavaScript optimization modes, so every JavaScript-heavy "
 "website can unlock its true potential."
 msgstr ""
-"BerqWP biedt drie JavaScript-optimalisatiemodi, zodat elke website met veel "
-"JavaScript zijn ware potentieel kan benutten."
 
 #: admin/tabs/image-optimization.php:36
 msgid "Bulk convert to WebP"
-msgstr "Massaomzetting naar WebP"
+msgstr ""
 
 #: admin/admin-page.php:44 admin/tabs/cache-management.php:14
 msgid "Cache Management"
-msgstr "Cachebeheer"
+msgstr ""
 
-#: inc/class-berqcache.php:367
+#: inc/class-berqcache.php:370
 msgid ""
 "Cache warmup is in progress... This process could take some time depending "
 "on the number of pages on your website."
 msgstr ""
-"Cache-opwarming is bezig... Dit proces kan enige tijd in beslag nemen, "
-"afhankelijk van het aantal pagina's op uw website."
 
 #: admin/tabs/dashboard.php:57
 msgid "Cached Pages"
-msgstr "Gecachte pagina's"
+msgstr ""
 
 #: admin/save-settings.php:124
 msgid ""
 "Changes have been saved! Please flush the cache to make changes visible for "
 "the visitors."
 msgstr ""
-"De wijzigingen zijn opgeslagen! Vernieuw de cache om de wijzigingen "
-"zichtbaar te maken voor de bezoekers."
 
 #: admin/admin-page.php:23
 msgid "Contact support"
-msgstr "Contact ondersteuning"
+msgstr ""
 
 #: admin/admin-page.php:41
 msgid "Dashboard"
-msgstr "Dashboard"
+msgstr ""
 
 #: admin/tabs/activate-license.php:33
 msgid "Deactivate license key"
-msgstr "Deactiveer licentiesleutel"
+msgstr ""
 
 #: admin/tabs/script-manager.php:43
 msgid "Defer JavaScript (Safe)"
-msgstr "JavaScript uitstellen (Veilig)"
+msgstr ""
 
 #: admin/tabs/script-manager.php:35
 msgid "Delay & inline first execution (Recommended)"
-msgstr "Vertraging en inline eerste uitvoering (Aanbevolen)"
+msgstr ""
 
 #: admin/tabs/script-manager.php:39
 msgid "Delay & sequential execution"
-msgstr "Vertraging en opeenvolgende uitvoering"
+msgstr ""
 
 #: admin/tabs/image-optimization.php:37
 msgid "Delete all WebP images"
-msgstr "Verwijder alle WebP-afbeeldingen"
+msgstr ""
 
 #: admin/tabs/dashboard.php:17 admin/tabs/dashboard.php:25
 msgid "Device: Mobile"
-msgstr "Apparaat: Mobiel"
+msgstr ""
 
 #: admin/tabs/script-manager.php:7
 msgid "Disable emojis"
-msgstr "Uitschakelen van emoji's"
+msgstr ""
 
 #: admin/tabs/script-manager.php:14
 msgid "Disable WordPress emojis"
-msgstr "Uitschakelen van WordPress emoji's"
+msgstr ""
 
 #: admin/tabs/image-optimization.php:60
 msgid "Enable lazyload for images"
-msgstr "Lazyload inschakelen voor afbeeldingen"
+msgstr ""
 
 #: admin/tabs/script-manager.php:23
 msgid "Enable lazyload for YouTube videos"
-msgstr "Lazyload inschakelen voor YouTube-video's"
+msgstr ""
 
 #: admin/tabs/script-manager.php:54
 msgid "Enable preloading for mostly used font-face"
-msgstr "Inschakelen van vooraf laden voor meest gebruikte lettertype"
+msgstr ""
 
 #: admin/tabs/dashboard.php:81
 msgid "Enable sandbox"
-msgstr "Sandbox inschakelen"
+msgstr ""
 
 #: admin/tabs/activate-license.php:29
 msgid "Enter your license key"
-msgstr "Voer uw licentiesleutel in"
+msgstr ""
 
 #: admin/admin-page.php:248
 msgid ""
 "Error: Unable to connect to the server. If the issue persists, please "
 "contact our support team."
 msgstr ""
-"Fout: Kan geen verbinding maken met de server. Als het probleem aanhoudt, "
-"neem dan contact op met ons ondersteuningsteam."
 
 #: admin/tabs/cache-management.php:18
 msgid "Exclude pages from being cached. Enter page URLs, one URL per line."
 msgstr ""
-"Pagina's uitsluiten van caching. Voer pagina-URL's in, één URL per regel."
 
 #: admin/admin-page.php:45
 msgid "Exclude Pages, Ignore URL Parameters"
-msgstr "Pagina's uitsluiten, URL-parameters negeren."
+msgstr ""
 
 #: admin/tabs/dashboard.php:49 admin/tabs/activate-license.php:49
 msgid "Expiration date:"
-msgstr "Vervaldatum:"
+msgstr ""
 
 #: admin/tabs/dashboard.php:68
 msgid "Flush cache"
-msgstr "Cache legen"
+msgstr ""
 
 #: admin/admin-page.php:42
 msgid "Flush Cache, Sandbox Mode, Cached Pages"
-msgstr "Cache legen, Sandbox-modus, Gecachte pagina's"
+msgstr ""
 
 #: admin/tabs/dashboard.php:14
 msgid "Google PageSpeed Score Comparison"
-msgstr "Google PageSpeed-scorevergelijking"
+msgstr ""
 
 #. Author URI of the plugin
 msgid "https://berqier.com"
@@ -216,25 +201,22 @@ msgid ""
 "with the critical CSS. Enabling this feature may slightly increase the "
 "Largest Contentful Paint (LCP)."
 msgstr ""
-"Indien ingeschakeld, wordt het meest frequent gebruikte lettertype eerder "
-"geladen, samen met de kritieke CSS. Het inschakelen van deze functie kan de "
-"Largest Contentful Paint (LCP) iets verhogen."
 
 #: admin/tabs/cache-management.php:23
 msgid "Ignore URL parameters"
-msgstr "Negeer URL-parameters"
+msgstr ""
 
 #: admin/admin-page.php:47 admin/tabs/image-optimization.php:6
 msgid "Image Optimization"
-msgstr "Afbeeldingsoptimalisatie"
+msgstr ""
 
 #: admin/admin-page.php:258
 msgid "Image optimization completed!"
-msgstr "Afbeeldingsoptimalisatie voltooid!"
+msgstr ""
 
 #: admin/tabs/image-optimization.php:27
 msgid "Image quality:"
-msgstr "Afbeeldingskwaliteit:"
+msgstr ""
 
 #: admin/tabs/image-optimization.php:11
 msgid ""
@@ -248,52 +230,46 @@ msgid ""
 "//berqwp.com/help-center/should-i-bulk-convert-all-images-into-webp/\" "
 "target=\"_blank\">Read why you shouldn't bulk convert to WebP</a>"
 msgstr ""
-"Afbeeldingen worden automatisch geconverteerd naar het WebP-formaat. Dit "
-"helpt de prestaties van de website te verbeteren door de bestandsgroottes "
-"van afbeeldingen te verkleinen zonder de kwaliteit te compromitteren. Het "
-"wijzigt de originele afbeeldingen niet. <br><br> <a href='https://berqwp."
-"com/help-center/should-i-bulk-convert-all-images-into-webp/' target='_blank'>"
-"Lees waarom je niet alle afbeeldingen in bulk naar WebP moet converteren</a>"
 
 #: admin/tabs/script-manager.php:30
 msgid "JavaScript execution mode"
-msgstr "JavaScript-uitvoeringsmodus"
+msgstr ""
 
 #: admin/admin-page.php:51
 msgid "JavaScript Modes, Emojis, YouTube, Fonts"
-msgstr "JavaScript Modi, Emoji's, YouTube, Lettertypen"
+msgstr ""
 
 #: admin/tabs/image-optimization.php:53
 msgid "LazyLoad images"
-msgstr "Afbeeldingen LazyLoaden"
+msgstr ""
 
 #: admin/tabs/script-manager.php:19
 msgid "LazyLoad YouTube embeds"
-msgstr "YouTube-embeds LazyLoaden"
+msgstr ""
 
 #: admin/tabs/dashboard.php:78
 msgid "Learn more"
-msgstr "Meer informatie"
+msgstr ""
 
 #: admin/admin-page.php:53
 msgid "License"
-msgstr "Licentie"
+msgstr ""
 
 #: admin/tabs/dashboard.php:46 admin/tabs/activate-license.php:46
 msgid "License status:"
-msgstr "Licentiestatus:"
+msgstr ""
 
 #: admin/tabs/dashboard.php:43 admin/tabs/activate-license.php:43
 msgid "License:"
-msgstr "Licentie:"
+msgstr ""
 
 #: admin/tabs/image-optimization.php:19
 msgid "Max image width:"
-msgstr "Maximale afbeeldingsbreedte:"
+msgstr ""
 
 #: admin/tabs/dashboard.php:41 admin/tabs/activate-license.php:41
 msgid "My Account"
-msgstr "Mijn Account"
+msgstr ""
 
 #: admin/tabs/image-optimization.php:55
 msgid ""
@@ -302,52 +278,46 @@ msgid ""
 "                the screen. The remaining images will be loaded as soon as "
 "the user scrolls to them."
 msgstr ""
-"Optimaliseer de laadtijd van je webpagina door alleen de afbeeldingen te "
-"laden die zichtbaar zijn op het scherm. De overige afbeeldingen worden "
-"geladen zodra de gebruiker naar ze scrolt."
 
 #: admin/tabs/image-optimization.php:46
 msgid "Optimized Images:"
-msgstr "Geoptimaliseerde afbeeldingen:"
+msgstr ""
 
 #: admin/tabs/cache-management.php:16
 msgid "Page exclusions"
-msgstr "Pagina uitsluitingen"
+msgstr ""
 
 #: admin/tabs/dashboard.php:62
 msgid "Page(s) have been cached"
-msgstr "Pagina('s) zijn gecached"
+msgstr ""
 
 #: admin/tabs/script-manager.php:49
 msgid "Preload mostly used font-face"
-msgstr "Laad meest gebruikte lettertype vooraf"
+msgstr ""
 
 #: admin/tabs/dashboard.php:66
 msgid "Quick Actions"
-msgstr "Snelkoppelingen"
+msgstr ""
 
 #: admin/tabs/dashboard.php:75
 msgid "Sandbox"
-msgstr "Zandbak"
+msgstr ""
 
-#: admin/tabs/dashboard.php:91 admin/tabs/script-manager.php:63 
+#: admin/tabs/dashboard.php:91 admin/tabs/script-manager.php:63
 #: admin/tabs/image-optimization.php:69 admin/tabs/cache-management.php:34
 msgid "Save changes"
-msgstr "Wijzigingen opslaan"
+msgstr ""
 
 #: admin/admin-page.php:50 admin/tabs/script-manager.php:5
 msgid "Script Manager"
-msgstr "Script Manager"
+msgstr ""
 
-#: inc/class-berqcache.php:386
+#: inc/class-berqcache.php:389
 msgid ""
 "The cache has been cleared. Our automatic cache warm-up system will generate "
 "the cache. Alternatively, you can\n"
 "                        visit any page to create its cache immediately."
 msgstr ""
-"De cache is geleegd. Ons automatische cache-opwarmingsysteem zal de cache "
-"genereren. Je kunt ook een willekeurige pagina bezoeken om onmiddellijk de "
-"cache ervan te genereren."
 
 #: admin/tabs/dashboard.php:77
 msgid ""
@@ -355,8 +325,6 @@ msgid ""
 "impacting real\n"
 "                visitors."
 msgstr ""
-"De Sandbox-functie stelt je in staat om de optimalisaties van BerqWP te "
-"testen zonder invloed op echte bezoekers."
 
 #: admin/tabs/script-manager.php:9
 msgid ""
@@ -366,64 +334,54 @@ msgid ""
 "                your website doesn't use emojis, it would be better to "
 "disable them."
 msgstr ""
-"Het WordPress-emojiscript wordt geladen op alle pagina's, wat de "
-"laadsnelheid kan vertragen. Als je website geen emoji's gebruikt, is het "
-"beter om ze uit te schakelen."
 
 #: admin/admin-page.php:35 admin/tabs/dashboard.php:10
 msgid "Unlock 90+ Mobile & Desktop Score"
-msgstr "Ontgrendel 90+ Mobiele & Desktop Score"
+msgstr ""
 
 #: admin/admin-page.php:54
 msgid "Unlock BerqWP Premium Features"
-msgstr "Ontgrendel BerqWP Premium Functies"
+msgstr ""
 
 #: admin/tabs/image-optimization.php:47
 msgid "Unoptimized Images:"
-msgstr "Ongeoptimaliseerde afbeeldingen:"
+msgstr ""
 
 #: admin/tabs/dashboard.php:69
 msgid "Visit help center"
-msgstr "Bezoek helpcentrum"
+msgstr ""
 
 #: admin/tabs/image-optimization.php:10
 msgid "WebP conversion"
-msgstr "WebP-conversie"
+msgstr ""
 
 #: admin/admin-page.php:48
 msgid "WebP Images, Image Resize, LazyLoad"
-msgstr "WebP-afbeeldingen, Afbeelding Formaat wijzigen, LazyLoad"
+msgstr ""
 
 #: admin/tabs/dashboard.php:9
 msgid ""
-"While BerqWP Lite offers fantastic features, our premium version enhances "
-"performance even further with <b>JavaScript Optimization</b>. Boost speed, "
-"improve SEO, and deliver a seamless user experience."
+"While BerqWP free version offers fantastic features, our premium version "
+"enhances performance even further with <b>JavaScript Optimization</b>. Boost "
+"speed, improve SEO, and deliver a seamless user experience."
 msgstr ""
-"Terwijl BerqWP Lite fantastische functies biedt, verbetert onze premium "
-"versie de prestaties nog verder met <b>JavaScript-optimalisatie</b>. Verhoog "
-"de snelheid, verbeter SEO en bied een naadloze gebruikerservaring."
 
 #: admin/tabs/dashboard.php:36
 msgid "With BerqWP"
-msgstr "Met BerqWP"
+msgstr ""
 
 #: admin/tabs/dashboard.php:21
 msgid "Without BerqWP"
-msgstr "Zonder BerqWP"
-
-#: inc/class-berqwp.php:105
-msgid ""
-"🎉 <b>Loving BerqWP's performance? 🚀</b> Show some love and help us grow 👉 "
-"- <a href=\"https://wordpress.org/support/plugin/searchpro/reviews/#new-"
-"post\" target=\"_blank\">Rate us 5 Stars ⭐️⭐️⭐️⭐️⭐️</a>. Your insights shape "
-"our journey."
 msgstr ""
-"🎉 <b>Hou je van de prestaties van BerqWP? 🚀</b> Toon wat liefde en help "
-"ons groeien 👉 - <a href=\"https://wordpress."
-"org/support/plugin/searchpro/reviews/#new-post\" target=\"_blank\">Beoordeel "
-"ons met 5 sterren ⭐️⭐️⭐️⭐️⭐️</a>. Jouw inzichten vormen onze reis."
+
+#: inc/class-berqwp.php:97
+msgid ""
+"🎉 <b>Loving BerqWP's performance? 🚀</b> Show some love and help us grow 👉 - "
+"<a href=\"https://wordpress.org/support/plugin/searchpro/reviews/#new-post\" "
+"target=\"_blank\">Rate us 5 Stars ⭐️⭐️⭐️⭐️⭐️</a>. Your insights shape our "
+"journey."
+msgstr ""
 
 #: admin/tabs/dashboard.php:8
 msgid "🚀 Unlock Full Potential with BerqWP Premium!"
-msgstr "🚀 Ontgrendel het volledige potentieel met BerqWP Premium!"
+msgstr ""

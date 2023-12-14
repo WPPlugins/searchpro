@@ -4,7 +4,7 @@ Donate link: https://buy.stripe.com/dR61549fX1cjacwfYY
 Tags: core web vitals, cache, css, javascript, pagespeed, optimize, critical css, webp, minify, lazy loading, speed, performance
 Requires at least: 5.3
 Tested up to: 6.4.2
-Stable tag: 1.5.3
+Stable tag: 1.5.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -136,8 +136,14 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 2. All modern speed optimization features.
 3. Unnoticeable Image Optimization.
 4. Monitor core web vitals in real time with Web Vitals Analytics.
+5. BerqWP speed optimization results comparision.
 
 == Changelog ==
+
+= 1.5.4 =
+* Added some more speed optimization plugins to BerqWP's plugin conflict list.
+* BerqWP can now lazy load image srcset as well.
+* Improved CSS method for more sustainable results.
 
 = 1.5.3 =
 * Changed the hook for delivering cache from the `template_redirect` hook to the `wp` hook.

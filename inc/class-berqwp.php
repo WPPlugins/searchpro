@@ -112,7 +112,7 @@ if (!class_exists('berqWP')) {
 
 			if (class_exists('Jetpack') && Jetpack::is_module_active('photon')) {
 				?>
-				<div class="notice notice-warning">
+				<div class="notice notice-error">
 					<p>
 						<?php
 						$jetpack_url = esc_attr(get_admin_url() . 'admin.php?page=jetpack#/performance');
@@ -153,13 +153,20 @@ if (!class_exists('berqWP')) {
 				'wp-cloudflare-page-cache/wp-cloudflare-super-page-cache.php',
 				'rabbit-loader/rabbit-loader.php',
 				'psn-pagespeed-ninja/pagespeedninja.php',
+				'jch-optimize/jch-optimize.php',
+				'cache-enabler/cache-enabler.php',
+				'core-web-vitals-pagespeed-booster/core-web-vitals-pagespeed-booster.php',
+				'surge/surge.php',
+				'speedien/speedien.php',
+				'wpspeed/wpspeed.php',
+				'debloat/debloat.php',
 				
 			);
 
 
 			foreach ($conflicting_plugins as $plugin) {
 				if (is_plugin_active($plugin)) {
-					echo '<div class="notice notice-warning">';
+					echo '<div class="notice notice-error">';
 					echo sprintf(__('<p><strong>BerqWP Conflict Alert:</strong> Please deactivate the %s to ensure BerqWP functions properly.</p>', 'searchpro'), $plugin);
 					echo '</div>';
 				}
