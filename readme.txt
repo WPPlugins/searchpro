@@ -4,7 +4,7 @@ Donate link: https://buy.stripe.com/dR61549fX1cjacwfYY
 Tags: core web vitals, cache, css, javascript, pagespeed, optimize, critical css, webp, minify, lazy loading, speed, performance
 Requires at least: 5.3
 Tested up to: 6.4.2
-Stable tag: 1.5.4
+Stable tag: 1.5.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -140,10 +140,14 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 
 == Changelog ==
 
+= 1.5.5 =
+* Fixed compatibility issues with the Avada theme.
+* Now, BerqWP can detect and optimize image URLs added as the attribute value of div, span, and section tags.
+
 = 1.5.4 =
 * Added some more speed optimization plugins to BerqWP's plugin conflict list.
 * BerqWP can now lazy load image srcset as well.
-* Improved CSS method for more sustainable results.
+* Improved CSS optimization method for more sustainable results.
 
 = 1.5.3 =
 * Changed the hook for delivering cache from the `template_redirect` hook to the `wp` hook.

@@ -160,6 +160,7 @@ if (!class_exists('berqWP')) {
 				'speedien/speedien.php',
 				'wpspeed/wpspeed.php',
 				'debloat/debloat.php',
+				'perfmatters/perfmatters.php',
 				
 			);
 
