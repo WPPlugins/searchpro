@@ -3,6 +3,12 @@ if (!defined('ABSPATH')) exit;
 ?>
 <div id="dashboard">
     <h2 class="berq-tab-title">Dashboard</h2>
+    <div class="berq-info-box guide">
+        <div class="berq-box-content">
+            <p><?php _e('Guide:', 'searchpro'); ?> <a href="https://berqwp.com/help-center/get-started-with-berqwp/" target="_blank"><?php _e('Get Started With BerqWP', 'searchpro'); ?></a></p>
+        </div>
+            
+    </div>
     <?php if (!$this->is_key_verified) { ?>
     <div class="berq-info-box unlock-js-optimization">
         <h3><?php _e('🚀 Unlock Full Potential with BerqWP Premium!', 'searchpro'); ?></h3>

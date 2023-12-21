@@ -291,17 +291,17 @@ if (class_exists('berqWP')) {
                 // if (!str_contains($slug, '?creating_cache')) {
                     error_log('front-' . $slug);
                     $args = array(
-                        'timeout' => 0.01,
-                        'blocking' => false,
+                        'timeout' => 1,
+                        // 'blocking' => false,
                         'body' => array(
                             'slug' => $slug,
                         ),
                     );
 
-                    if (strpos(get_site_url(), 'https') == false) {
-                    // if (!str_contains(get_site_url(), 'https')) {
-                        $args['sslverify'] = apply_filters('https_local_ssl_verify', false);
-                    }
+                    // if (strpos(get_site_url(), 'https') == false) {
+                    // // if (!str_contains(get_site_url(), 'https')) {
+                    //     $args['sslverify'] = apply_filters('https_local_ssl_verify', false);
+                    // }
 
                     wp_remote_post(get_site_url() . '/wp-json/optifer/v1/warmup-cache', $args);
                 }

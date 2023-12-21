@@ -161,6 +161,7 @@ if (!class_exists('berqWP')) {
 				'wpspeed/wpspeed.php',
 				'debloat/debloat.php',
 				'perfmatters/perfmatters.php',
+				'phastpress/phastpress.php',
 				
 			);
 

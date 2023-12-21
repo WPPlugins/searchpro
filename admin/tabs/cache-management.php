@@ -15,14 +15,14 @@ $param_lines = implode("\n", $ignore_params);
     <div class="berq-info-box">
         <h3 class="berq-box-title"><?php _e('Page exclusions', 'searchpro'); ?></h3>
         <div class="berq-box-content">
-            <p><?php _e('Exclude pages from being cached. Enter page URLs, one URL per line.', 'searchpro'); ?></p>
+            <p><?php _e('Exclude pages from being cached. Enter page URLs, one URL per line.', 'searchpro'); ?> <a href="https://berqwp.com/help-center/exclude-pages-from-being-cached/" target="_blank"><?php _e('Learn more', 'searchpro'); ?></a></p>
             <textarea name="berq_exclude_urls" cols="30" rows="10"><?php echo esc_textarea($url_lines); ?></textarea>
         </div>
     </div>
     <div class="berq-info-box">
         <h3 class="berq-box-title"><?php _e('Ignore URL parameters', 'searchpro'); ?></h3>
         <div class="berq-box-content">
-            <p><?php _e("Ignore page URL parameters, these parameters will be disregarded and won't be cached separately. Enter one parameter per line."); ?></p>
+            <p><?php _e("Ignore page URL parameters, these parameters will be disregarded and won't be cached separately. Enter one parameter per line."); ?> <a href="https://berqwp.com/help-center/ignore-url-parameters/" target="_blank"><?php _e('Learn more', 'searchpro'); ?></a></p>
             <textarea name="berq_ignore_urls_params" cols="30" rows="10"><?php echo esc_textarea($param_lines); ?></textarea>
         </div>
     </div>
