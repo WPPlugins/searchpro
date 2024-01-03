@@ -254,21 +254,37 @@ if (class_exists('berqWP')) {
                 return;
             }
 
+            $slug_uri = $_SERVER['REQUEST_URI'];
+            
+            // if wordpress is installed in a sub directory
+            if (berqwp_is_sub_dir_wp()) {
+                // Parse strings to extract paths
+                $path1 = explode('/', parse_url(get_site_url(), PHP_URL_PATH));
+                $path2 = explode('/', parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+
+                // Find the common part of the paths
+                $commonPath = implode('/', array_intersect($path1, $path2));
+
+                // Subtract the common part from the first string
+                $slug_uri = str_replace($commonPath, '', $_SERVER['REQUEST_URI']);
+            }
+
             // Return if page is excluded from cache
             $pages_to_exclude = get_option('berq_exclude_urls', []);
 
-            if (in_array(get_site_url() . $_SERVER['REQUEST_URI'], $pages_to_exclude)) {
+            if (in_array(get_site_url() . $slug_uri, $pages_to_exclude)) {
                 return;
             }
 
-            $slug = berqwp_remove_ignore_params($_SERVER['REQUEST_URI']);
+
+            $slug = berqwp_remove_ignore_params($slug_uri);
 
             if (isset($_GET['creating_cache'])) {
                 return;
             }
 
             if (get_option('berqwp_enable_sandbox') == 1 && isset($_GET['berqwp'])) {
-                $slug = explode('?berqwp', $_SERVER['REQUEST_URI'])[0];
+                $slug = explode('?berqwp', $slug_uri)[0];
             } elseif (get_option('berqwp_enable_sandbox') == 1 && !isset($_GET['creating_cache'])) {
                 return;
             }
@@ -297,11 +313,6 @@ if (class_exists('berqWP')) {
                             'slug' => $slug,
                         ),
                     );
-
-                    // if (strpos(get_site_url(), 'https') == false) {
-                    // // if (!str_contains(get_site_url(), 'https')) {
-                    //     $args['sslverify'] = apply_filters('https_local_ssl_verify', false);
-                    // }
 
                     wp_remote_post(get_site_url() . '/wp-json/optifer/v1/warmup-cache', $args);
                 }

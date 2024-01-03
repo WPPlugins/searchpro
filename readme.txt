@@ -1,10 +1,9 @@
 === BerqWP - Core Web Vitals & Speed Optimization Using Cloud ===
 Contributors: thevisionofhamza
-Donate link: https://buy.stripe.com/dR61549fX1cjacwfYY
-Tags: core web vitals, cache, css, javascript, pagespeed, optimize, critical css, webp, minify, lazy loading, speed, performance
+Tags: core web vitals, cache, css, javascript, pagespeed, optimize, critical css, webp, minify, lazy loading, image optimize, performance
 Requires at least: 5.3
 Tested up to: 6.4.2
-Stable tag: 1.5.6
+Stable tag: 1.5.7
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -37,7 +36,7 @@ Website speed plays a crucial role in SEO. If your website loads slowly, you ris
 
 - **Cache Invalidation:** When you make a change on your website, BerqWP automatically detects the change and recreates the cache for that page.
 
-- **WebP Conversion:** Convert images to the efficient WebP format. WebP conversion can reduce image file sizes by up to 85%.
+- **Image Optimization:** Convert images to the efficient WebP format. WebP conversion can reduce image file sizes by up to 85%.
 
 - **Sandbox Optimization:** Activate sandbox mode to test BerqWP optimizations without impacting actual website visitors".
 
@@ -136,9 +135,13 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 2. All modern speed optimization features.
 3. Unnoticeable Image Optimization.
 4. Monitor core web vitals in real time with Web Vitals Analytics.
-5. BerqWP speed optimization results comparision.
+5. BerqWP speed optimization results comparison.
 
 == Changelog ==
+
+= 1.5.7 =
+* Added compatibility for subdirectory WordPress installations.
+* Enabled JavaScript optimization exclusively for home pages in the free version.
 
 = 1.5.6 =
 * Made improvements in caching initialization so that BerqWP can now function even without WP cron.

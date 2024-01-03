@@ -9,7 +9,7 @@ function berqwp_is_slug_excludable($slug)
         return true;
     }
 
-    $exclude_items = ["elementor_library=", "post_type=", "add_to_wishlist=", "robots.txt", ".html", ".php"];
+    $exclude_items = ["elementor_library=", "add_to_wishlist=", "robots.txt", ".html", ".php"];
 
     foreach ($exclude_items as $item) {
         if (strpos($slug, $item) !== false) {
@@ -121,4 +121,12 @@ function berqwp_remove_ignore_params($slug) {
     }
 
     return $new_slug;
+}
+
+function berqwp_is_sub_dir_wp() {
+    // remove http
+    $site_url = explode('//', get_site_url())[1];
+    $break_slash = explode('/', $site_url);
+
+    return count($break_slash) > 1;
 }

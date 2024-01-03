@@ -9,6 +9,45 @@ if (!class_exists('berqWP')) {
 		public $is_key_verified = false;
 		public $key_response = false;
 
+		public $conflicting_plugins = [
+			'autoptimize/autoptimize.php', // Autoptimize
+			'wp-super-cache/wp-cache.php', // WP Super Cache
+			'w3-total-cache/w3-total-cache.php', // W3 Total Cache
+			'wp-fastest-cache/wpFastestCache.php', // WP Fastest Cache
+			'litespeed-cache/litespeed-cache.php', // LiteSpeed Cache
+			'cache-enabler/cache-enabler.php', // Cache Enabler
+			'hummingbird-performance/wp-hummingbird.php', // Hummingbird – Speed up, Cache, Optimize Your CSS and JS
+			'sg-cachepress/sg-cachepress.php', // SiteGround Optimizer (for those hosted on SiteGround)
+			'wp-rocket/wp-rocket.php', // WP Rocket
+			'breeze/breeze.php', // Breeze (Cloudways)
+			'comet-cache/comet-cache.php', // Comet Cache
+			'hyper-cache/plugin.php', // Hyper Cache
+			'simple-cache/simple-cache.php', // Simple Cache
+			'wp-optimize/wp-optimize.php', // WP-Optimize
+			'swift-performance-lite/performance.php', // Swift Performance Lite
+			'nitropack/nitropack.php', // NitroPack
+			'jetpack-boost/jetpack-boost.php', // Jetpack Boost
+			'tenweb-speed-optimizer/tenweb_speed_optimizer.php', // 10Web Booster
+			'sg-cachepress/sg-cachepress.php', // Siteground Optimizer
+			'speed-booster-pack/speed-booster-pack.php', // Speed booster pack
+			'wp-speed-of-light/wp-speed-of-light.php', // WP speed of light
+			'speedycache/speedycache.php', // Speedy cache
+			'powered-cache/powered-cache.php', // Powered cache
+			'clearfy/clearfy.php', // Clearfy
+			'wp-cloudflare-page-cache/wp-cloudflare-super-page-cache.php',
+			'rabbit-loader/rabbit-loader.php',
+			'psn-pagespeed-ninja/pagespeedninja.php',
+			'jch-optimize/jch-optimize.php',
+			'cache-enabler/cache-enabler.php',
+			'core-web-vitals-pagespeed-booster/core-web-vitals-pagespeed-booster.php',
+			'surge/surge.php',
+			'speedien/speedien.php',
+			'wpspeed/wpspeed.php',
+			'debloat/debloat.php',
+			'perfmatters/perfmatters.php',
+			'phastpress/phastpress.php',
+		];
+
 		function __construct()
 		{
 			add_action('init', [$this, 'initialize']);
@@ -49,6 +88,32 @@ if (!class_exists('berqWP')) {
 					$this->is_key_verified = false;
 				}
 			}
+
+			// redirect to berqwp admin page
+			if (get_transient( 'berqwp_redirect')) {
+				delete_transient( 'berqwp_redirect' );
+				// Set the URL to redirect to after activation
+				$redirect_url = admin_url('admin.php?page=berqwp');
+
+				// Redirect after activation
+				wp_redirect($redirect_url);
+			
+				// Make sure to exit after the redirect
+				exit;
+			}
+
+			// Deactivate conflicting plugins
+			if (is_admin() && isset($_POST['berqwp_plugins_deactivate']) && wp_verify_nonce($_POST['berqwp_plugins_deactivate'], 'berqwp_plugins_deactivate')) {
+				foreach ($this->conflicting_plugins as $plugin) {
+					// Deactivate each conflicting plugin
+					if (is_plugin_active($plugin)) {
+						deactivate_plugins($plugin);
+					}
+				}
+				header('location: '.esc_url(get_site_url().add_query_arg($_GET)));
+				exit;
+			}
+			
 		}
 
 		function save_settings()
@@ -91,10 +156,10 @@ if (!class_exists('berqWP')) {
 
 		function notices()
 		{
-			if (isset($_GET['page']) && $_GET['page'] == 'searchpro') {
+			if (isset($_GET['page']) && $_GET['page'] == 'berqwp') {
 				$notice = '<div class="notice notice-info is-dismissible">';
 				$notice .= '<p>';
-				$notice .= __('🎉 <b>Loving BerqWP\'s performance? 🚀</b> Show some love and help us grow 👉 - <a href="https://wordpress.org/support/plugin/searchpro/reviews/#new-post" target="_blank">Rate us 5 Stars ⭐️⭐️⭐️⭐️⭐️</a>. Your insights shape our journey.', 'searchpro');
+				$notice .= __('🎉 <b>Loving BerqWP\'s performance? 🚀</b> Show some love and help us grow 👉 - <a href="https://wordpress.org/support/plugin/searchpro/reviews/#new-post" target="_blank">Rate BerqWP Plugin</a>. Your insights shape our journey.', 'searchpro');
 				$notice .= '</p>';
 				$notice .= '</div>';
 				echo $notice;
@@ -102,7 +167,7 @@ if (!class_exists('berqWP')) {
 
 			if (berq_is_localhost()) {
 				?>
-				<div class="notice notice-error">
+				<div class="notice notice-warning">
 					<?php
 					_e("<p><b>Localhost Detected:</b> BerqWP doesn't operate in a localhost environment.</p>", 'searchpro');
 					?>
@@ -125,53 +190,40 @@ if (!class_exists('berqWP')) {
 				<?php
 			}
 
-			$conflicting_plugins = array(
-				'autoptimize/autoptimize.php', // Autoptimize
-				'wp-super-cache/wp-cache.php', // WP Super Cache
-				'w3-total-cache/w3-total-cache.php', // W3 Total Cache
-				'wp-fastest-cache/wpFastestCache.php', // WP Fastest Cache
-				'litespeed-cache/litespeed-cache.php', // LiteSpeed Cache
-				'cache-enabler/cache-enabler.php', // Cache Enabler
-				'hummingbird-performance/wp-hummingbird.php', // Hummingbird – Speed up, Cache, Optimize Your CSS and JS
-				'sg-cachepress/sg-cachepress.php', // SiteGround Optimizer (for those hosted on SiteGround)
-				'wp-rocket/wp-rocket.php', // WP Rocket
-				'breeze/breeze.php', // Breeze (Cloudways)
-				'comet-cache/comet-cache.php', // Comet Cache
-				'hyper-cache/plugin.php', // Hyper Cache
-				'simple-cache/simple-cache.php', // Simple Cache
-				'wp-optimize/wp-optimize.php', // WP-Optimize
-				'swift-performance-lite/performance.php', // Swift Performance Lite
-				'nitropack/nitropack.php', // NitroPack
-				'jetpack-boost/jetpack-boost.php', // Jetpack Boost
-				'tenweb-speed-optimizer/tenweb_speed_optimizer.php', // 10Web Booster
-				'sg-cachepress/sg-cachepress.php', // Siteground Optimizer
-				'speed-booster-pack/speed-booster-pack.php', // Speed booster pack
-				'wp-speed-of-light/wp-speed-of-light.php', // WP speed of light
-				'speedycache/speedycache.php', // Speedy cache
-				'powered-cache/powered-cache.php', // Powered cache
-				'clearfy/clearfy.php', // Clearfy
-				'wp-cloudflare-page-cache/wp-cloudflare-super-page-cache.php',
-				'rabbit-loader/rabbit-loader.php',
-				'psn-pagespeed-ninja/pagespeedninja.php',
-				'jch-optimize/jch-optimize.php',
-				'cache-enabler/cache-enabler.php',
-				'core-web-vitals-pagespeed-booster/core-web-vitals-pagespeed-booster.php',
-				'surge/surge.php',
-				'speedien/speedien.php',
-				'wpspeed/wpspeed.php',
-				'debloat/debloat.php',
-				'perfmatters/perfmatters.php',
-				'phastpress/phastpress.php',
-				
-			);
+			$plugins_to_deactivate = '';
 
-
-			foreach ($conflicting_plugins as $plugin) {
+			foreach ($this->conflicting_plugins as $plugin) {
 				if (is_plugin_active($plugin)) {
-					echo '<div class="notice notice-error">';
-					echo sprintf(__('<p><strong>BerqWP Conflict Alert:</strong> Please deactivate the %s to ensure BerqWP functions properly.</p>', 'searchpro'), $plugin);
-					echo '</div>';
+					$plugins_to_deactivate .= '<li><b>'.basename(dirname($plugin)).'</b></li>';
 				}
+			}
+
+			if (!empty($plugins_to_deactivate)) {
+				echo "<style>.berqwp-plugin-conflict ul {
+					list-style: disc;
+					margin-left: 20px;
+				}.berqwp-plugin-conflict form {
+					padding: 10px;
+				}
+				.berqwp-plugin-conflict {
+					display: grid;
+					grid-template-columns: auto min-content;
+				}</style>";
+				echo '<div class="notice notice-error berqwp-plugin-conflict">';
+				echo __('<p><strong>BerqWP Plugin Conflict:</strong> The following plugins have a same nature as BerqWP plugin. Having multiple plugins of the same type can cause unexpected results.</p>', 'searchpro');
+				?>
+				<form action="<?php echo esc_url(get_site_url().add_query_arg($_GET)); ?>" method="post">
+					
+					<?php
+					$my_nonce = wp_create_nonce('berqwp_plugins_deactivate');
+					echo '<input type="hidden" name="berqwp_plugins_deactivate" value="' . esc_attr($my_nonce) . '" />';
+					?>
+
+					<input type="submit" class="button-secondary alignright" value="Deactivate Conflicting Plugins">
+				</form>
+				<?php
+				echo "<ul>$plugins_to_deactivate</ul>";
+				echo '</div>';
 			}
 		}
 
@@ -191,7 +243,8 @@ if (!class_exists('berqWP')) {
 		function plugin_settings_links($links)
 		{
 			$mylinks = array(
-				'<a href="' . admin_url('admin.php?page=berqwp') . '">Settings</a>',
+				'<a target="_blank" href="https://berqwp.com/help-center/">'.__('Help Center', 'searchpro').'</a>',
+				'<a href="' . admin_url('admin.php?page=berqwp') . '">'.__('Settings', 'searchpro').'</a>',
 			);
 
 			return array_merge($links, $mylinks);

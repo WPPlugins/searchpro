@@ -3,7 +3,7 @@
  * Plugin Name:       BerqWP
  * Plugin URI:        https://berqwp.com
  * Description:       Automated Core Web Vitals Solution For WordPress. Optimize user experience, SEO and your growth.
- * Version:           1.5.6
+ * Version:           1.5.7
  * Requires at least: 5.3
  * Requires PHP:      7.4
  * Author:            Berqier Ltd
@@ -28,7 +28,7 @@ if (class_exists('berqWP')) {
 }
 
 if (!defined('BERQWP_VERSION')) {
-	define('BERQWP_VERSION', '1.5.6');
+	define('BERQWP_VERSION', '1.5.7');
 }
 
 if (!defined('optifer_PATH')) {
@@ -83,3 +83,9 @@ require_once optifer_PATH . '/inc/helper-functions.php';
 require_once optifer_PATH . '/inc/class-berqwp.php';
 require_once optifer_PATH . '/inc/class-berqimages.php';
 require_once optifer_PATH . '/inc/class-berqcache.php';
+
+// Redirect to BerqWP admin page after activation
+register_activation_hook(__FILE__, 'berqwp_activation');
+function berqwp_activation() {
+	set_transient( 'berqwp_redirect', true, 1 );
+}
