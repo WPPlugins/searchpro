@@ -93,16 +93,18 @@ if (isset($_POST['berqwp_save_nonce'])) {
         }
     }
 
-    if (!empty($_POST['berq_exclude_urls'])) {
+    if (isset($_POST['berq_exclude_urls'])) {
         $urls = sanitize_textarea_field($_POST['berq_exclude_urls']);
         $urls_array = explode("\n", $urls);
 
         // Add trailing slash to each URL
         $urls_array = array_map(function ($url) {
-            return trailingslashit(trim($url));
+            if (!empty($url)) {
+                return trailingslashit(trim($url));
+            }
         }, $urls_array);
 
-        if (!empty($urls_array)) {
+        if (isset($urls_array)) {
             update_option('berq_exclude_urls', $urls_array);
         }
 

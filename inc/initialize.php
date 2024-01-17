@@ -37,28 +37,28 @@ if (get_option('berq_ignore_urls_params') == null) {
     update_option('berq_ignore_urls_params', ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'msclkid']);
 }
 
-if (get_option('berq_exclude_urls') == null) {
-    $exclude_urls = [];
+// if (get_option('berq_exclude_urls', null) == null) {
+//     $exclude_urls = [];
 
-    if (class_exists('WooCommerce')) {
-        // WooCommerce is active
+//     if (class_exists('WooCommerce')) {
+//         // WooCommerce is active
     
-        // Get cart URL
-        $cart_url = wc_get_cart_url();
+//         // Get cart URL
+//         $cart_url = wc_get_cart_url();
     
-        // Get checkout URL
-        $checkout_url = wc_get_checkout_url();
+//         // Get checkout URL
+//         $checkout_url = wc_get_checkout_url();
     
-        $exclude_urls[] = esc_url($cart_url);
-        $exclude_urls[] = esc_url($checkout_url);
+//         $exclude_urls[] = esc_url($cart_url);
+//         $exclude_urls[] = esc_url($checkout_url);
 
-    }
+//     }
     
-    update_option('berq_exclude_urls', $exclude_urls);
+//     update_option('berq_exclude_urls', $exclude_urls);
     
-}
+// }
 
-if (get_option('berq_exclude_urls') !== null) {
+if (get_option('berq_exclude_urls', []) !== null) {
     $urls = get_option('berq_exclude_urls', []);
 
     if (class_exists('WooCommerce')) {

@@ -46,9 +46,12 @@ if (!defined('ABSPATH')) exit;
     <div class="berq-info-box">
         <h3 class="berq-box-title"><?php _e('My Account', 'searchpro'); ?></h3>
         <div class="berq-box-content">
-            <p><?php _e('License:', 'searchpro'); ?>
+            <?php if ($this->key_response->product_ref !== 'AppSumo Deal') { ?>
+            <p>
+                <?php _e('License:', 'searchpro'); ?>
                 <?php echo sanitize_text_field( $this->key_response->product_ref ); ?>
             </p>
+            <?php } ?>
             <p><?php _e('License status:', 'searchpro'); ?>
                 <?php echo sanitize_text_field( $this->key_response->status ); ?>
             </p>

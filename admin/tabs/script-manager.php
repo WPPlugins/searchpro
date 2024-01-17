@@ -36,7 +36,7 @@ if (!defined('ABSPATH')) exit;
             </label>
             <label class="berq-check">
                 <input type="radio" name="berqwp_javascript_execution_mode" value="0" <?php echo get_option('berqwp_javascript_execution_mode') == 0 ? 'checked': ''; ?>>
-                <?php _e('Delay & sequential execution', 'searchpro'); ?>
+                <?php _e('Sequential execution', 'searchpro'); ?>
             </label>
             <label class="berq-check">
                 <input type="radio" name="berqwp_javascript_execution_mode" value="2" <?php echo get_option('berqwp_javascript_execution_mode') == 2 ? 'checked': ''; ?>>

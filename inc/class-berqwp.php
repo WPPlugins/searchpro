@@ -61,15 +61,84 @@ if (!class_exists('berqWP')) {
 			add_filter('plugin_action_links_searchpro/berqwp.php', [$this, 'plugin_settings_links']);
 		}
 
+		function disable_advanced_cache()
+		{
+			// Disable advanced-cache.php
+			$wordpressContentPath = WP_CONTENT_DIR;
+			$cacheFileName = 'advanced-cache.php';
+			$cacheFilePath = $wordpressContentPath . '/' . $cacheFileName;
+
+			// Check if advanced-cache.php exists
+			if (file_exists($cacheFilePath)) {
+				// Disable by renaming the file
+				$newCacheFileName = 'advanced-cache-disabled.php';
+				$newCacheFilePath = $wordpressContentPath . '/' . $newCacheFileName;
+
+				// Rename the file
+				if (rename($cacheFilePath, $newCacheFilePath)) {
+
+					// Optionally, you may want to clear any opcode cache if in use
+					if (function_exists('opcache_invalidate')) {
+						opcache_invalidate($newCacheFilePath, true);
+					}
+				}
+			}
+		}
+
+		function activate_license_from_multi_site()
+		{
+			if (berq_is_localhost()) {
+				return;
+			}
+			
+			$berqwp_license_key_from_parent = constant('BERQWP_LICENSE_KEY');
+
+			if (!empty($berqwp_license_key_from_parent) && empty(get_option('berqwp_license_key'))) {
+				$key = sanitize_text_field($berqwp_license_key_from_parent);
+				$key_response = $this->verify_license_key($key, 'slm_activate');
+
+
+				if (!empty($key_response) && $key_response->result == 'success') {
+					update_option('berqwp_license_key', $key);
+
+					if (is_admin()) {
+						?>
+						<div class="notice notice-success is-dismissible">
+							<?php _e('The BerqWP license has been activated for your parent multisite.', 'searchpro'); ?>
+						</div>
+						<?php
+					}
+
+				} elseif ($key_response->result == 'error') {
+					$error = $key_response->message;
+
+					if (is_admin()) {
+						?>
+						<div class="notice notice-error is-dismissible">
+							<?php echo $error; ?>
+						</div>
+						<?php
+
+					}
+				}
+			}
+		}
+
 		function initialize()
 		{
-
 			// Set default settings
 			require_once optifer_PATH . '/inc/initialize.php';
 
+			$this->disable_advanced_cache();
+
+			// Activate the license from parent site
+			if (defined('BERQWP_LICENSE_KEY')) {
+				$this->activate_license_from_multi_site();
+			}
+
 			// Save settings from BerqWP admin page
 			$this->save_settings();
-			
+
 			$this->berq_post_types();
 
 			if (get_option('berqwp_disable_emojis') == 1) {
@@ -90,14 +159,14 @@ if (!class_exists('berqWP')) {
 			}
 
 			// redirect to berqwp admin page
-			if (get_transient( 'berqwp_redirect')) {
-				delete_transient( 'berqwp_redirect' );
+			if (get_transient('berqwp_redirect')) {
+				delete_transient('berqwp_redirect');
 				// Set the URL to redirect to after activation
 				$redirect_url = admin_url('admin.php?page=berqwp');
 
 				// Redirect after activation
 				wp_redirect($redirect_url);
-			
+
 				// Make sure to exit after the redirect
 				exit;
 			}
@@ -110,10 +179,10 @@ if (!class_exists('berqWP')) {
 						deactivate_plugins($plugin);
 					}
 				}
-				header('location: '.esc_url(get_site_url().add_query_arg($_GET)));
+				header('location: ' . esc_url(get_site_url() . add_query_arg($_GET)));
 				exit;
 			}
-			
+
 		}
 
 		function save_settings()
@@ -185,7 +254,7 @@ if (!class_exists('berqWP')) {
 							href='$jetpack_url'>here</a> and then
 						<b>flush the cache</b>.", "searchpro");
 						?>
-						</p>
+					</p>
 				</div>
 				<?php
 			}
@@ -194,7 +263,7 @@ if (!class_exists('berqWP')) {
 
 			foreach ($this->conflicting_plugins as $plugin) {
 				if (is_plugin_active($plugin)) {
-					$plugins_to_deactivate .= '<li><b>'.basename(dirname($plugin)).'</b></li>';
+					$plugins_to_deactivate .= '<li><b>' . basename(dirname($plugin)) . '</b></li>';
 				}
 			}
 
@@ -212,8 +281,8 @@ if (!class_exists('berqWP')) {
 				echo '<div class="notice notice-error berqwp-plugin-conflict">';
 				echo __('<p><strong>BerqWP Plugin Conflict:</strong> The following plugins have a same nature as BerqWP plugin. Having multiple plugins of the same type can cause unexpected results.</p>', 'searchpro');
 				?>
-				<form action="<?php echo esc_url(get_site_url().add_query_arg($_GET)); ?>" method="post">
-					
+				<form action="<?php echo esc_url(get_site_url() . add_query_arg($_GET)); ?>" method="post">
+
 					<?php
 					$my_nonce = wp_create_nonce('berqwp_plugins_deactivate');
 					echo '<input type="hidden" name="berqwp_plugins_deactivate" value="' . esc_attr($my_nonce) . '" />';
@@ -243,8 +312,8 @@ if (!class_exists('berqWP')) {
 		function plugin_settings_links($links)
 		{
 			$mylinks = array(
-				'<a target="_blank" href="https://berqwp.com/help-center/">'.__('Help Center', 'searchpro').'</a>',
-				'<a href="' . admin_url('admin.php?page=berqwp') . '">'.__('Settings', 'searchpro').'</a>',
+				'<a target="_blank" href="https://berqwp.com/help-center/">' . __('Help Center', 'searchpro') . '</a>',
+				'<a href="' . admin_url('admin.php?page=berqwp') . '">' . __('Settings', 'searchpro') . '</a>',
 			);
 
 			return array_merge($links, $mylinks);

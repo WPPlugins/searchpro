@@ -6,7 +6,7 @@ $key = sanitize_text_field($request->get_param('key'));
 $html = base64_decode($request->get_param('html'));
 $slug = sanitize_text_field($request->get_param('page_slug'));
 
-if ($status == 'success') {
+if ($status == 'success' && !empty($request->get_param('html'))) {
     // Define the cache directory
     $cache_directory = optifer_cache . '/html/';
 
