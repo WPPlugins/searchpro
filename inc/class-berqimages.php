@@ -195,6 +195,11 @@ if (class_exists('berqWP')) {
                                 $image = imagecreatefromjpeg($file);
                             } elseif ($extension === 'png') {
                                 $image = imagecreatefrompng($file);
+
+                                // Preserve transparency for WebP conversion
+                                imagesavealpha($image, true);
+                                $transparentColor = imagecolorallocatealpha($image, 0, 0, 0, 127);
+                                imagefill($image, 0, 0, $transparentColor);
                             }
 
                             if ($image) {

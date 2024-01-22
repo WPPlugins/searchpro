@@ -33,6 +33,10 @@ if (get_option('berqwp_enable_preload_mostly_used_font') == null) {
     update_option('berqwp_enable_preload_mostly_used_font', 0);
 }
 
+if (get_option('berqwp_interaction_delay') == null) {
+    update_option('berqwp_interaction_delay', '');
+}
+
 if (get_option('berq_ignore_urls_params') == null) {
     update_option('berq_ignore_urls_params', ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'msclkid']);
 }

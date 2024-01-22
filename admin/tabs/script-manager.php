@@ -45,16 +45,24 @@ if (!defined('ABSPATH')) exit;
         </div>
     </div>
     <?php } ?>
+    <?php if ($this->is_key_verified) { ?>
     <div class="berq-info-box">
-        <h3 class="berq-box-title"><?php _e('Preload mostly used font-face', 'searchpro'); ?></h3>
+        <h3 class="berq-box-title"><?php _e('Trigger Interaction', 'searchpro'); ?></h3>
         <div class="berq-box-content">
-            <p><?php _e('If enabled, the most frequently used font-face will be loaded earlier, along with the critical CSS. Enabling this feature may slightly increase the Largest Contentful Paint (LCP).', 'searchpro'); ?></p>
-            <label class="berq-check">
-                <input type="checkbox" name="berqwp_enable_preload_mostly_used_font" <?php checked(1, get_option('berqwp_enable_preload_mostly_used_font'), true); ?>>
-                <?php _e('Enable preloading for mostly used font-face', 'searchpro'); ?>
-            </label>
+            <p><?php _e('Trigger an interaction after the page has been loaded. The default is empty.', 'searchpro'); ?></p>
+            <table class="berq-image-settings">
+                    <tr>
+                        <td>
+                            <p><?php _e('Tigger after:', 'searchpro'); ?></p>
+                        </td>
+                        <td><input type="number" min="0" name="berqwp_interaction_delay"
+                                value="<?php echo esc_attr(get_option('berqwp_interaction_delay')); ?>" style="width:60px">
+                            ms</td>
+                    </tr>
+                </table>
         </div>
     </div>
+    <?php } ?>
     <button type="submit" class="berqwp-save"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"
             xmlns="http://www.w3.org/2000/svg">
             <path d="M4.16663 10.8333L7.49996 14.1667L15.8333 5.83334" stroke="white" stroke-width="2"

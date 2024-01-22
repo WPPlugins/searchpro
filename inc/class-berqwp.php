@@ -50,7 +50,9 @@ if (!class_exists('berqWP')) {
 
 		function __construct()
 		{
+			
 			add_action('init', [$this, 'initialize']);
+
 
 			require_once optifer_PATH . '/api/register_apis.php';
 
@@ -136,10 +138,9 @@ if (!class_exists('berqWP')) {
 				$this->activate_license_from_multi_site();
 			}
 
-			// Save settings from BerqWP admin page
-			$this->save_settings();
-
-			$this->berq_post_types();
+			if (is_admin()) {
+				$this->berq_post_types();
+			}
 
 			if (get_option('berqwp_disable_emojis') == 1) {
 				$this->disable_emoji();
@@ -225,6 +226,9 @@ if (!class_exists('berqWP')) {
 
 		function notices()
 		{
+			// Save settings from BerqWP admin page
+			$this->save_settings();
+
 			if (isset($_GET['page']) && $_GET['page'] == 'berqwp') {
 				$notice = '<div class="notice notice-info is-dismissible">';
 				$notice .= '<p>';
@@ -244,20 +248,6 @@ if (!class_exists('berqWP')) {
 				<?php
 			}
 
-			if (class_exists('Jetpack') && Jetpack::is_module_active('photon')) {
-				?>
-				<div class="notice notice-error">
-					<p>
-						<?php
-						$jetpack_url = esc_attr(get_admin_url() . 'admin.php?page=jetpack#/performance');
-						_e("<b>BerqWP Conflict Alert:</b> Please deactivate Jetpack's image optimization from <a
-							href='$jetpack_url'>here</a> and then
-						<b>flush the cache</b>.", "searchpro");
-						?>
-					</p>
-				</div>
-				<?php
-			}
 
 			$plugins_to_deactivate = '';
 

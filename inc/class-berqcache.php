@@ -2,11 +2,14 @@
 if (!defined('ABSPATH'))
     exit;
 
-if (class_exists('berqWP')) {
-    class berqCache extends berqWP
+if (!class_exists('berqCache')) {
+    class berqCache
     {
+        public $cache_file;
+
         function __construct()
         {
+            $this->cache_file = berqwp_current_page_cache_file();
 
             // Generate HTML Cache
             if (!is_admin()) {
@@ -14,22 +17,26 @@ if (class_exists('berqWP')) {
             }
             // add_action('template_redirect', [$this, 'html_cache'], 999);
 
-            // Add clear cache link to admin bar
-            add_action('admin_bar_menu', [$this, 'add_clear_cache_link_to_admin_bar'], 999);
+            if (is_admin() || !file_exists($this->cache_file)) {
+                // Add clear cache link to admin bar
+                add_action('admin_bar_menu', [$this, 'add_clear_cache_link_to_admin_bar'], 999);
 
-            // Flush cache
-            add_action('admin_post_clear_cache', [$this, 'handle_clear_cache_action']);
+                // Flush cache
+                add_action('admin_post_clear_cache', [$this, 'handle_clear_cache_action']);
 
-            // Purge a page cache
-            add_action('admin_post_berq_purge_page', [$this, 'handle_berq_purge_page_action']);
+                // Purge a page cache
+                add_action('admin_post_berq_purge_page', [$this, 'handle_berq_purge_page_action']);
 
-            // Clear page cache on update
-            add_action('save_post', [$this, 'clear_cache_on_post_udpate'], 10, 3);
+                // Clear page cache on update
+                add_action('save_post', [$this, 'clear_cache_on_post_udpate'], 10, 3);
 
-            // Automattic cache warmup
-            add_action('init', [$this, 'warmup_queue']);
-            add_action('warmup_cache_by_slug', [$this, 'handle_warmup_cache_by_slug']);
-            add_action('admin_notices', [$this, 'cache_warmup_admin_notice']);
+                // Automattic cache warmup
+                add_action('init', [$this, 'warmup_queue']);
+                add_action('warmup_cache_by_slug', [$this, 'handle_warmup_cache_by_slug']);
+                add_action('admin_notices', [$this, 'cache_warmup_admin_notice']);
+
+            }
+
 
         }
 
@@ -255,7 +262,7 @@ if (class_exists('berqWP')) {
             }
 
             $slug_uri = $_SERVER['REQUEST_URI'];
-            
+
             // if wordpress is installed in a sub directory
             if (berqwp_is_sub_dir_wp()) {
                 // Parse strings to extract paths
@@ -300,22 +307,34 @@ if (class_exists('berqWP')) {
 
             // If the cached HTML file exists, serve it and stop further execution
             if (!isset($_GET['creating_cache']) && file_exists($cache_file)) {
-                echo file_get_contents($cache_file);
+                $etag = md5_file($cache_file);
+                header('ETag: ' . $etag);
+
+                if (isset($_SERVER['HTTP_IF_NONE_MATCH']) && $_SERVER['HTTP_IF_NONE_MATCH'] === $etag) {
+                    // The client's cache is still valid, respond with a 304 Not Modified
+                    header('HTTP/1.1 304 Not Modified');
+                } else {
+                    // Set other headers and output the content as before
+                    header('Last-Modified: ' . gmdate('D, d M Y H:i:s', filemtime($cache_file)) . ' GMT');
+                    header('Cache-Control: public, max-age=360000');
+                    readfile($cache_file);
+                }
+                // echo file_get_contents($cache_file);
                 exit;
             } elseif (!isset($_GET['creating_cache'])) {
-                if (strpos($slug, '?creating_cache') == false) {
-                // if (!str_contains($slug, '?creating_cache')) {
-                    error_log('front-' . $slug);
-                    $args = array(
-                        'timeout' => 1,
-                        // 'blocking' => false,
-                        'body' => array(
-                            'slug' => $slug,
-                        ),
-                    );
+                // if (strpos($slug, '?creating_cache') == false) {
+                //     // if (!str_contains($slug, '?creating_cache')) {
+                //     error_log('front-' . $slug);
+                //     $args = array(
+                //         'timeout' => 1,
+                //         // 'blocking' => false,
+                //         'body' => array(
+                //             'slug' => $slug,
+                //         ),
+                //     );
 
-                    wp_remote_post(get_site_url() . '/wp-json/optifer/v1/warmup-cache', $args);
-                }
+                //     wp_remote_post(get_site_url() . '/wp-json/optifer/v1/warmup-cache', $args);
+                // }
             }
             return;
 
@@ -388,7 +407,9 @@ if (class_exists('berqWP')) {
             if (!get_transient('cache_warmup_in_progress') && isset($_GET['berq_warmingup'])) {
                 ?>
                 <div class="notice notice-info is-dismissible">
-                    <p><?php _e('BerqWP is starting cache warmup. Please wait.', 'searchpro'); ?></p>
+                    <p>
+                        <?php _e('BerqWP is starting cache warmup. Please wait.', 'searchpro'); ?>
+                    </p>
                 </div>
                 <?php
             }
@@ -397,8 +418,10 @@ if (class_exists('berqWP')) {
                 delete_transient('berq_cache_cleared_notice');
                 ?>
                 <div class="notice notice-success is-dismissible">
-                    <p><?php _e('The cache has been cleared. Our automatic cache warm-up system will generate the cache. Alternatively, you can
-                        visit any page to create its cache immediately.', 'searchpro'); ?></p>
+                    <p>
+                        <?php _e('The cache has been cleared. Our automatic cache warm-up system will generate the cache. Alternatively, you can
+                        visit any page to create its cache immediately.', 'searchpro'); ?>
+                    </p>
                 </div>
                 <?php
             }

@@ -57,6 +57,11 @@ if (isset($_POST['berqwp_save_nonce'])) {
         update_option('berqwp_javascript_execution_mode', $val);
     }
 
+    if (isset($_POST['berqwp_interaction_delay'])) {
+        $val = sanitize_text_field($_POST['berqwp_interaction_delay']);
+        update_option('berqwp_interaction_delay', $val);
+    }
+
     if (isset($_POST['berqwp_enable_preload_mostly_used_font'])) {
         update_option('berqwp_enable_preload_mostly_used_font', 1);
     } else {
