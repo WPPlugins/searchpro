@@ -3,7 +3,7 @@ Contributors: thevisionofhamza
 Tags: core web vitals, cache, css, javascript, pagespeed, optimize, critical css, webp, minify, lazy loading, image optimize, performance
 Requires at least: 5.3
 Tested up to: 6.4.2
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -139,7 +139,12 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 
 == Changelog ==
 
-= 1.5.9 =
+= 1.6.3 =
+* BerqWP now caches external JavaScript files.
+* Improved user interface.
+* Added a Dropin plugin for delivering the cache.
+
+= 1.6.2 =
 * Premium users now have the ability to set a click and define the time to trigger the click after the page loads.
 * Enhanced cache delivery speed for improved performance.
 * Added browser cache for optimized user experience.

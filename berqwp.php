@@ -3,7 +3,7 @@
  * Plugin Name:       BerqWP
  * Plugin URI:        https://berqwp.com
  * Description:       Automated Core Web Vitals Solution For WordPress. Optimize user experience, SEO and your growth.
- * Version:           1.6.2
+ * Version:           1.6.3
  * Requires at least: 5.3
  * Requires PHP:      7.4
  * Author:            Berqier Ltd
@@ -12,7 +12,8 @@
  * Domain Path:       /languages
  */
 
-if (!defined('ABSPATH')) exit;
+if (!defined('ABSPATH'))
+	exit;
 
 if (class_exists('berqWP')) {
 	include_once(ABSPATH . 'wp-admin/includes/plugin.php');
@@ -28,7 +29,7 @@ if (class_exists('berqWP')) {
 }
 
 if (!defined('BERQWP_VERSION')) {
-	define('BERQWP_VERSION', '1.6.2');
+	define('BERQWP_VERSION', '1.6.3');
 }
 
 if (!defined('optifer_PATH')) {
@@ -88,6 +89,48 @@ require_once optifer_PATH . '/inc/class-berqimages.php';
 
 // Redirect to BerqWP admin page after activation
 register_activation_hook(__FILE__, 'berqwp_activation');
-function berqwp_activation() {
-	set_transient( 'berqwp_redirect', true, 1 );
+register_deactivation_hook(__FILE__, 'berqwp_deactivate_plugin');
+
+function berqwp_activation()
+{
+	// Specify the drop-in file path
+	$dropin_file = ABSPATH . 'wp-content/advanced-cache.php';
+
+	// Dynamically create the drop-in file
+	$dropin_content = <<<EOD
+<?php
+/**
+ * BerqWP Advanced Cache Drop-in
+ */
+
+add_action('template_redirect', function () {
+    if (!is_admin()) {
+        if (class_exists('berqCache')) {
+            \$berqCache = new berqCache();
+            \$berqCache->html_cache();
+        }
+    }
+});
+EOD;
+
+	// Write the drop-in content to the file, replacing any existing file
+	file_put_contents($dropin_file, $dropin_content);
+
+	// Enable object cache in wp-config.php
+    berqwp_enable_object_cache(true);
+
+	set_transient('berqwp_redirect', true, 1);
+}
+
+function berqwp_deactivate_plugin() {
+    // Specify the drop-in file path
+    $dropin_file = ABSPATH . 'wp-content/advanced-cache.php';
+
+    // Check if the drop-in file exists and delete it
+    if (file_exists($dropin_file)) {
+        unlink($dropin_file);
+    }
+
+	// Disable object cache in wp-config.php
+    berqwp_enable_object_cache(false);
 }

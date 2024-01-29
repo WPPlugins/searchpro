@@ -65,5 +65,14 @@ add_action('rest_api_init', function () {
             'callback' => [$this, 'store_cache'],
         )
     );
+
+    register_rest_route(
+        'optifer/v1',
+        '/store-javascript-cache',
+        array(
+            'methods' => 'POST',
+            'callback' => [$this, 'store_javascript_cache'],
+        )
+    );
     
 });

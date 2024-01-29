@@ -50,9 +50,11 @@ if (!class_exists('berqWP')) {
 
 		function __construct()
 		{
-			
+
 			add_action('init', [$this, 'initialize']);
 
+			// Save settings
+			add_action('admin_init', [$this, 'save_settings']);
 
 			require_once optifer_PATH . '/api/register_apis.php';
 
@@ -61,6 +63,24 @@ if (!class_exists('berqWP')) {
 			add_action('admin_notices', [$this, 'notices']);
 
 			add_filter('plugin_action_links_searchpro/berqwp.php', [$this, 'plugin_settings_links']);
+
+			add_action('wp_ajax_berqwp_fetch_remote_html', [$this, 'fetch_remote_html']);
+		}
+
+		function fetch_remote_html() {
+			
+			$url = get_option('berqwp_enable_sandbox') ? get_site_url().'/?berqwp' : get_site_url();
+		
+			$response = wp_remote_get($url);
+		
+			if (is_array($response) && !is_wp_error($response)) {
+				$html = wp_remote_retrieve_body($response);
+				echo $html;
+			} else {
+				echo 'Error fetching HTML.';
+			}
+		
+			die(); // Always exit in AJAX functions
 		}
 
 		function disable_advanced_cache()
@@ -92,7 +112,7 @@ if (!class_exists('berqWP')) {
 			if (berq_is_localhost()) {
 				return;
 			}
-			
+
 			$berqwp_license_key_from_parent = constant('BERQWP_LICENSE_KEY');
 
 			if (!empty($berqwp_license_key_from_parent) && empty(get_option('berqwp_license_key'))) {
@@ -131,7 +151,7 @@ if (!class_exists('berqWP')) {
 			// Set default settings
 			require_once optifer_PATH . '/inc/initialize.php';
 
-			$this->disable_advanced_cache();
+			// $this->disable_advanced_cache();
 
 			// Activate the license from parent site
 			if (defined('BERQWP_LICENSE_KEY')) {
@@ -193,8 +213,9 @@ if (!class_exists('berqWP')) {
 
 		function berqwp_cleanup_completed_and_failed_tasks()
 		{
+
 			if (!get_transient('berqwp_action_cleanup')) {
-				set_transient('berqwp_action_cleanup', true, 1800);
+				set_transient('berqwp_action_cleanup', true, 60 * 60 * 10);
 
 				global $wpdb;
 
@@ -221,13 +242,28 @@ if (!class_exists('berqWP')) {
 					);
 				}
 
+				// clear logs, keep the last 1000
+				if ( class_exists( 'ActionScheduler_QueueRunner' ) ) {
+					global $wpdb;
+					$table_name = $wpdb->prefix . 'actionscheduler_logs';
+				
+					// Count the total number of logs
+					$total_logs = $wpdb->get_var( "SELECT COUNT(*) FROM $table_name" );
+				
+					// Set the limit to keep the latest 1000 logs
+					$limit = max( 0, $total_logs - 1000 );
+				
+					// Delete logs beyond the limit
+					$wpdb->query( "DELETE FROM $table_name WHERE log_date_gmt < (SELECT log_date_gmt FROM $table_name ORDER BY log_date_gmt DESC LIMIT 1 OFFSET $limit)" );
+				}
+
 			}
 		}
 
 		function notices()
 		{
-			// Save settings from BerqWP admin page
-			$this->save_settings();
+			// // Save settings from BerqWP admin page
+			// $this->save_settings();
 
 			if (isset($_GET['page']) && $_GET['page'] == 'berqwp') {
 				$notice = '<div class="notice notice-info is-dismissible">';
@@ -316,45 +352,71 @@ if (!class_exists('berqWP')) {
 			// slm_deactivate
 			// slm_check
 
-			$api_params = array(
-				'slm_action' => $action,
-				'secret_key' => BERQ_SECRET,
-				'license_key' => $license_key,
-				'registered_domain' => $_SERVER['SERVER_NAME'],
-			);
+			if (empty($license_key)) {
+				return;
+			}
 
-			// Send query to the license manager server
-			$response = (array) wp_remote_get(add_query_arg($api_params, BERQ_SERVER), array('timeout' => 20, 'sslverify' => false));
+			$transient_key = 'berq_lic_response_cache'; // Set a unique key for the transient
 
+			// Check if the response is already cached
+			$cached_response = get_transient($transient_key);
 
-			// if wp_remote_get didn't work
-			if (is_array($response) && empty($response['body'])) {
-				// Create context options with headers
-				$context_options = [
-					"ssl" => array(
-						"verify_peer" => false,
-						"verify_peer_name" => false,
-					),
-					'http' => [
-						'method' => 'GET',
-						'header' => [
-							'Content-Type: application/json',
+			if ((false === $cached_response && $action == 'slm_check') || $action !== 'slm_check') {
+				// If not cached, perform the API request
+
+				$api_params = array(
+					'slm_action' => $action,
+					'secret_key' => BERQ_SECRET,
+					'license_key' => $license_key,
+					'registered_domain' => $_SERVER['SERVER_NAME'],
+				);
+
+				// Send query to the license manager server
+				$response = (array) wp_remote_get(add_query_arg($api_params, BERQ_SERVER), array('timeout' => 20, 'sslverify' => false));
+
+				// if wp_remote_get didn't work
+				if (is_array($response) && empty($response['body'])) {
+					// Create context options with headers
+					$context_options = [
+						"ssl" => array(
+							"verify_peer" => false,
+							"verify_peer_name" => false,
+						),
+						'http' => [
+							'method' => 'GET',
+							'header' => [
+								'Content-Type: application/json',
+							],
 						],
-					],
-				];
+					];
 
-				// Create a stream context
-				$context = stream_context_create($context_options);
+					// Create a stream context
+					$context = stream_context_create($context_options);
 
-				// Make the GET request
-				$response = json_decode(file_get_contents(add_query_arg($api_params, BERQ_SERVER), false, $context));
+					// Make the GET request
+					$response = json_decode(file_get_contents(add_query_arg($api_params, BERQ_SERVER), false, $context));
+				}
+
+				if (is_array($response)) {
+					$cached_response = json_decode($response['body']);
+
+					if ($action == 'slm_check') {
+						// Cache the response for 10 hours
+						set_transient($transient_key, $cached_response, 10 * HOUR_IN_SECONDS);
+					}
+				} else {
+					$cached_response = $response;
+
+					if ($action == 'slm_check') {
+						// Cache the empty or non-array response for a shorter duration (e.g., 1 hour)
+						set_transient($transient_key, $cached_response, 1 * HOUR_IN_SECONDS);
+					}
+				}
 			}
 
-			if (is_array($response)) {
-				return json_decode($response['body']);
-			} else {
-				return $response;
-			}
+			// Return the cached response
+			return $cached_response;
+
 
 		}
 
@@ -418,6 +480,11 @@ if (!class_exists('berqWP')) {
 		function store_cache(WP_REST_Request $request)
 		{
 			require_once optifer_PATH . 'api/store_cache.php';
+		}
+
+		function store_javascript_cache(WP_REST_Request $request)
+		{
+			require_once optifer_PATH . 'api/store_javascript_cache.php';
 		}
 
 		function register_menu()

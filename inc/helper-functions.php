@@ -40,24 +40,30 @@ function warmup_cache_by_slug($slug)
         update_option($slug_md5, '');
     }
 
+    // $mobile_lcp = berqwp_get_LCP_details(add_query_arg('nocache', '', $url), 'mobile');
+    // $desktop_lcp = berqwp_get_LCP_details(add_query_arg('nocache', '', $url), 'desktop');
+
 
     // API endpoint URL
     $api_endpoint = 'https://boost.berqwp.com/photon';
 
     // Data to send as POST parameters
     $post_data = array(
-        'license_key'           => get_option('berqwp_license_key'),
-        'page_url'              => $url,
-        'page_slug'             => $slug,
-        'site_url'              => get_site_url(),
-        'webp_max_width'        => (int) get_option('berqwp_webp_max_width'),
-        'webp_quality'          => (int) get_option('berqwp_webp_quality'),
-        'img_lazyloading'       => get_option('berqwp_image_lazyloading'),
-        'youtube_lazyloading'   => get_option('berqwp_lazyload_youtube_embed'),
-        'js_mode'               => get_option('berqwp_javascript_execution_mode'),
-        'key'                   => get_option($slug_md5), // We'll match it on the cloud
-        'interaction_delay'     => get_option('berqwp_interaction_delay'),
-        'v'                     => BERQWP_VERSION
+        'license_key'                   => get_option('berqwp_license_key'),
+        'page_url'                      => $url,
+        'page_slug'                     => $slug,
+        'site_url'                      => get_site_url(),
+        'webp_max_width'                => (int) get_option('berqwp_webp_max_width'),
+        'webp_quality'                  => (int) get_option('berqwp_webp_quality'),
+        'img_lazyloading'               => get_option('berqwp_image_lazyloading'),
+        'youtube_lazyloading'           => get_option('berqwp_lazyload_youtube_embed'),
+        'js_mode'                       => get_option('berqwp_javascript_execution_mode'),
+        'key'                           => get_option($slug_md5), // We'll match it on the cloud
+        'interaction_delay'             => get_option('berqwp_interaction_delay'),
+        'cache_js'                      => true,
+        // 'mobile_lcp'                 => json_encode($mobile_lcp),
+        // 'desktop_lcp'                => json_encode($desktop_lcp),
+        'version'                       => BERQWP_VERSION
     );
 
     // Set up the request arguments
@@ -65,7 +71,7 @@ function warmup_cache_by_slug($slug)
         'body' => $post_data,  // Pass the POST data here
         'method' => 'POST',
         // 'blocking'              => false,
-        'timeout' => 60,
+        'timeout' => 2,
         'headers' => array(
             'Content-Type' => 'application/x-www-form-urlencoded', // Adjust content type if needed
         ),
@@ -180,5 +186,64 @@ function berqwp_current_page_cache_file()
     $cache_file = $cache_directory . $cache_key . '.html';
 
     return $cache_file;
-    
+
 }
+
+function berqwp_get_LCP_details($url, $device = 'mobile')
+{
+    $google_pagespeed_api_url = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=$url&strategy=$device ";
+
+    // Send a GET request to the Google PageSpeed Insights API
+    $response = wp_remote_get($google_pagespeed_api_url, array('timeout' => 60));
+
+    if (is_wp_error($response)) {
+        return 'Error: ' . $response->get_error_message();
+    }
+
+    // Convert the JSON response to a PHP array
+    $body = wp_remote_retrieve_body($response);
+    $output = json_decode($body, true);
+
+    // Get the LCP data        
+    return $output['lighthouseResult']['audits']['largest-contentful-paint-element']['details']['items'][0]['items'][0]['node'];
+}
+
+function berqwp_enable_object_cache($enable) {
+    // Specify the wp-config.php file path
+    $wp_config_file = ABSPATH . 'wp-config.php';
+
+    // Read the contents of wp-config.php
+    $wp_config_content = file_get_contents($wp_config_file);
+
+    // Find the position of the first PHP tag using a regular expression
+    preg_match('/<\?php/', $wp_config_content, $matches, PREG_OFFSET_CAPTURE);
+
+    // Check if the PHP opening tag exists
+    if (!empty($matches)) {
+        $first_php_comment_position = $matches[0][1] + 5; // Move past the length of '<?php'
+
+        // Check if the WP_CACHE definition exists in the file
+        if (strpos($wp_config_content, "define('WP_CACHE'") === false) {
+            // If not, add the definition right after the opening PHP tag
+            $wp_config_content = substr_replace($wp_config_content, "\n"
+                                . "// Enable or disable BerqWP object cache\n"
+                                . "define('WP_CACHE', " . ($enable ? 'true' : 'false') . ");\n",
+                                $first_php_comment_position, 0);
+        } else {
+            // Otherwise, enable or disable the existing definition
+            $wp_config_content = preg_replace(
+                "/define\('WP_CACHE', [^\n]*\);/",
+                "define('WP_CACHE', " . ($enable ? 'true' : 'false') . ");",
+                $wp_config_content
+            );
+        }
+
+        // Write the modified content back to wp-config.php
+        file_put_contents($wp_config_file, $wp_config_content);
+    } else {
+        // Handle the case where the PHP opening tag is not found
+        echo "Error: PHP opening tag not found in wp-config.php";
+    }
+}
+
+

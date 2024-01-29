@@ -53,7 +53,7 @@ if (!defined('ABSPATH')) exit;
             <table class="berq-image-settings">
                     <tr>
                         <td>
-                            <p><?php _e('Tigger after:', 'searchpro'); ?></p>
+                            <p><?php _e('Trigger after:', 'searchpro'); ?></p>
                         </td>
                         <td><input type="number" min="0" name="berqwp_interaction_delay"
                                 value="<?php echo esc_attr(get_option('berqwp_interaction_delay')); ?>" style="width:60px">

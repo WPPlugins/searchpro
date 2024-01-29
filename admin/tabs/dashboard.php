@@ -22,11 +22,16 @@ if (!defined('ABSPATH')) exit;
             <div class="berq-speed-score"></div>
             <p class="device-type"><?php _e('Device: Mobile', 'searchpro'); ?></p>
             <p class="website-url">
-                <?php echo get_site_url(); ?>
+                <?php echo get_site_url(),'/?nocache'; ?>
             </p>
             <h4><?php _e('Without BerqWP', 'searchpro'); ?></h4>
         </div>
         <div class="with-berqwp">
+            <?php
+            if (get_option('berqwp_enable_sandbox')) {
+                echo '<div class="berqw-sandbox">Sandbox Optimization</div>';
+            }
+            ?>
             <div class="berq-speed-score"></div>
             <p class="device-type"><?php _e('Device: Mobile', 'searchpro'); ?></p>
             <p class="website-url">
@@ -34,8 +39,13 @@ if (!defined('ABSPATH')) exit;
                 $cache_directory = optifer_cache . '/html/';
                 $is_home_ready = file_exists($cache_directory . md5('/') . '.html');
                 $msg = '';
+
+                if (get_option('berqwp_enable_sandbox')) {
+                    $msg .= '/?berqwp';
+                }
+
                 if ($is_home_ready == false) {
-                    $msg = '<br>This page is currently being optimized';
+                    $msg .= '<br>This page isn\'t cached yet';
                 }
                 echo get_site_url() . $msg; ?>
             </p>

@@ -277,6 +277,34 @@ table.berq-image-settings {
   align-items: center;
   width: 250px;
   max-width: 250px;
+  position: relative;
+}
+
+.berqw-sandbox {
+  background-color: #ffd200;
+  padding: 5px 10px;
+  position: absolute;
+  display: block;
+  top: 10px;
+  z-index: 99;
+  border-radius: 40px;
+  font-weight: bold;
+  color: #ac7808;
+}
+
+.with-berqwp.cache-not-deleted::before {
+  content: "Cache not detected";
+  display: block;
+  position: absolute;
+  top: -30px;
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+  background: red;
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 0px;
+  border-radius: 3px;
 }
 
 .berq-optimized-images::before {

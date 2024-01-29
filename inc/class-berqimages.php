@@ -196,10 +196,21 @@ if (class_exists('berqWP')) {
                             } elseif ($extension === 'png') {
                                 $image = imagecreatefrompng($file);
 
-                                // Preserve transparency for WebP conversion
-                                imagesavealpha($image, true);
-                                $transparentColor = imagecolorallocatealpha($image, 0, 0, 0, 127);
-                                imagefill($image, 0, 0, $transparentColor);
+                                // // Preserve transparency for WebP conversion
+                                // imagesavealpha($image, true);
+                                // $transparentColor = imagecolorallocatealpha($image, 0, 0, 0, 127);
+                                // imagefill($image, 0, 0, $transparentColor);
+
+
+                                // Check if the PNG image has an alpha channel (transparency)
+                                // $has_alpha = imagecolortransparent($image);
+                                // if ($has_alpha || imagecolorstotal($image) > 256) {
+                                //     // Preserve transparency for WebP conversion
+                                //     imagepalettetotruecolor($image);
+                                //     imagesavealpha($image, true);
+                                //     $transparentColor = imagecolorallocatealpha($image, 0, 0, 0, 127);
+                                //     imagefill($image, 0, 0, $transparentColor);
+                                // }
                             }
 
                             if ($image) {

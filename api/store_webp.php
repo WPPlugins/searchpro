@@ -6,4 +6,4 @@ $webp_url = sanitize_text_field($request->get_param('url'));
 $webp_path = str_replace(get_site_url(), ABSPATH, $webp_url);
 
 // Save the image to the specified path
-file_put_contents($webp_path, $webp_img);
+$store = file_put_contents($webp_path, $webp_img);

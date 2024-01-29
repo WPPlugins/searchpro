@@ -12,30 +12,27 @@ if (!class_exists('berqCache')) {
             $this->cache_file = berqwp_current_page_cache_file();
 
             // Generate HTML Cache
-            if (!is_admin()) {
-                add_action('wp', [$this, 'html_cache']);
-            }
+            // if (!is_admin()) {
+            //     add_action('wp', [$this, 'html_cache']);
+            // }
             // add_action('template_redirect', [$this, 'html_cache'], 999);
 
-            if (is_admin() || !file_exists($this->cache_file)) {
-                // Add clear cache link to admin bar
-                add_action('admin_bar_menu', [$this, 'add_clear_cache_link_to_admin_bar'], 999);
+            // Add clear cache link to admin bar
+            add_action('admin_bar_menu', [$this, 'add_clear_cache_link_to_admin_bar'], 999);
 
-                // Flush cache
-                add_action('admin_post_clear_cache', [$this, 'handle_clear_cache_action']);
+            // Flush cache
+            add_action('admin_post_clear_cache', [$this, 'handle_clear_cache_action']);
 
-                // Purge a page cache
-                add_action('admin_post_berq_purge_page', [$this, 'handle_berq_purge_page_action']);
+            // Purge a page cache
+            add_action('admin_post_berq_purge_page', [$this, 'handle_berq_purge_page_action']);
 
-                // Clear page cache on update
-                add_action('save_post', [$this, 'clear_cache_on_post_udpate'], 10, 3);
+            // Clear page cache on update
+            add_action('save_post', [$this, 'clear_cache_on_post_udpate'], 10, 3);
 
-                // Automattic cache warmup
-                add_action('init', [$this, 'warmup_queue']);
-                add_action('warmup_cache_by_slug', [$this, 'handle_warmup_cache_by_slug']);
-                add_action('admin_notices', [$this, 'cache_warmup_admin_notice']);
-
-            }
+            // Automattic cache warmup
+            add_action('init', [$this, 'warmup_queue']);
+            add_action('warmup_cache_by_slug', [$this, 'handle_warmup_cache_by_slug']);
+            add_action('admin_notices', [$this, 'cache_warmup_admin_notice']);
 
 
         }
@@ -43,28 +40,28 @@ if (!class_exists('berqCache')) {
         function warmup_queue()
         {
             if (!get_transient('berqwp_doing_cache_warmup')) {
-                $post_types = get_option('berqwp_post_type_names');
-
-                $args = array(
-                    'post_type' => $post_types,
-                    'posts_per_page' => -1,
-                    'fields' => 'ids',
-                    'post_status' => 'publish',
-                );
-
-                $query = new WP_Query($args);
-
-                // Calculate the total number of pages
-                $total_posts = count($query->posts);
-
-                $posts_per_batch = 2;
-                $total_pages = ceil($total_posts / $posts_per_batch);
-
-
-                // Schedule the events
                 if (false === as_has_scheduled_action('warmup_cache_by_slug')) {
+                    $post_types = get_option('berqwp_post_type_names');
+
+                    $args = array(
+                        'post_type' => $post_types,
+                        'posts_per_page' => -1,
+                        'fields' => 'ids',
+                        'post_status' => 'publish',
+                    );
+
+                    $query = new WP_Query($args);
+
+                    // Calculate the total number of pages
+                    $total_posts = count($query->posts);
+
+                    $posts_per_batch = 1;
+                    $total_pages = ceil($total_posts / $posts_per_batch);
+
+
+                    // Schedule the events
                     for ($page = 1; $page <= $total_pages; $page++) {
-                        as_schedule_single_action(time() + (60 * $page), 'warmup_cache_by_slug', array($page));
+                        as_schedule_single_action(time() + (80 * $page), 'warmup_cache_by_slug', array($page));
                     }
                 }
             }
@@ -109,7 +106,7 @@ if (!class_exists('berqCache')) {
             } else {
                 // You've hit the rate limit.
                 $retry_after_seconds = 200; // Retry after 10 minutes. You can adjust this time as needed.
-                as_schedule_single_action(time() + $retry_after_seconds, 'warmup_cache_by_slug', array($page));
+                // as_schedule_single_action(time() + $retry_after_seconds, 'warmup_cache_by_slug', array($page));
             }
         }
 
@@ -322,19 +319,19 @@ if (!class_exists('berqCache')) {
                 // echo file_get_contents($cache_file);
                 exit;
             } elseif (!isset($_GET['creating_cache'])) {
-                // if (strpos($slug, '?creating_cache') == false) {
-                //     // if (!str_contains($slug, '?creating_cache')) {
-                //     error_log('front-' . $slug);
-                //     $args = array(
-                //         'timeout' => 1,
-                //         // 'blocking' => false,
-                //         'body' => array(
-                //             'slug' => $slug,
-                //         ),
-                //     );
+                if (strpos($slug, '?creating_cache') == false) {
+                    // if (!str_contains($slug, '?creating_cache')) {
+                    error_log('front-' . $slug);
+                    $args = array(
+                        'timeout' => 1,
+                        // 'blocking' => false,
+                        'body' => array(
+                            'slug' => $slug,
+                        ),
+                    );
 
-                //     wp_remote_post(get_site_url() . '/wp-json/optifer/v1/warmup-cache', $args);
-                // }
+                    wp_remote_post(get_site_url() . '/wp-json/optifer/v1/warmup-cache', $args);
+                }
             }
             return;
 
@@ -344,7 +341,7 @@ if (!class_exists('berqCache')) {
 
         function warmup_cache($page)
         {
-            $posts_per_batch = 5;
+            $posts_per_batch = 1;
 
             if (get_transient('berqwp_doing_cache_warmup')) {
                 return;
