@@ -20,4 +20,8 @@ if ($status == 'success' && !empty($request->get_param('html'))) {
     update_option( md5($slug), $key );
     file_put_contents($cache_file, $html);
 
+    if (function_exists('wp_cache_flush')) {
+		wp_cache_flush(); // Clear the entire object cache.
+	}
+
 }

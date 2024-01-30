@@ -28,13 +28,11 @@ if (!class_exists('berqWP')) {
 			'nitropack/nitropack.php', // NitroPack
 			'jetpack-boost/jetpack-boost.php', // Jetpack Boost
 			'tenweb-speed-optimizer/tenweb_speed_optimizer.php', // 10Web Booster
-			'sg-cachepress/sg-cachepress.php', // Siteground Optimizer
 			'speed-booster-pack/speed-booster-pack.php', // Speed booster pack
 			'wp-speed-of-light/wp-speed-of-light.php', // WP speed of light
 			'speedycache/speedycache.php', // Speedy cache
 			'powered-cache/powered-cache.php', // Powered cache
 			'clearfy/clearfy.php', // Clearfy
-			'wp-cloudflare-page-cache/wp-cloudflare-super-page-cache.php',
 			'rabbit-loader/rabbit-loader.php',
 			'psn-pagespeed-ninja/pagespeedninja.php',
 			'jch-optimize/jch-optimize.php',

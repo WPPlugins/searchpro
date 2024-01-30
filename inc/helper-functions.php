@@ -71,7 +71,7 @@ function warmup_cache_by_slug($slug)
         'body' => $post_data,  // Pass the POST data here
         'method' => 'POST',
         // 'blocking'              => false,
-        'timeout' => 2,
+        'timeout' => 5,
         'headers' => array(
             'Content-Type' => 'application/x-www-form-urlencoded', // Adjust content type if needed
         ),

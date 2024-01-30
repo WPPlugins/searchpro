@@ -39,6 +39,38 @@ if (!class_exists('berqCache')) {
 
         function warmup_queue()
         {
+            if (!file_exists(ABSPATH . 'wp-content/advanced-cache.php')) {
+                // Specify the drop-in file path
+                $dropin_file = ABSPATH . 'wp-content/advanced-cache.php';
+
+                // Dynamically create the drop-in file
+                $dropin_content = <<<EOD
+<?php
+/**
+ * BerqWP Advanced Cache Drop-in
+ */
+
+add_action('wp', function () {
+    if (!is_admin()) {
+        if (class_exists('berqCache')) {
+            \$berqCache = new berqCache();
+            \$berqCache->html_cache();
+        }
+    }
+});
+EOD;
+
+                // Write the drop-in content to the file, replacing any existing file
+                file_put_contents($dropin_file, $dropin_content);
+
+                // Enable object cache in wp-config.php
+                berqwp_enable_object_cache(true);
+
+                if (function_exists('wp_cache_flush')) {
+                    wp_cache_flush(); // Clear the entire object cache.
+                }
+            }
+
             if (!get_transient('berqwp_doing_cache_warmup')) {
                 if (false === as_has_scheduled_action('warmup_cache_by_slug')) {
                     $post_types = get_option('berqwp_post_type_names');
@@ -152,6 +184,10 @@ if (!class_exists('berqCache')) {
                 $slug = sanitize_text_field($_GET['uri']);
                 $cache_file = optifer_cache . '/html/' . md5($slug) . '.html';
 
+                if (function_exists('wp_cache_flush')) {
+                    wp_cache_flush(); // Clear the entire object cache.
+                }
+
                 if (is_file($cache_file)) {
                     unlink($cache_file);
                 }
@@ -168,6 +204,10 @@ if (!class_exists('berqCache')) {
             if (isset($_GET['action']) && $_GET['action'] === 'clear_cache' && wp_verify_nonce($_GET['_wpnonce'], 'clear_cache_action')) {
                 // Call your custom cache clearing function here
                 $this->delete_cache_files();
+
+                if (function_exists('wp_cache_flush')) {
+                    wp_cache_flush(); // Clear the entire object cache.
+                }
 
                 set_transient('berq_cache_cleared_notice', 'true', 60);
 
