@@ -359,6 +359,10 @@ if (!class_exists('berqWP')) {
 			// Check if the response is already cached
 			$cached_response = get_transient($transient_key);
 
+			if ($action !== 'slm_check') {
+				delete_transient( $transient_key );
+			}
+
 			if ((false === $cached_response && $action == 'slm_check') || $action !== 'slm_check') {
 				// If not cached, perform the API request
 
@@ -414,7 +418,6 @@ if (!class_exists('berqWP')) {
 
 			// Return the cached response
 			return $cached_response;
-
 
 		}
 

@@ -17,6 +17,18 @@ if (get_option('berqwp_image_lazyloading') == null) {
     update_option('berqwp_image_lazyloading', 1);
 }
 
+if (get_option('berqwp_disable_webp') == null) {
+    update_option('berqwp_disable_webp', 0);
+}
+
+if (get_option('berqwp_enable_cdn') == null) {
+    update_option('berqwp_enable_cdn', 1);
+}
+
+if (get_option('berqwp_preload_fontfaces') == null) {
+    update_option('berqwp_preload_fontfaces', 0);
+}
+
 if (get_option('berqwp_disable_emojis') == null) {
     update_option('berqwp_disable_emojis', 1);
 }

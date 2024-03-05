@@ -8,8 +8,8 @@ if (class_exists('berqWP')) {
         function __construct()
         {
 
-            add_action('add_attachment', [$this, 'generate_webp_images']);
-            add_filter('wp_calculate_image_srcset', [$this, 'replace_srcset_with_webp'], 999, 5);
+            // add_action('add_attachment', [$this, 'generate_webp_images']);
+            // add_filter('wp_calculate_image_srcset', [$this, 'replace_srcset_with_webp'], 999, 5);
 
         }
 
@@ -19,9 +19,9 @@ if (class_exists('berqWP')) {
                 foreach ($sources as &$source) {
 
                     if (
-                        stripos($source['url'], '.jpg') !== false ||
+                        (stripos($source['url'], '.jpg') !== false ||
                         stripos($source['url'], '.jpeg') !== false ||
-                        stripos($source['url'], '.png') !== false
+                        stripos($source['url'], '.png') !== false) && strpos($source['url'], get_site_url()) !== false
                     ) {
                         $webp_url = str_replace(array('.jpg', '.jpeg', '.png'), '.webp', $source['url']);
                         $file_path = str_replace(get_site_url(), ABSPATH, $webp_url);

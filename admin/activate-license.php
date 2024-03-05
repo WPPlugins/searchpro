@@ -1,25 +1,6 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
-if (!empty($_POST['berqwp_license_key'])) {
-    if (berq_is_localhost()) {
-        return;
-    }
-    $key = sanitize_text_field($_POST['berqwp_license_key']);
-    $key_response = $this->verify_license_key($key, 'slm_activate');
-
-    if (!empty($key_response) && $key_response->result == 'success') {
-        update_option('berqwp_license_key', $key);
-        ?>
-        <script>
-            location.href = '<?php echo get_admin_url().'admin.php?page=berqwp'; ?>';
-        </script>
-        <?php
-        exit();
-    } elseif ($key_response->result == 'error') {
-        $error = $key_response->message;
-    }
-}
 ?>
 <style>
     div#berqwp-license-activation {

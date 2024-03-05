@@ -17,6 +17,13 @@ if (!class_exists('berqCache')) {
             // }
             // add_action('template_redirect', [$this, 'html_cache'], 999);
 
+            // clear cache after migration
+            if (get_option('berqwp_site_url', home_url()) !== home_url()) {
+                $this->delete_cache_files();
+                update_option('berqwp_site_url', home_url());
+            }
+
+
             // Add clear cache link to admin bar
             add_action('admin_bar_menu', [$this, 'add_clear_cache_link_to_admin_bar'], 999);
 
@@ -35,6 +42,66 @@ if (!class_exists('berqCache')) {
             add_action('admin_notices', [$this, 'cache_warmup_admin_notice']);
 
 
+            add_action('wp_loaded', [$this, 'berqwp_warmup_cache_all_pages']);
+
+
+        }
+
+        function berqwp_warmup_cache_all_pages()
+        {
+
+            if (isset($_GET['run_warmup'])) {
+
+                // Get all published pages and posts
+                $args = array(
+                    'post_type' => array('page'),
+                    'post_status' => 'publish',
+                    'posts_per_page' => -1, // Get all posts
+                );
+                $query = new WP_Query($args);
+
+                // API endpoint URL
+                $api_endpoint = 'https://boost.berqwp.com/photon/';
+
+                if (get_site_url() == 'http://berq-test.local') {
+                    $api_endpoint = 'http://dev-berqwp.local/photon/';
+                }
+
+                $httpMulti = new bwp_multi_http();
+
+
+                // Loop through each post/page and warm up the cache
+                if ($query->have_posts()) {
+                    while ($query->have_posts()) {
+                        $query->the_post();
+                        $url = trailingslashit(get_permalink()); // Get the permalink of the post/page
+
+                        // $httpMulti->addRequest('GET', $url);
+                        $slug = str_replace(get_site_url(), '', $url);
+                        $post_data = berqwp_get_page_params($slug, true);
+
+                        $httpMulti->addRequest('POST', $api_endpoint, $post_data);
+                        error_log('Cache warmed up successfully for URL: ' . $url);
+                        // $response = wp_remote_get($url, array(
+                        //     'blocking'          => false,
+                        //     'timeout' => 0.001, // Set the request timeout (optional)
+                        // ));
+
+                        // // Check if the request was successful
+                        // if (is_wp_error($response)) {
+                        //     // Handle error
+                        //     error_log('Error warming up cache for URL: ' . $url . '. Error: ' . $response->get_error_message());
+                        // } else {
+                        //     // Cache warmup successful
+                        // }
+                    }
+                }
+
+                $responses = $httpMulti->execute();
+                // var_dump($responses);
+                wp_reset_postdata(); // Reset post data
+
+            }
         }
 
         function warmup_queue()
@@ -71,32 +138,32 @@ EOD;
                 }
             }
 
-            if (!get_transient('berqwp_doing_cache_warmup')) {
-                if (false === as_has_scheduled_action('warmup_cache_by_slug')) {
-                    $post_types = get_option('berqwp_post_type_names');
+            // if (!get_transient('berqwp_doing_cache_warmup')) {
+            if (false === as_has_scheduled_action('warmup_cache_by_slug')) {
+                $post_types = get_option('berqwp_post_type_names');
 
-                    $args = array(
-                        'post_type' => $post_types,
-                        'posts_per_page' => -1,
-                        'fields' => 'ids',
-                        'post_status' => 'publish',
-                    );
+                $args = array(
+                    'post_type' => $post_types,
+                    'posts_per_page' => -1,
+                    'fields' => 'ids',
+                    'post_status' => 'publish',
+                );
 
-                    $query = new WP_Query($args);
+                $query = new WP_Query($args);
 
-                    // Calculate the total number of pages
-                    $total_posts = count($query->posts);
+                // Calculate the total number of pages
+                $total_posts = count($query->posts);
 
-                    $posts_per_batch = 1;
-                    $total_pages = ceil($total_posts / $posts_per_batch);
+                $posts_per_batch = 10;
+                $total_pages = ceil($total_posts / $posts_per_batch);
 
 
-                    // Schedule the events
-                    for ($page = 1; $page <= $total_pages; $page++) {
-                        as_schedule_single_action(time() + (80 * $page), 'warmup_cache_by_slug', array($page));
-                    }
+                // Schedule the events
+                for ($page = 1; $page <= $total_pages; $page++) {
+                    as_schedule_single_action(time() + (80 * $page), 'warmup_cache_by_slug', array($page));
                 }
             }
+            // }
 
 
         }
@@ -341,6 +408,33 @@ EOD;
             $cache_key = md5($slug);
             $cache_file = $cache_directory . $cache_key . '.html';
 
+            $status_code = http_response_code();
+            error_log("http status code: $status_code - $slug");
+
+            if ($status_code !== 200) {
+                return;
+            }
+
+            if (!isset($_GET['creating_cache'])) {
+                if (strpos($slug, '?creating_cache') == false) {
+
+                    if (!get_transient("bwp_slug_cached_$slug") || !file_exists($cache_file)) {
+                        $args = array(
+                            'blocking' => false,
+                            'timeout' => 0.01,
+                            'body' => array(
+                                'slug' => $slug,
+                                'force' => !file_exists($cache_file),
+                            ),
+                        );
+
+                        set_transient("bwp_slug_cached_$slug", true, 60 * 60 * 10);
+                        wp_remote_post(get_site_url() . '/wp-json/optifer/v1/warmup-cache', $args);
+
+                    }
+
+                }
+            }
 
             // If the cached HTML file exists, serve it and stop further execution
             if (!isset($_GET['creating_cache']) && file_exists($cache_file)) {
@@ -355,24 +449,12 @@ EOD;
                     header('Last-Modified: ' . gmdate('D, d M Y H:i:s', filemtime($cache_file)) . ' GMT');
                     header('Cache-Control: public, max-age=360000');
                     readfile($cache_file);
+                    exit();
                 }
                 // echo file_get_contents($cache_file);
-                exit;
-            } elseif (!isset($_GET['creating_cache'])) {
-                if (strpos($slug, '?creating_cache') == false) {
-                    // if (!str_contains($slug, '?creating_cache')) {
-                    error_log('front-' . $slug);
-                    $args = array(
-                        'timeout' => 1,
-                        // 'blocking' => false,
-                        'body' => array(
-                            'slug' => $slug,
-                        ),
-                    );
-
-                    wp_remote_post(get_site_url() . '/wp-json/optifer/v1/warmup-cache', $args);
-                }
             }
+
+
             return;
 
         }
@@ -381,21 +463,29 @@ EOD;
 
         function warmup_cache($page)
         {
-            $posts_per_batch = 1;
+            $posts_per_batch = 10;
 
-            if (get_transient('berqwp_doing_cache_warmup')) {
-                return;
-            }
+            // if (get_transient('berqwp_doing_cache_warmup')) {
+            //     return;
+            // }
 
-            set_transient('berqwp_doing_cache_warmup', true, 120);
+            // set_transient('berqwp_doing_cache_warmup', true, 120);
 
             // Set a transient to indicate that the cache warmup is in progress
             set_transient('cache_warmup_in_progress', true, 120);
 
-            warmup_cache_by_slug('/');
+            // warmup_cache_by_slug('/');
 
             // $post_types = get_post_types(array('publicly_queryable' => true), 'names');
             $post_types = get_option('berqwp_post_type_names');
+
+            // API endpoint URL
+            $api_endpoint = 'https://boost.berqwp.com/photon/';
+
+            if (get_site_url() == 'http://berq-test.local') {
+                $api_endpoint = 'http://dev-berqwp.local/photon/';
+            }
+
             // $post_types[] = 'product';
             $args = array(
                 'post_type' => $post_types,
@@ -405,17 +495,24 @@ EOD;
 
             $query = new WP_Query($args);
 
+            $httpMulti = new bwp_multi_http();
+
             // Loop through all posts and make a GET request
             while ($query->have_posts()) {
                 $query->the_post();
 
                 // Get the post URL and make a GET request
-                $url = get_permalink();
-
+                $url = trailingslashit(get_permalink());
                 $slug = str_replace(get_site_url(), '', $url);
+                $post_data = berqwp_get_page_params($slug);
 
-                warmup_cache_by_slug($slug);
+                $httpMulti->addRequest('POST', $api_endpoint, $post_data);
+
+                // warmup_cache_by_slug($slug, false, $httpMulti::class);
+
             }
+
+            $responses = $httpMulti->execute();
 
             wp_reset_postdata();
 

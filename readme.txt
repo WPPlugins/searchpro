@@ -1,14 +1,14 @@
-=== BerqWP - Core Web Vitals & Speed Optimization Using Cloud ===
+=== BerqWP - Core Web Vitals & PageSpeed Optimization Using Cloud ===
 Contributors: thevisionofhamza
-Tags: core web vitals, cache, css, javascript, pagespeed, optimize, critical css, webp, minify, lazy loading, image optimize, performance
+Tags: core web vitals, cache, cdn, performance, speed
 Requires at least: 5.3
-Tested up to: 6.4.2
-Stable tag: 1.6.4
+Tested up to: 6.4.3
+Stable tag: 1.6.5
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-BerqWP automatically passes core web vitals and boosts your website speed score to 90+ for mobile and desktop devices without any configuration
+Automatically pass core web vitals for WordPress and boost speed score to 90+ for mobile and desktop.
 
 == Description ==
 
@@ -22,12 +22,12 @@ BerqWP automatically applies all modern speed optimization techniques recommende
 - **100% SEO friendly**
 - **Passes Core Web Vitals assessment**
 - **90+ speed score for mobile & desktop**
+- **Comes with BerqWP CDN integrated**
 - **Monitor Core Web Vitals in real-time with BerqWP’s Web Vitals Analytics**
 - **Works with your favorite themes and plugins** 
 - **Doesn’t break your website**
+- **Build for non-techies**
 
-## 🤔 Why fix Core Web Vitals?
-Website speed plays a crucial role in SEO. If your website loads slowly, you risk losing potential clients and customers. By optimizing all Core Web Vitals metrics, BerqWP ensures every visitor enjoys a swift web experience and converts seamlessly. By addressing Core Web Vitals, you'll begin to receive more traffic from search engines.
 
 ## 🔥 Free Features:
 - **Zero Configuration:** BerqWP comes with optimal settings that work perfectly for 99% of users. It requires no configurations.
@@ -53,6 +53,7 @@ Website speed plays a crucial role in SEO. If your website loads slowly, you ris
 - **Much more!**
 
 ## ⚡️ Premium Features:
+- **BerqWP CDN**: Deliver static files such as images, CSS, JavaScript, and web fonts at lightning speed from our 300 global points of presence (PoPs) for all websites using our BerqWP Premium.
 
 - **JavaScript Optimization**: BerqWP Premium offers specialized JavaScript optimization features, including JS delay and JS defer. It provides three distinct JavaScript optimization modes to address Core Web Vitals issues, such as render blocking. BerqWP Premium ensures that your website not only passes Core Web Vitals but also achieves a speed score of 90+ for both mobile and desktop.
 
@@ -93,6 +94,9 @@ BerqWP isn't just an ordinary plugin; it's specially designed to enhance and imp
 - **Cumulative Layout Shift (CLS)**
 - **Total Blocking Time (TBT)**
 - **Speed Index**
+
+
+**Get BerqWP today!**
 
 == Installation ==
 
@@ -138,6 +142,13 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 5. BerqWP speed optimization results comparison.
 
 == Changelog ==
+
+= 1.6.5 =
+* Implemented parallel processing for cache warmup.
+* Added a toggle for enabling/disabling BerqWP CDN.
+* Added a toggle for WebP image generation.
+* Users can now exclude any external JavaScript & CSS files from optimization.
+* Added a toggle to preload font face upon the initial page load.
 
 = 1.6.4 =
 * Added flush cache support for object cache.

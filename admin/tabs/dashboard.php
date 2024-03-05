@@ -102,6 +102,19 @@ if (!defined('ABSPATH')) exit;
         </div>
     </div>
 
+    <?php if ($this->is_key_verified) { ?>
+    <div class="berq-info-box">
+        <h3 class="berq-box-title"><?php _e('BerqWP CDN', 'searchpro'); ?></h3>
+        <div class="berq-box-content">
+            <p><?php _e("BerqWP CDN delivers static files instantly to enhance website performance and user experience.", 'searchpro'); ?></p>
+            <label class="berq-check">
+                <input type="checkbox" name="berqwp_enable_cdn" <?php checked(1, get_option('berqwp_enable_cdn'), true); ?>>
+                <?php _e('Enable BerqWP CDN', 'searchpro'); ?>
+            </label>
+        </div>
+    </div>
+    <?php } ?>
+
     <button type="submit" class="berqwp-save"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"
             xmlns="http://www.w3.org/2000/svg">
             <path d="M4.16663 10.8333L7.49996 14.1667L15.8333 5.83334" stroke="white" stroke-width="2"

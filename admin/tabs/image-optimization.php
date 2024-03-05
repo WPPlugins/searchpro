@@ -50,6 +50,17 @@ if (!defined('ABSPATH'))
         </div>
     </div>
     <div class="berq-info-box">
+        <h3 class="berq-box-title"><?php _e('Disable WebP images', 'searchpro'); ?></h3>
+        <div class="berq-box-content">
+            <p><?php _e('Disabling WebP images may be helpful when you\'re using other tools to generate WebP images.', 'searchpro'); ?>
+            </p>
+            <label class="berq-check">
+                <input type="checkbox" name="berqwp_disable_webp" <?php checked(1, get_option('berqwp_disable_webp'), true); ?>>
+                <?php _e('Disable WebP images', 'searchpro'); ?>
+            </label>
+        </div>
+    </div>
+    <div class="berq-info-box">
         <h3 class="berq-box-title"><?php _e('LazyLoad images', 'searchpro'); ?></h3>
         <div class="berq-box-content">
             <p><?php _e('Optimize your web page loading time by loading only the images that are visible on

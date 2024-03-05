@@ -9,7 +9,7 @@ function berqwp_is_slug_excludable($slug)
         return true;
     }
 
-    $exclude_items = ["elementor_library=", "add_to_wishlist=", "robots.txt", ".html", ".php"];
+    $exclude_items = ["elementor_library=", "add_to_wishlist=", "robots.txt", ".html", ".php", "run_warmup="];
 
     foreach ($exclude_items as $item) {
         if (strpos($slug, $item) !== false) {
@@ -20,17 +20,12 @@ function berqwp_is_slug_excludable($slug)
     return false;
 }
 
-function warmup_cache_by_slug($slug)
-{
+function berqwp_get_page_params($slug, $is_forced = false) {
     if (empty($slug)) {
         return;
     }
 
-    if (berqwp_is_slug_excludable($slug)) {
-        return;
-    }
-
-    $url = get_site_url() . $slug;
+    $url = home_url() . $slug;
     $slug_md5 = md5($slug);
 
     $cache_directory = optifer_cache . '/html/';
@@ -40,19 +35,12 @@ function warmup_cache_by_slug($slug)
         update_option($slug_md5, '');
     }
 
-    // $mobile_lcp = berqwp_get_LCP_details(add_query_arg('nocache', '', $url), 'mobile');
-    // $desktop_lcp = berqwp_get_LCP_details(add_query_arg('nocache', '', $url), 'desktop');
-
-
-    // API endpoint URL
-    $api_endpoint = 'https://boost.berqwp.com/photon';
-
     // Data to send as POST parameters
     $post_data = array(
         'license_key'                   => get_option('berqwp_license_key'),
         'page_url'                      => $url,
         'page_slug'                     => $slug,
-        'site_url'                      => get_site_url(),
+        'site_url'                      => home_url(),
         'webp_max_width'                => (int) get_option('berqwp_webp_max_width'),
         'webp_quality'                  => (int) get_option('berqwp_webp_quality'),
         'img_lazyloading'               => get_option('berqwp_image_lazyloading'),
@@ -61,17 +49,49 @@ function warmup_cache_by_slug($slug)
         'key'                           => get_option($slug_md5), // We'll match it on the cloud
         'interaction_delay'             => get_option('berqwp_interaction_delay'),
         'cache_js'                      => true,
+        'use_cdn'                       => get_option('berqwp_enable_cdn'),
+        'disable_webp'                  => get_option('berqwp_disable_webp'),
+        'js_css_exclude_urls'           => get_option('berq_exclude_js_css', []),
+        'preload_fontfaces'             => get_option('berqwp_preload_fontfaces'),
         // 'mobile_lcp'                 => json_encode($mobile_lcp),
         // 'desktop_lcp'                => json_encode($desktop_lcp),
         'version'                       => BERQWP_VERSION
     );
 
+    if ($is_forced) {
+        $post_data['doing_queue'] = true;
+    }
+
+    return $post_data;
+
+
+}
+
+function warmup_cache_by_slug($slug, $is_forced = false)
+{
+    if (empty($slug)) {
+        return;
+    }
+
+    if (berqwp_is_slug_excludable($slug)) {
+        return;
+    }
+
+    // API endpoint URL
+    $api_endpoint = 'https://boost.berqwp.com/photon/';
+    
+    if (get_site_url() == 'http://berq-test.local') {
+        $api_endpoint = 'http://dev-berqwp.local/photon/';
+    }
+
+    $post_data = berqwp_get_page_params($slug, $is_forced);
+    
     // Set up the request arguments
     $args = array(
-        'body' => $post_data,  // Pass the POST data here
-        'method' => 'POST',
-        // 'blocking'              => false,
-        'timeout' => 5,
+        'body'              => $post_data,  // Pass the POST data here
+        'method'            => 'POST',
+        // 'blocking'          => false,
+        'timeout'           => 0.01,
         'headers' => array(
             'Content-Type' => 'application/x-www-form-urlencoded', // Adjust content type if needed
         ),
@@ -85,6 +105,8 @@ function warmup_cache_by_slug($slug)
         // There was an error with the request
         error_log('Error: ' . $response->get_error_message());
     }
+
+
 }
 
 function berq_is_localhost()
@@ -245,5 +267,3 @@ function berqwp_enable_object_cache($enable) {
         echo "Error: PHP opening tag not found in wp-config.php";
     }
 }
-
-
