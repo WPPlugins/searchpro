@@ -3,7 +3,7 @@ Contributors: thevisionofhamza
 Tags: core web vitals, cache, cdn, performance, speed
 Requires at least: 5.3
 Tested up to: 6.4.3
-Stable tag: 1.6.5
+Stable tag: 1.6.6
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -12,7 +12,7 @@ Automatically pass core web vitals for WordPress and boost speed score to 90+ fo
 
 == Description ==
 
-[BerqWP](https://berqwp.com/?utm_source=wordpress-repo) is a 100% automatic speed optimization plugin that ensures your website passes the core web vitals assessment and boosts your website speed score to 90+ for mobile and desktop devices.
+[BerqWP](https://berqwp.com/?utm_source=wordpress-repo) is a 100% automatic All-In-One speed optimization plugin that ensures your website passes the core web vitals assessment and boosts your website speed score to 90+ for mobile and desktop devices.
 
 BerqWP automatically applies all modern speed optimization techniques recommended by Google, so your customers and visitors can have the best hassle-free experience.
 
@@ -142,6 +142,9 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 5. BerqWP speed optimization results comparison.
 
 == Changelog ==
+
+= 1.6.6 =
+* Minor improvements for cache warmup.
 
 = 1.6.5 =
 * Implemented parallel processing for cache warmup.

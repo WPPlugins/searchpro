@@ -154,7 +154,7 @@ EOD;
                 // Calculate the total number of pages
                 $total_posts = count($query->posts);
 
-                $posts_per_batch = 10;
+                $posts_per_batch = 2;
                 $total_pages = ceil($total_posts / $posts_per_batch);
 
 
@@ -463,7 +463,7 @@ EOD;
 
         function warmup_cache($page)
         {
-            $posts_per_batch = 10;
+            $posts_per_batch = 2;
 
             // if (get_transient('berqwp_doing_cache_warmup')) {
             //     return;
