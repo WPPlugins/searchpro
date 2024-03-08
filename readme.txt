@@ -1,9 +1,9 @@
 === BerqWP - Core Web Vitals & PageSpeed Optimization Using Cloud ===
 Contributors: thevisionofhamza
-Tags: core web vitals, cache, cdn, performance, speed
+Tags: optimize, cache, cdn, performance, speed
 Requires at least: 5.3
 Tested up to: 6.4.3
-Stable tag: 1.6.6
+Stable tag: 1.6.7
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -142,6 +142,10 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 5. BerqWP speed optimization results comparison.
 
 == Changelog ==
+
+= 1.6.7 =
+* Added user agent for cache warmup requests.
+* Fixed license key deactivate bug.
 
 = 1.6.6 =
 * Minor improvements for cache warmup.

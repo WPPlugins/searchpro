@@ -133,11 +133,11 @@ if (isset($_POST['berqwp_save_nonce'])) {
     if (!empty($_POST['berq_deactivate_key'])) {
         $license_key = get_option('berqwp_license_key');
         $key_response = $this->verify_license_key($license_key, 'slm_deactivate');
-
+        
         delete_transient('berq_lic_response_cache');
-        if (!empty($key_response) && $key_response->result == 'success') {
-            delete_option('berqwp_license_key');
-        }
+        delete_option('berqwp_license_key');
+        // if (!empty($key_response) && $key_response->result == 'success') {
+        // }
 
         ?>
         <script>

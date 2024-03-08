@@ -447,6 +447,7 @@ EOD;
                 } else {
                     // Set other headers and output the content as before
                     header('Last-Modified: ' . gmdate('D, d M Y H:i:s', filemtime($cache_file)) . ' GMT');
+                    header('X-BerqWP-Cache-Hit: true');
                     header('Cache-Control: public, max-age=360000');
                     readfile($cache_file);
                     exit();
@@ -496,6 +497,9 @@ EOD;
             $query = new WP_Query($args);
 
             $httpMulti = new bwp_multi_http();
+
+            $post_data = berqwp_get_page_params('/');
+            $httpMulti->addRequest('POST', $api_endpoint, $post_data);
 
             // Loop through all posts and make a GET request
             while ($query->have_posts()) {

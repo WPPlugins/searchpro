@@ -40,6 +40,9 @@ class bwp_multi_http
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($ch, CURLOPT_TIMEOUT, $this->timeout);
 
+            // Set custom User-Agent header
+            curl_setopt($ch, CURLOPT_USERAGENT, 'BerqWP Bot');
+
             if ($request['method'] === 'POST') {
                 curl_setopt($ch, CURLOPT_POST, true);
                 curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($request['data']));
@@ -89,6 +92,9 @@ class bwp_multi_http
                     'ignore_errors' => true, // Disables SSL certificate validation
                 )
             );
+
+            // Set custom User-Agent header
+            $contextOptions['http']['header'] = "User-Agent: BerqWP Bot\r\n";
 
             if ($request['method'] === 'POST') {
                 $contextOptions['http']['content'] = http_build_query($request['data']);
