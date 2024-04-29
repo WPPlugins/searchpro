@@ -255,8 +255,8 @@ function berqwp_get_LCP_details($url, $device = 'mobile')
 }
 
 function berqwp_enable_object_cache($enable) {
-    global $log;
-    $log->info("Updating wp-config.php");
+    global $berq_log;
+    $berq_log->info("Updating wp-config.php");
 
     // Specify the wp-config.php file path
     $wp_config_file = ABSPATH . 'wp-config.php';
@@ -297,8 +297,8 @@ function berqwp_enable_object_cache($enable) {
         file_put_contents($wp_config_file, $wp_config_content);
     } else {
 
-        global $log;
-        $log->error("Error: PHP opening tag not found in wp-config.php");
+        global $berq_log;
+        $berq_log->error("Error: PHP opening tag not found in wp-config.php");
         
     }
 }

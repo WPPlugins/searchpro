@@ -472,8 +472,8 @@ if (!class_exists('berqCache')) {
             if (get_option('berqwp_site_url', home_url()) !== home_url()) {
 
                 if (get_option('berqwp_site_url', home_url()) !== null) {
-                    global $log;
-                    $log->info('Home url change detected, flushing all cache');
+                    global $berq_log;
+                    $berq_log->info('Home url change detected, flushing all cache');
                 }
 
                 $this->delete_cache_files();
@@ -514,10 +514,10 @@ if (!class_exists('berqCache')) {
 
             if (isset($_GET['run_warmup'])) {
 
-                global $log;
-                $log->info('* * * * * * * * * * * * *');
-                $log->info('* Manual Cache Warmup');
-                $log->info('* * * * * * * * * * * * *');
+                global $berq_log;
+                $berq_log->info('* * * * * * * * * * * * *');
+                $berq_log->info('* Manual Cache Warmup');
+                $berq_log->info('* * * * * * * * * * * * *');
 
                 // Get all published pages and posts
                 $args = array(
@@ -549,7 +549,7 @@ if (!class_exists('berqCache')) {
 
                         $httpMulti->addRequest('POST', $api_endpoint, $post_data);
 
-                        $log->info("Requesting cache for $slug");
+                        $berq_log->info("Requesting cache for $slug");
                     }
                 }
 
@@ -679,8 +679,8 @@ EOD;
             $cache_directory = optifer_cache . '/html/';
             $cache_file = $cache_directory . $cache_key . '.html';
 
-            global $log;
-            $log->info("Post updated, deleting cache for $post_url");
+            global $berq_log;
+            $berq_log->info("Post updated, deleting cache for $post_url");
 
             if (file_exists($cache_file)) {
                 unlink($cache_file);
@@ -746,8 +746,8 @@ EOD;
 
         function delete_cache_files()
         {
-            global $log;
-            $log->info("Flushing all cache.");
+            global $berq_log;
+            $berq_log->info("Flushing all cache.");
 
             // Define the cache directory
             $cache_directory = optifer_cache . '/html/';
@@ -893,7 +893,7 @@ EOD;
                         (file_exists($cache_file) && !empty($page_modified_time) && $page_modified_time > filemtime($cache_file))
                     ) {
 
-                        global $log;
+                        global $berq_log;
                         $startTime = microtime(true);
 
                         $args = array(
@@ -912,7 +912,7 @@ EOD;
                         // Calculate runtime in milliseconds
                         $runtime = ($endTime - $startTime) * 1000;
 
-                        $log->info("Requesting cache for $slug took $runtime ms.");
+                        $berq_log->info("Requesting cache for $slug took $runtime ms.");
 
                     }
 
@@ -967,10 +967,10 @@ EOD;
 
         function warmup_cache($page)
         {
-            global $log;
-            $log->info("* * * * * * * * *");
-            $log->info("* Cache Warmup");
-            $log->info("* * * * * * * * *");
+            global $berq_log;
+            $berq_log->info("* * * * * * * * *");
+            $berq_log->info("* Cache Warmup");
+            $berq_log->info("* * * * * * * * *");
 
             $posts_per_batch = $this->max_page_per_batch;
 
@@ -1041,7 +1041,7 @@ EOD;
                 ) {
                     $httpMulti->addRequest('POST', $api_endpoint, $post_data);
     
-                    $log->info("Requesting cache for $slug");
+                    $berq_log->info("Requesting cache for $slug");
 
                 }
 

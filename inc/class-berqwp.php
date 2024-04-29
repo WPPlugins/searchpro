@@ -215,10 +215,10 @@ if (!class_exists('berqWP')) {
 			if (!get_transient('berqwp_action_cleanup')) {
 				set_transient('berqwp_action_cleanup', true, 60 * 60 * 10);
 
-				global $log;
-				$log->info("* * * * * * * * *");
-				$log->info("* Task Cleanup");
-				$log->info("* * * * * * * * *");
+				global $berq_log;
+				$berq_log->info("* * * * * * * * *");
+				$berq_log->info("* Task Cleanup");
+				$berq_log->info("* * * * * * * * *");
 
 				global $wpdb;
 
@@ -233,13 +233,13 @@ if (!class_exists('berqWP')) {
 					)
 				);
 
-				$log->info("Completed + failed task count: $count");
+				$berq_log->info("Completed + failed task count: $count");
 				
 				// Check if the count exceeds 50
 				if ($count > 50) {
 					$delete_count = $count - 50; // Calculate how many rows to delete
 
-					$log->info("Deleting last $delete_count");
+					$berq_log->info("Deleting last $delete_count");
 
 					$wpdb->query(
 						$wpdb->prepare(
@@ -265,9 +265,9 @@ if (!class_exists('berqWP')) {
 					$wpdb->query( "DELETE FROM $table_name WHERE log_date_gmt < (SELECT log_date_gmt FROM $table_name ORDER BY log_date_gmt DESC LIMIT 1 OFFSET $limit)" );
 				}
 
-				$log->info("* * * * * * * * * *");
-				$log->info("* Task Cleanup End");
-				$log->info("* * * * * * * * * *");
+				$berq_log->info("* * * * * * * * * *");
+				$berq_log->info("* Task Cleanup End");
+				$berq_log->info("* * * * * * * * * *");
 
 			}
 		}
@@ -371,7 +371,7 @@ if (!class_exists('berqWP')) {
 				return;
 			}
 			
-			global $log;
+			global $berq_log;
 			$transient_key = 'berq_lic_response_cache'; // Set a unique key for the transient
 
 			// Check if the response is already cached
@@ -384,7 +384,7 @@ if (!class_exists('berqWP')) {
 			if ((false === $cached_response && $action == 'slm_check') || $action !== 'slm_check') {
 				// If not cached, perform the API request
 
-				$log->info('Checking the license key.');
+				$berq_log->info('Checking the license key.');
 
 				$api_params = array(
 					'slm_action' => $action,
@@ -436,7 +436,7 @@ if (!class_exists('berqWP')) {
 				}
 			}
 
-			$log->info('Delivering license key object from the transient cache.');
+			$berq_log->info('Delivering license key object from the transient cache.');
 
 			// Return the cached response
 			return $cached_response;

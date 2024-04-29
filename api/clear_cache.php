@@ -5,8 +5,8 @@ if (!class_exists('berqCache')) {
     require_once optifer_PATH . '/inc/class-berqcache.php';
 }
 
-global $log;
-$log->info("Triggered flush cache via API.");
+global $berq_log;
+$berq_log->info("Triggered flush cache via API.");
 
 $berqCache = new berqCache();
 $berqCache->delete_cache_files();

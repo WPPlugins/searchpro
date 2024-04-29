@@ -25,5 +25,5 @@ class berqLogs {
     }
 }
 
-global $log;
-$log = new berqLogs();
+global $berq_log;
+$berq_log = new berqLogs();

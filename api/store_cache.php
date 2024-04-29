@@ -22,8 +22,8 @@ if ($status == 'success' && !empty($request->get_param('html'))) {
 
     do_action('berqwp_stored_page_cache', $slug);
 
-    global $log;
-    $log->info("Stored cache for $slug");
+    global $berq_log;
+    $berq_log->info("Stored cache for $slug");
 
 
 }
