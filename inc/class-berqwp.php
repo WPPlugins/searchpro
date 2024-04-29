@@ -164,7 +164,7 @@ if (!class_exists('berqWP')) {
 				$this->disable_emoji();
 			}
 
-			if (!empty(get_option('berqwp_license_key'))) {
+			if (is_admin() && !empty(get_option('berqwp_license_key'))) {
 				$license_key = get_option('berqwp_license_key');
 				$key_response = $this->verify_license_key($license_key);
 
@@ -215,6 +215,11 @@ if (!class_exists('berqWP')) {
 			if (!get_transient('berqwp_action_cleanup')) {
 				set_transient('berqwp_action_cleanup', true, 60 * 60 * 10);
 
+				global $log;
+				$log->info("* * * * * * * * *");
+				$log->info("* Task Cleanup");
+				$log->info("* * * * * * * * *");
+
 				global $wpdb;
 
 				// Define the hook name
@@ -228,9 +233,14 @@ if (!class_exists('berqWP')) {
 					)
 				);
 
+				$log->info("Completed + failed task count: $count");
+				
 				// Check if the count exceeds 50
 				if ($count > 50) {
 					$delete_count = $count - 50; // Calculate how many rows to delete
+
+					$log->info("Deleting last $delete_count");
+
 					$wpdb->query(
 						$wpdb->prepare(
 							"DELETE FROM {$wpdb->prefix}actionscheduler_actions WHERE hook = %s AND (status = 'complete' OR status = 'failed') ORDER BY scheduled_date_gmt ASC LIMIT %d",
@@ -255,6 +265,10 @@ if (!class_exists('berqWP')) {
 					$wpdb->query( "DELETE FROM $table_name WHERE log_date_gmt < (SELECT log_date_gmt FROM $table_name ORDER BY log_date_gmt DESC LIMIT 1 OFFSET $limit)" );
 				}
 
+				$log->info("* * * * * * * * * *");
+				$log->info("* Task Cleanup End");
+				$log->info("* * * * * * * * * *");
+
 			}
 		}
 
@@ -263,14 +277,14 @@ if (!class_exists('berqWP')) {
 			// // Save settings from BerqWP admin page
 			// $this->save_settings();
 
-			if (isset($_GET['page']) && $_GET['page'] == 'berqwp') {
-				$notice = '<div class="notice notice-info is-dismissible">';
-				$notice .= '<p>';
-				$notice .= __('🎉 <b>Loving BerqWP\'s performance? 🚀</b> Show some love and help us grow 👉 - <a href="https://wordpress.org/support/plugin/searchpro/reviews/#new-post" target="_blank">Rate BerqWP Plugin</a>. Your insights shape our journey.', 'searchpro');
-				$notice .= '</p>';
-				$notice .= '</div>';
-				echo $notice;
-			}
+			// if (isset($_GET['page']) && $_GET['page'] == 'berqwp') {
+			// 	$notice = '<div class="notice notice-info is-dismissible">';
+			// 	$notice .= '<p>';
+			// 	$notice .= __('🎉 <b>Loving BerqWP\'s performance? 🚀</b> Show some love and help us grow 👉 - <a href="https://wordpress.org/support/plugin/searchpro/reviews/#new-post" target="_blank">Rate BerqWP Plugin</a>. Your insights shape our journey.', 'searchpro');
+			// 	$notice .= '</p>';
+			// 	$notice .= '</div>';
+			// 	echo $notice;
+			// }
 
 			if (berq_is_localhost()) {
 				?>
@@ -326,6 +340,9 @@ if (!class_exists('berqWP')) {
 			$post_type_names = get_post_types(array('public' => true), 'names');
 			unset($post_type_names['attachment']);
 
+			// Modify which post types to optimize
+			$post_type_names = apply_filters( 'berqwp_post_types', $post_type_names );
+
 			// Save the names in a WordPress option
 			update_option('berqwp_post_type_names', $post_type_names);
 
@@ -353,7 +370,8 @@ if (!class_exists('berqWP')) {
 			if (empty($license_key)) {
 				return;
 			}
-
+			
+			global $log;
 			$transient_key = 'berq_lic_response_cache'; // Set a unique key for the transient
 
 			// Check if the response is already cached
@@ -365,6 +383,8 @@ if (!class_exists('berqWP')) {
 
 			if ((false === $cached_response && $action == 'slm_check') || $action !== 'slm_check') {
 				// If not cached, perform the API request
+
+				$log->info('Checking the license key.');
 
 				$api_params = array(
 					'slm_action' => $action,
@@ -415,6 +435,8 @@ if (!class_exists('berqWP')) {
 					}
 				}
 			}
+
+			$log->info('Delivering license key object from the transient cache.');
 
 			// Return the cached response
 			return $cached_response;
@@ -503,14 +525,6 @@ if (!class_exists('berqWP')) {
 
 		}
 
-
-		function optifer_css()
-		{
-			if (is_user_logged_in() && get_option('berqwp_enable_cache_for_loggedin') == 0) {
-				return;
-			}
-			require_once optifer_PATH . 'inc/optifer_css.php';
-		}
 
 	}
 

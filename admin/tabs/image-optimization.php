@@ -8,18 +8,14 @@ if (!defined('ABSPATH'))
         <div class="berqwp-webp-content">
             <div class="berq-box-content">
                 <h3 class="berq-box-title"><?php _e('WebP conversion', 'searchpro'); ?></h3>
-                <p><?php _e('Images will be automatically converted to the WebP format. This helps improve
-                    website
-                    performance by reducing image file sizes without compromising quality. It does
-                    not
-                    modify the original images. <br><br> <a href="https://berqwp.com/help-center/should-i-bulk-convert-all-images-into-webp/" target="_blank">BerqWP automatically converts images into WebP. Read more</a>', 'searchpro'); ?></p>
+                <p><?php _e('BerqWP automatically converts images into the WebP format when creating the page cache. This helps improve website performance by reducing image file sizes without compromising quality. It does not modify the original images.', 'searchpro'); ?></p>
                 <table class="berq-image-settings">
                     <tr>
                         <td>
                             <p><?php _e('Max image width:', 'searchpro'); ?></p>
                         </td>
                         <td><input type="number" min="0" name="berqwp_webp_max_width"
-                                value="<?php echo esc_attr(get_option('berqwp_webp_max_width')); ?>" style="width:60px">
+                                value="<?php echo esc_attr(get_option('berqwp_webp_max_width')); ?>" style="width:100px">
                             px</td>
                     </tr>
                     <tr>
@@ -27,17 +23,17 @@ if (!defined('ABSPATH'))
                             <p><?php _e('Image quality:', 'searchpro'); ?></p>
                         </td>
                         <td><input type="number" min="0" max="100" name="berqwp_webp_quality"
-                                value="<?php echo esc_attr(get_option('berqwp_webp_quality')); ?>" style="width:60px"> %
+                                value="<?php echo esc_attr(get_option('berqwp_webp_quality')); ?>" style="width:100px"> %
                         </td>
                     </tr>
                 </table>
 
                 <div class="berq-img-action">
-                    <div class="berq-convert-webp"><?php _e('Bulk convert to WebP', 'searchpro'); ?></div>
+                    <div class="berq-convert-webp" style="display:none"><?php _e('Bulk convert to WebP', 'searchpro'); ?></div>
                     <div class="berq-delete-webp"><?php _e('Delete all WebP images', 'searchpro'); ?></div>
                 </div>
             </div>
-            <div class="berqwp-webp-chart">
+            <div class="berqwp-webp-chart" style="display: none;">
                 <div class="berq-progress-circles">
                     <div class="berq-progress-optimized-images"></div>
                     <div class="berq-generating-images">

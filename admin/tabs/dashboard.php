@@ -16,6 +16,15 @@ if (!defined('ABSPATH')) exit;
         <a href="https://berqwp.com/" target="_blank" class="upgrade-btn"><?php _e('Unlock 90+ Mobile & Desktop Score', 'searchpro'); ?></a>
     </div>
     <?php } ?>
+    <div class="berq-info-box">
+        <h3 class="berq-box-title"><?php _e('Optimization Mode', 'searchpro'); ?></h3>
+        <div class="berq-box-content">
+            <div class="optimzation-slider">
+                <input id="berq_opt_mode" name="berq_opt_mode" type="text" value="<?php echo get_option('berq_opt_mode'); ?>" style="display:none" />
+            </div>
+
+        </div>
+    </div>
     <div class="berq-info-box before-after-comparision">
     <h3 class="berq-box-title"><?php _e('Google PageSpeed Score Comparison', 'searchpro'); ?></h3>
         <div class="without-berqwp">

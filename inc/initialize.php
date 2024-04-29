@@ -49,6 +49,10 @@ if (get_option('berqwp_interaction_delay') == null) {
     update_option('berqwp_interaction_delay', '');
 }
 
+if (get_option('berq_opt_mode') == null) {
+    update_option('berq_opt_mode', 4);
+}
+
 if (get_option('berq_ignore_urls_params') == null) {
     update_option('berq_ignore_urls_params', ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'msclkid']);
 }
@@ -81,11 +85,11 @@ if (get_option('berq_exclude_urls', []) !== null) {
         $cart_url = wc_get_cart_url();
         $checkout_url = wc_get_checkout_url();
 
-        if (!in_array($cart_url, $urls)) {
+        if (!empty($cart_url) && !in_array($cart_url, $urls)) {
             $urls[] = esc_url($cart_url);
         }
 
-        if (!in_array($checkout_url, $urls)) {
+        if (!empty($checkout_url) && !in_array($checkout_url, $urls)) {
             $urls[] = esc_url($checkout_url);
         }
 

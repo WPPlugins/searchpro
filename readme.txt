@@ -2,8 +2,8 @@
 Contributors: thevisionofhamza
 Tags: optimize, cache, cdn, performance, speed
 Requires at least: 5.3
-Tested up to: 6.4.3
-Stable tag: 1.6.7
+Tested up to: 6.5.2
+Stable tag: 1.6.8
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -142,6 +142,21 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 5. BerqWP speed optimization results comparison.
 
 == Changelog ==
+
+= 1.6.8 =
+* [Enhancement] Added optimization modes.
+* [Enhancement] Added compatibility with the Nginx Helper plugin.
+* [Enhancement] Added logs.
+* [Enhancement] Added webpage URL prefetch.
+* [Improvement] Reduced the usage of the WordPress options table.
+* [Improvement] Enhanced cache warmup functionality.
+* [Improvement] Added support for the "data:" image URL scheme.
+* [Improvement] Enhanced compatibility for browsers with JavaScript disabled via the <noscript> tag.
+* [Improvement] Cleaned BerqWP options upon uninstallation.
+* [Bug] Fixed background images not loading upon initial page load.
+* [Bug] Fixed duplicate WP_Cache define function in wp-config.php.
+* [Bug] Fixed broken WebP images when an image URL has a duplicate file extension in the filename.
+* [Bug] Fixed issue where Ignore params were not working.
 
 = 1.6.7 =
 * Added user agent for cache warmup requests.

@@ -81,6 +81,11 @@ if (isset($_POST['berqwp_save_nonce'])) {
         update_option('berqwp_interaction_delay', $val);
     }
 
+    if (isset($_POST['berq_opt_mode'])) {
+        $val = sanitize_text_field($_POST['berq_opt_mode']);
+        update_option('berq_opt_mode', $val);
+    }
+
     if (isset($_POST['berqwp_enable_preload_mostly_used_font'])) {
         update_option('berqwp_enable_preload_mostly_used_font', 1);
     } else {
@@ -119,6 +124,10 @@ if (isset($_POST['berqwp_save_nonce'])) {
 
         if (!empty($key_response) && $key_response->result == 'success') {
             update_option('berqwp_license_key', $key);
+
+            global $berqNotifications;
+            $berqNotifications->success('BerqWP license key has been activated.');
+
             ?>
             <script>
                 location.href = '<?php echo get_admin_url() . 'admin.php?page=berqwp'; ?>';
@@ -139,11 +148,15 @@ if (isset($_POST['berqwp_save_nonce'])) {
         // if (!empty($key_response) && $key_response->result == 'success') {
         // }
 
+        global $berqNotifications;
+        $berqNotifications->success('BerqWP license key has been deactivated.');
+
         ?>
         <script>
             location.href = '<?php echo get_admin_url() . 'admin.php?page=berqwp'; ?>';
         </script>
         <?php
+        exit;
     }
 
     if (isset($_POST['berq_exclude_urls'])) {
@@ -184,11 +197,15 @@ if (isset($_POST['berqwp_save_nonce'])) {
 
     }
 
+    global $berqNotifications;
+    $berqNotifications->success('Changes have been saved! Please flush the cache to make changes visible for the visitors.');
+
+    
     ?>
-    <div class="notice notice-success is-dismissible">
-        <p>
-            <?php _e('Changes have been saved! Please flush the cache to make changes visible for the visitors.', 'searchpro'); ?>
-        </p>
-    </div>
-    <?php
+        <script>
+            location.href = '<?php echo get_admin_url() . 'admin.php?page=berqwp'; ?>';
+        </script>
+        <?php
+        exit;
+
 }

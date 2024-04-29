@@ -17,11 +17,13 @@ if ($status == 'success' && !empty($request->get_param('html'))) {
 
     $cache_file = $cache_directory . md5($slug) . '.html';
 
-    update_option( md5($slug), $key );
+    // update_option( md5($slug), $key );
     file_put_contents($cache_file, $html);
 
-    if (function_exists('wp_cache_flush')) {
-		wp_cache_flush(); // Clear the entire object cache.
-	}
+    do_action('berqwp_stored_page_cache', $slug);
+
+    global $log;
+    $log->info("Stored cache for $slug");
+
 
 }

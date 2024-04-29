@@ -30,9 +30,22 @@ function berqwp_get_page_params($slug, $is_forced = false) {
 
     $cache_directory = optifer_cache . '/html/';
     $cache_file = $cache_directory . $slug_md5 . '.html';
+    $key = uniqid();
 
     if (!file_exists($cache_file)) {
-        update_option($slug_md5, '');
+        $key = '';
+    }
+
+    $optimization_mode = get_option('berq_opt_mode');
+
+    if ($optimization_mode == 4) {
+        $optimization_mode = 'aggressive';
+    } elseif ($optimization_mode == 3) {
+        $optimization_mode = 'blaze';
+    } elseif ($optimization_mode == 2) {
+        $optimization_mode = 'medium';
+    } elseif ($optimization_mode == 1) {
+        $optimization_mode = 'basic';
     }
 
     // Data to send as POST parameters
@@ -46,10 +59,11 @@ function berqwp_get_page_params($slug, $is_forced = false) {
         'img_lazyloading'               => get_option('berqwp_image_lazyloading'),
         'youtube_lazyloading'           => get_option('berqwp_lazyload_youtube_embed'),
         'js_mode'                       => get_option('berqwp_javascript_execution_mode'),
-        'key'                           => get_option($slug_md5), // We'll match it on the cloud
+        'key'                           => $key,
         'interaction_delay'             => get_option('berqwp_interaction_delay'),
         'cache_js'                      => true,
         'use_cdn'                       => get_option('berqwp_enable_cdn'),
+        'opt_mode'                      => $optimization_mode,
         'disable_webp'                  => get_option('berqwp_disable_webp'),
         'js_css_exclude_urls'           => get_option('berq_exclude_js_css', []),
         'preload_fontfaces'             => get_option('berqwp_preload_fontfaces'),
@@ -58,8 +72,12 @@ function berqwp_get_page_params($slug, $is_forced = false) {
         'version'                       => BERQWP_VERSION
     );
 
+    if (defined('BERQ_STAGING')) {
+        $post_data['run_queue'] = 1;
+    }
+
     if ($is_forced) {
-        $post_data['doing_queue'] = true;
+        $post_data['force'] = true;
     }
 
     return $post_data;
@@ -83,6 +101,9 @@ function warmup_cache_by_slug($slug, $is_forced = false)
     if (get_site_url() == 'http://berq-test.local') {
         $api_endpoint = 'http://dev-berqwp.local/photon/';
     }
+
+    // Modify photon engine endpoint for testing purposes
+    $api_endpoint = apply_filters( 'berqwp_photon_endpoint', $api_endpoint );
 
     $post_data = berqwp_get_page_params($slug, $is_forced);
     
@@ -125,17 +146,20 @@ function berqwp_remove_ignore_params($slug)
     // List of tracking parameters to remove
     $tracking_params = get_option('berq_ignore_urls_params', []);
 
+    $tracking_params = apply_filters( 'berqwp_ignored_urls_params', $tracking_params );
+
     // Parse the provided slug
     $url_parts = parse_url($slug);
-
+    
     // Get the current URL parameters
     $url_params = array();
     if (isset($url_parts['query'])) {
         parse_str($url_parts['query'], $url_params);
     }
-
+    
     // Remove specified tracking parameters from the URL
     foreach ($tracking_params as $param) {
+        $param = trim($param);
         if (isset($url_params[$param])) {
             unset($url_params[$param]);
         }
@@ -156,7 +180,7 @@ function berqwp_remove_ignore_params($slug)
 function berqwp_is_sub_dir_wp()
 {
     // remove http
-    $site_url = explode('//', get_site_url())[1];
+    $site_url = explode('//', home_url())[1];
     $break_slash = explode('/', $site_url);
 
     return count($break_slash) > 1;
@@ -169,7 +193,7 @@ function berqwp_current_page_cache_file()
     // if wordpress is installed in a sub directory
     if (berqwp_is_sub_dir_wp()) {
         // Parse strings to extract paths
-        $path1 = explode('/', parse_url(get_site_url(), PHP_URL_PATH));
+        $path1 = explode('/', parse_url(home_url(), PHP_URL_PATH));
         $path2 = explode('/', parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
 
         // Find the common part of the paths
@@ -231,6 +255,9 @@ function berqwp_get_LCP_details($url, $device = 'mobile')
 }
 
 function berqwp_enable_object_cache($enable) {
+    global $log;
+    $log->info("Updating wp-config.php");
+
     // Specify the wp-config.php file path
     $wp_config_file = ABSPATH . 'wp-config.php';
 
@@ -245,7 +272,7 @@ function berqwp_enable_object_cache($enable) {
         $first_php_comment_position = $matches[0][1] + 5; // Move past the length of '<?php'
 
         // Check if the WP_CACHE definition exists in the file
-        if (strpos($wp_config_content, "define('WP_CACHE'") === false) {
+        if (strpos($wp_config_content, "define('WP_CACHE'") === false && strpos($wp_config_content, "define( 'WP_CACHE' ") === false) {
             // If not, add the definition right after the opening PHP tag
             $wp_config_content = substr_replace($wp_config_content, "\n"
                                 . "// Enable or disable BerqWP object cache\n"
@@ -253,8 +280,14 @@ function berqwp_enable_object_cache($enable) {
                                 $first_php_comment_position, 0);
         } else {
             // Otherwise, enable or disable the existing definition
+            // $wp_config_content = preg_replace(
+            //     "/define\('WP_CACHE', [^\n]*\);/",
+            //     "define('WP_CACHE', " . ($enable ? 'true' : 'false') . ");",
+            //     $wp_config_content
+            // );
+
             $wp_config_content = preg_replace(
-                "/define\('WP_CACHE', [^\n]*\);/",
+                "/define\(\s*'WP_CACHE'\s*,\s*[^\n]*\);/",
                 "define('WP_CACHE', " . ($enable ? 'true' : 'false') . ");",
                 $wp_config_content
             );
@@ -263,7 +296,99 @@ function berqwp_enable_object_cache($enable) {
         // Write the modified content back to wp-config.php
         file_put_contents($wp_config_file, $wp_config_content);
     } else {
-        // Handle the case where the PHP opening tag is not found
-        echo "Error: PHP opening tag not found in wp-config.php";
+
+        global $log;
+        $log->error("Error: PHP opening tag not found in wp-config.php");
+        
     }
 }
+
+// Copied from Nginx Helper plugin
+function berqwp_unlink_recursive( $dir ) {
+
+    if ( ! is_dir( $dir ) ) {
+        return;
+    }
+
+    $dh = opendir( $dir );
+
+    if ( ! $dh ) {
+        return;
+    }
+
+    // phpcs:ignore -- WordPress.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition -- Variable assignment required for recursion.
+    while ( false !== ( $obj = readdir( $dh ) ) ) {
+
+        if ( '.' === $obj || '..' === $obj ) {
+            continue;
+        }
+
+        if ( ! @unlink( $dir . '/' . $obj ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+            berqwp_unlink_recursive( $dir . '/' . $obj, false );
+        }
+    }
+
+    closedir( $dh );
+}
+
+function berqwp_get_last_modified_timestamp() {
+    global $post;
+
+    // Check if it's a single post or page
+    if (is_singular()) {
+        return get_the_modified_time('U', $post->ID); // 'U' format parameter returns Unix timestamp
+    }
+
+    // Check if it's a taxonomy term
+    if (is_tax() || is_category() || is_tag()) {
+        $term = get_queried_object(); // Get the current term object
+
+        // For tags, get the last modified date of the most recent post associated with the tag
+        if (is_tag()) {
+            $args = array(
+                'tag_id' => $term->term_id,
+                'posts_per_page' => 1,
+                'orderby' => 'modified',
+                'order' => 'DESC',
+                'fields' => 'ids', // Return only post IDs to reduce overhead
+            );
+            $posts = get_posts($args);
+            if ($posts) {
+                $latest_post_id = $posts[0];
+                return get_the_modified_time('U', $latest_post_id); // 'U' format parameter returns Unix timestamp
+            }
+        }
+
+        // For category archives, get the last modified date of the most recent post within the category
+        if (is_category()) {
+            $args = array(
+                'category' => $term->term_id,
+                'posts_per_page' => 1,
+                'orderby' => 'modified',
+                'order' => 'DESC',
+                'fields' => 'ids', // Return only post IDs to reduce overhead
+            );
+            $posts = get_posts($args);
+            if ($posts) {
+                $latest_post_id = $posts[0];
+                return get_the_modified_time('U', $latest_post_id); // 'U' format parameter returns Unix timestamp
+            }
+        }
+
+        return strtotime($term->modified); // Convert modified date to timestamp
+    }
+
+    // Check if it's an archive
+    if (is_archive()) {
+        // For other archives
+        $archive_id = get_queried_object_id(); // Get the ID of the current archive
+        $archive = get_post($archive_id); // Get the archive post object
+        return strtotime($archive->post_modified); // Convert modified date to timestamp
+    }
+
+    // For other cases (fallback)
+    return false;
+}
+
+
+
