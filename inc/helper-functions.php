@@ -96,7 +96,7 @@ function warmup_cache_by_slug($slug, $is_forced = false)
     }
 
     // API endpoint URL
-    $api_endpoint = 'https://boost.berqwp.com/photon/';
+    $api_endpoint = 'https://boost.berqwp.com/photon/?t='.time();
     
     if (get_site_url() == 'http://berq-test.local') {
         $api_endpoint = 'http://dev-berqwp.local/photon/';

@@ -6,7 +6,7 @@ if (!class_exists('berqCache')) {
     class berqCache
     {
         public $cache_file;
-        public $max_page_per_batch = 20;
+        public $max_page_per_batch = 5;
 
         // Special Thanks: https://github.com/mpchadwick/tracking-query-params-registry/blob/master/_data/params.csv
         public $ignored_query_params = [

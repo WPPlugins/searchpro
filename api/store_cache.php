@@ -20,6 +20,8 @@ if ($status == 'success' && !empty($request->get_param('html'))) {
     // update_option( md5($slug), $key );
     file_put_contents($cache_file, $html);
 
+    unset($html); // release memory
+
     do_action('berqwp_stored_page_cache', $slug);
 
     global $berq_log;

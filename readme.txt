@@ -3,7 +3,7 @@ Contributors: thevisionofhamza
 Tags: optimize, cache, cdn, performance, speed
 Requires at least: 5.3
 Tested up to: 6.5.2
-Stable tag: 1.6.9
+Stable tag: 1.7.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -142,6 +142,9 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 5. BerqWP speed optimization results comparison.
 
 == Changelog ==
+
+= 1.7.1 =
+* [Improvement] Updated cache batch size.
 
 = 1.6.9 =
 * [Bug] Fix conflict with ShortPixels plugin.
