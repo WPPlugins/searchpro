@@ -9,6 +9,19 @@ $url_lines = implode("\n", $exclude_urls);
 $ignore_params = get_option('berq_ignore_urls_params', []);
 $param_lines = implode("\n", $ignore_params);
 
+$post_type_names = get_post_types(array(
+    'public' => true,
+    'exclude_from_search' => false,
+), 'names');
+unset($post_type_names['attachment']);
+
+$taxonomy_names = get_taxonomies(array(
+    'public' => true,
+    'show_in_rest' => true
+), 'names');
+
+
+
 ?>
 <div id="cache-management" style="display:none">
     <h2 class="berq-tab-title"><?php _e('Cache Management', 'searchpro'); ?></h2>
@@ -17,6 +30,42 @@ $param_lines = implode("\n", $ignore_params);
         <div class="berq-box-content">
             <p><?php _e('Exclude pages from being cached. Enter page URLs, one URL per line.', 'searchpro'); ?> <a href="https://berqwp.com/help-center/exclude-pages-from-being-cached/" target="_blank"><?php _e('Learn more', 'searchpro'); ?></a></p>
             <textarea name="berq_exclude_urls" cols="30" rows="10"><?php echo esc_textarea($url_lines); ?></textarea>
+        </div>
+    </div>
+    <div class="berq-info-box">
+        <h3 class="berq-box-title"><?php _e('Content types', 'searchpro'); ?></h3>
+        <div class="berq-box-content">
+            <p><?php _e('Choose which post types and archive pages should be cached.', 'searchpro'); ?></p>
+            <div class="optimize-post-types">
+            <?php
+                foreach($post_type_names as $key => $value) {
+                    ?>
+                    <div>
+                        <input type="checkbox" name="berqwp_optimize_post_types[]" value="<?php echo $key; ?>" <?php checked(1, in_array($value, get_option('berqwp_optimize_post_types')), true); ?> >
+
+                        <?php
+                        $post_counts = wp_count_posts($value);
+                        $published_count = isset($post_counts->publish) ? $post_counts->publish : 0; 
+                        echo ucfirst($key) . " ($published_count)"; 
+
+                        ?>
+                    </div>
+                    <?php
+                } 
+                foreach($taxonomy_names as $key => $value) {
+                    ?>
+                    <div>
+                        <input type="checkbox" name="berqwp_optimize_taxonomies[]" value="<?php echo $key; ?>" <?php checked(1, in_array($value, get_option('berqwp_optimize_taxonomies')), true); ?> >
+
+                        <?php
+                        echo ucfirst($key); 
+                        ?>
+                    </div>
+                    <?php
+                } 
+            ?>
+
+            </div>
         </div>
     </div>
     <div class="berq-info-box">

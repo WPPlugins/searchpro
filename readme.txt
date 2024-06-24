@@ -1,9 +1,9 @@
 === BerqWP - Core Web Vitals & PageSpeed Optimization Using Cloud ===
 Contributors: thevisionofhamza
-Tags: optimize, cache, cdn, performance, speed
+Tags: core web vitals, cache, cdn, critical css, speed
 Requires at least: 5.3
 Tested up to: 6.5.2
-Stable tag: 1.7.1
+Stable tag: 1.7.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -29,12 +29,14 @@ BerqWP automatically applies all modern speed optimization techniques recommende
 - **Build for non-techies**
 
 
-## 🔥 Free Features:
+## 🔥 Features:
 - **Zero Configuration:** BerqWP comes with optimal settings that work perfectly for 99% of users. It requires no configurations.
 
 - **Automatic Cache Warmup:** Keep your cache always primed. Automatically generate new cache to ensure every user experiences fast loading times.
 
 - **Cache Invalidation:** When you make a change on your website, BerqWP automatically detects the change and recreates the cache for that page.
+
+- **Speculative API:** BerqWP makes returning visitors' experience instantly fast by using the browser's Speculative API, loading the webpage literally within milliseconds.
 
 - **Image Optimization:** Convert images to the efficient WebP format. WebP conversion can reduce image file sizes by up to 85%.
 
@@ -50,16 +52,16 @@ BerqWP automatically applies all modern speed optimization techniques recommende
 
 - **Fonts Optimization:** BerqWP prioritizes your website's fonts, freeing up bandwidth to download other important assets on a slow network connection.
 
-- **Much more!**
-
-## ⚡️ Premium Features:
 - **BerqWP CDN**: Deliver static files such as images, CSS, JavaScript, and web fonts at lightning speed from our 300 global points of presence (PoPs) for all websites using our BerqWP Premium.
 
 - **JavaScript Optimization**: BerqWP Premium offers specialized JavaScript optimization features, including JS delay and JS defer. It provides three distinct JavaScript optimization modes to address Core Web Vitals issues, such as render blocking. BerqWP Premium ensures that your website not only passes Core Web Vitals but also achieves a speed score of 90+ for both mobile and desktop.
 
 - **Web Vitals Analytics:** With BerqWP Premium, you gain access to our Web Vitals Analytics on the BerqWP website. It enables you to track and monitor core web vitals and the website performance experienced by actual visitors.
 
-- **Dedicated Support:** You gain access to our dedicated support team, ready to assist you every step of the way, ensuring you receive the help you need when you need it.
+- **Much more!**
+
+**[Get a free license key](https://berqwp.com/?utm_source=wordpress-repo) with a BerqWP free account and access all BerqWP Premium features for up to 10 pages.**
+
 
 ## 💻 A FEW MOST COMMON SPEED ISSUES THAT BERQWP FIXES BEHIND THE HOOD
 - Eliminate Render-Blocking Resources
@@ -79,7 +81,7 @@ BerqWP automatically applies all modern speed optimization techniques recommende
 
 ## ⚙️ How to set up BerqWP in 3 Steps?
 1. Ensure that you have deactivated any speed optimization plugins on your website. Then, install and activate the BerqWP plugin.
-2. Activate the license key (for premium users only).
+2. Activate the license key.
 3. Relax and take it easy. Our automatic cache warm-up mechanism will handle the rest for you.
 
 ## 📌 Plugin Support:
@@ -106,33 +108,44 @@ BerqWP isn't just an ordinary plugin; it's specially designed to enhance and imp
 
 == Frequently Asked Questions ==
 
-= What are the minimum requirements for running BerqWP? =
-To ensure BerqWP works smoothly and optimizes your website effectively, your server should meet the following requirements:
-- A live website.
-- A healthy server that doesn't go down for no reason.
-- PHP version 7.4 or above.
-- WordPress version 5.3 or above.
+= How does BerqWP work? =
+BerqWP sends your website’s pages to our Photon Engine, where we optimize them and store optimized copies on your website as cache. This means BerqWP doesn’t use your server’s resources for optimization.
 
-= Do I need any technical knowledge to use this plugin? =
-No, BerqWP is user-friendly and designed for all WordPress users, regardless of their technical expertise.
+= What are the requirements to run BerqWP? =
+All you need is a WordPress website running on PHP 7.4 or above.
 
-= Is BerqWP compatible with my theme and other plugins? =
-BerqWP is designed to be compatible with the majority of WordPress themes and plugins. If you encounter any issues, our support team is always ready to assist.
+= What will I get in the free version? =
+You'll get access to all BerqWP Premium features for up to 10 pages.
 
-= Does BerqWP support e-commerce websites? =
-Absolutely! BerqWP is compatible with popular e-commerce plugins like WooCommerce, ensuring your online store runs smoothly and quickly.
+= Which web servers are supported? =
+You can use BerqWP on a WordPress website running on Apache, Nginx, and LiteSpeed web servers.
 
-= Will BerqWP break my website? =
-BerqWP is designed to optimize without causing issues. However, if you experience any problems, simply clear the cache or contact our support.
+= Do I get BerqWP CDN on all plans? =
+Yes, you can access BerqWP CDN with all of our plans. You can enable or disable the BerqWP CDN from the plugin settings page.
 
-= How do I upgrade to the premium version? =
-[Visit our website](https://berqwp.com/?utm_source=wordpress-repo-test) to purchase and unlock the full potential of our BerqWP plugin.
+= Does BerqWP CDN support background images? =
+Absolutely, BerqWP CDN supports background images and lazy loading as well.
 
-= Is my data safe with BerqWP? =
-Absolutely. BerqWP is designed with security in mind, ensuring your website and user data remains protected.
+= Can I use any external CDN if I want to? =
+Yes, you can switch to any CDN you want. CDN plugins are also supported by BerqWP.
 
-= What happens if I no longer want to use BerqWP? =
-You can easily deactivate and delete BerqWP from your WordPress plugins dashboard. Your website will revert to its previous state without the optimizations.
+= Does BerqWP work with Cloudflare? =
+Absolutely, BerqWP seamlessly works with Cloudflare.
+
+= Will my plan be renewed automatically? =
+Yes, your plan will be renewed automatically.
+
+= Can I use the Speculative Loading plugin with BerqWP? =
+BerqWP already includes URL prefetching feature provided by WordPress’s Speculative Loading plugin, so there's no need to use Speculative Loading with BerqWP.
+
+= Which hosting providers are supported? =
+You can use BerqWP with any hosting provider. If your hosting provider has a built-in speed optimizer, make sure to disable it.
+
+= Are multilingual and e-commerce websites supported? =
+Yes, you can use BerqWP for e-commerce and multilingual websites.
+
+= What if I need support? =
+No worries, we have a dedicated support team ready to help you with any assistance you may need with BerqWP.
 
 == Screenshots ==
 1. Exceptional website performance results.
@@ -142,6 +155,13 @@ You can easily deactivate and delete BerqWP from your WordPress plugins dashboar
 5. BerqWP speed optimization results comparison.
 
 == Changelog ==
+
+= 1.7.2 =
+* [Enhancement] Added GZip compression for cache files, reducing cache file size by up to 70% and improving server response time.
+* [Enhancement] Added cache content types, allowing users to include/exclude post types and taxonomies from the cache.
+* [Improvement] Added a fallback function in case the drop-in plugin isn't working or WP_CACHE isn't set to true.
+* [Improvement] Added support for Varnish cache.
+* Bug fixes.
 
 = 1.7.1 =
 * [Improvement] Updated cache batch size.

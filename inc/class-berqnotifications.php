@@ -16,6 +16,10 @@ class berqNotifications {
 
     function notification() {
 
+        if (empty($_SESSION['berqwp_user_notice'])) {
+            return;
+        }
+
         $notices = $_SESSION['berqwp_user_notice'];
 
         

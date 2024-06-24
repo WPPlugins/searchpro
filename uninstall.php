@@ -23,3 +23,5 @@ delete_option( 'berq_exclude_urls' );
 delete_option( 'berqwp_license_key' );
 delete_option( 'berqwp_site_url' );
 delete_option( 'berqwp_post_type_names' );
+delete_option( 'berqwp_optimize_post_types' );
+delete_option( 'berqwp_optimize_taxonomies' );

@@ -9,6 +9,16 @@ class berqIntegrations
 
         // Triggers when storing page cache
         add_action('berqwp_stored_page_cache', [$this, 'flush_all_cache']);
+
+        // Flush page cache
+        add_action('berqwp_stored_page_cache', [$this, 'flush_page_cache']);
+    }
+
+    function flush_page_cache($slug) {
+        $page_url = get_site_url() . $slug;
+
+        // Flush varnish page cache
+        $this->berqwp_purge_varnish_cache($page_url);
     }
 
     function flush_all_cache()
@@ -61,6 +71,25 @@ class berqIntegrations
     function flush_cloudflare_page_cache() {
         if (class_exists('SW_CLOUDFLARE_PAGECACHE') && isset($GLOBALS['sw_cloudflare_pagecache'])) {
             $GLOBALS['sw_cloudflare_pagecache']->objects['cache_controller']->purge_all();
+        }
+    }
+
+    function berqwp_purge_varnish_cache($url) {
+        $varnish_ip = '127.0.0.1'; // Replace with your Varnish server IP
+        $varnish_port = '80'; // Replace with your Varnish server port if different
+    
+        $purge_url = parse_url($url);
+        $host = $purge_url['host'];
+        $path = isset($purge_url['path']) ? $purge_url['path'] : '/';
+    
+        $fp = fsockopen($varnish_ip, $varnish_port, $errno, $errstr, 10);
+    
+        if ($fp) {
+            $out = "PURGE $path HTTP/1.1\r\n";
+            $out .= "Host: $host\r\n";
+            $out .= "Connection: Close\r\n\r\n";
+            fwrite($fp, $out);
+            fclose($fp);
         }
     }
 

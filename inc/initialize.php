@@ -53,6 +53,14 @@ if (get_option('berq_opt_mode') == null) {
     update_option('berq_opt_mode', 4);
 }
 
+if (get_option('berqwp_optimize_post_types') == null) {
+    update_option('berqwp_optimize_post_types', ['post', 'page', 'product']);
+}
+
+if (get_option('berqwp_optimize_taxonomies') == null) {
+    update_option('berqwp_optimize_taxonomies', ['category', 'product_cat']);
+}
+
 if (get_option('berq_ignore_urls_params') == null) {
     update_option('berq_ignore_urls_params', ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'msclkid']);
 }

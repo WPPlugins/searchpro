@@ -12,7 +12,8 @@ if (empty($js_urls)) {
 $return_url = [];
 
 foreach ($js_urls as $js_url) {
-    $response = wp_remote_get($js_url);
+    // $response = wp_remote_get($js_url);
+    $response = bwp_wp_remote_get($js_url);
 
     // Download and save the content of each JS file
     $content = file_get_contents($js_url);

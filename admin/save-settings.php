@@ -9,7 +9,7 @@ if (isset($_POST['berqwp_save_nonce'])) {
     }
 
     if (!empty($_POST['berqwp_license_key'])) {
-        if (berq_is_localhost()) {
+        if (berq_is_localhost() && get_site_url() !== 'http://berq-test.local') {
             return;
         }
         
@@ -30,6 +30,16 @@ if (isset($_POST['berqwp_save_nonce'])) {
             exit();
         } elseif ($key_response->result == 'error') {
             $error = $key_response->message;
+
+            global $berqNotifications;
+            $berqNotifications->error($error);
+
+            ?>
+            <script>
+                location.href = '<?php echo get_admin_url() . 'admin.php?page=berqwp'; ?>';
+            </script>
+            <?php
+            exit();
         }
     }
 
@@ -99,6 +109,16 @@ if (isset($_POST['berqwp_save_nonce'])) {
     if (isset($_POST['berqwp_javascript_execution_mode'])) {
         $val = (int) sanitize_text_field($_POST['berqwp_javascript_execution_mode']);
         update_option('berqwp_javascript_execution_mode', $val);
+    }
+
+    $_POST['berqwp_optimize_post_types'] = $_POST['berqwp_optimize_post_types'] ?? [];
+    if (isset($_POST['berqwp_optimize_post_types']) && is_array($_POST['berqwp_optimize_post_types'])) {
+        update_option('berqwp_optimize_post_types', $_POST['berqwp_optimize_post_types']);
+    }
+
+    $_POST['berqwp_optimize_taxonomies'] = $_POST['berqwp_optimize_taxonomies'] ?? [];
+    if (isset($_POST['berqwp_optimize_taxonomies']) && is_array($_POST['berqwp_optimize_taxonomies'])) {
+        update_option('berqwp_optimize_taxonomies', $_POST['berqwp_optimize_taxonomies']);
     }
 
     if (isset($_POST['berqwp_interaction_delay'])) {

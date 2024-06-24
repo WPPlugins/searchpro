@@ -65,18 +65,24 @@ if (!defined('ABSPATH')) exit;
     <div class="berq-info-box">
         <h3 class="berq-box-title"><?php _e('My Account', 'searchpro'); ?></h3>
         <div class="berq-box-content">
+
             <?php if ($this->key_response->product_ref !== 'AppSumo Deal') { ?>
             <p>
                 <?php _e('License:', 'searchpro'); ?>
                 <?php echo sanitize_text_field( $this->key_response->product_ref ); ?>
             </p>
             <?php } ?>
+
             <p><?php _e('License status:', 'searchpro'); ?>
                 <?php echo sanitize_text_field( $this->key_response->status ); ?>
             </p>
+
+            <?php if ($this->key_response->product_ref !== 'AppSumo Deal' && $this->key_response->product_ref !== 'Free Account') { ?>
             <p><?php _e('Expiration date:', 'searchpro'); ?>
                 <?php echo sanitize_text_field( $this->key_response->date_expiry ); ?>
             </p>
+            <?php } ?>
+            
         </div>
     </div>
     <?php } ?>

@@ -16,9 +16,15 @@ if ($status == 'success' && !empty($request->get_param('html'))) {
     }
 
     $cache_file = $cache_directory . md5($slug) . '.html';
-
+    
     // update_option( md5($slug), $key );
     file_put_contents($cache_file, $html);
+    
+    if (bwp_is_gzip_supported()) {
+        $cache_file = $cache_directory . md5($slug) . '.gz';
+        $html = gzencode($html, 9);
+        file_put_contents($cache_file, $html);
+    }
 
     unset($html); // release memory
 

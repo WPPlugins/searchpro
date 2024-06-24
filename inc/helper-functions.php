@@ -9,7 +9,9 @@ function berqwp_is_slug_excludable($slug)
         return true;
     }
 
-    $exclude_items = ["elementor_library=", "add_to_wishlist=", "robots.txt", ".html", ".php", "run_warmup="];
+    $exclude_items = ["elementor_library=", "add_to_wishlist=", "robots.txt", ".html", ".php", "run_warmup=", "et-compare-page=", "add_to_compare=", "min_price=", "max_price=", "view_mode=", "view_mode_smart=", "et_columns-count=", "add_to_wishlist=", "et-wishlist-page=", "remove_wishlist=", "stock_status="];
+
+    $exclude_items = apply_filters('berqwp_exclude_slug_match', $exclude_items);
 
     foreach ($exclude_items as $item) {
         if (strpos($slug, $item) !== false) {
@@ -33,6 +35,7 @@ function berqwp_get_page_params($slug, $is_forced = false) {
     $key = uniqid();
 
     if (!file_exists($cache_file)) {
+        // Priority 1
         $key = '';
     }
 
@@ -92,6 +95,33 @@ function warmup_cache_by_slug($slug, $is_forced = false)
     }
 
     if (berqwp_is_slug_excludable($slug)) {
+        return;
+    }
+
+    global $berqWP;
+
+    if  (!$berqWP->is_key_verified) {
+        return;
+    }
+
+    if ($berqWP->key_response->product_ref == 'Free Account' && bwp_cached_pages_count() >= 10) {
+        return;
+    }
+
+    if ($berqWP->key_response->product_ref == 'Starter' && bwp_cached_pages_count() >= 100) {
+        return;
+    }
+
+    $slug_md5 = md5($slug);
+
+    $cache_directory = optifer_cache . '/html/';
+    $cache_file = $cache_directory . $slug_md5 . '.html';
+    $cache_life_span = time() - (20 * 60 * 60);
+    
+    // Hook to modify cache lifespan
+    $cache_life_span = apply_filters('berqwp_cache_lifespan', $cache_life_span);
+
+    if (file_exists($cache_file) && filemtime($cache_file) > $cache_life_span) {
         return;
     }
 
@@ -240,7 +270,8 @@ function berqwp_get_LCP_details($url, $device = 'mobile')
     $google_pagespeed_api_url = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=$url&strategy=$device ";
 
     // Send a GET request to the Google PageSpeed Insights API
-    $response = wp_remote_get($google_pagespeed_api_url, array('timeout' => 60));
+    // $response = wp_remote_get($google_pagespeed_api_url, array('timeout' => 60));
+    $response = bwp_wp_remote_get($google_pagespeed_api_url, array('timeout' => 60));
 
     if (is_wp_error($response)) {
         return 'Error: ' . $response->get_error_message();
@@ -390,5 +421,86 @@ function berqwp_get_last_modified_timestamp() {
     return false;
 }
 
+function bwp_is_gzip_supported() {
+    return function_exists('gzencode') && isset($_SERVER['HTTP_ACCEPT_ENCODING']) && strpos($_SERVER['HTTP_ACCEPT_ENCODING'], 'gzip') !== false;
+}
 
+function bwp_cached_pages_count() {
+    $cache_directory = optifer_cache . DIRECTORY_SEPARATOR . 'html';
+    $cache_files = glob($cache_directory . DIRECTORY_SEPARATOR . "*.html");
+    return count($cache_files);
+}
 
+function bwp_wp_remote_get($url, $args = array()) {
+    // Default arguments
+    $defaults = array(
+        'headers' => array(
+            'User-Agent' => 'BerqWP Bot', // Customize user agent if needed
+        ),
+    );
+
+    // Merge provided arguments with defaults
+    $args = wp_parse_args($args, $defaults);
+
+    if (empty($args['timeout'])) {
+        $args['timeout'] = 30;
+    }
+
+    // Initialize cURL session
+    $ch = curl_init();
+
+    // Set the URL
+    curl_setopt($ch, CURLOPT_URL, $url);
+
+    // Set to return the transfer as a string
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+
+    // Set timeout in seconds
+    curl_setopt($ch, CURLOPT_TIMEOUT, $args['timeout']);
+
+    // Set the user-agent
+    curl_setopt($ch, CURLOPT_USERAGENT, $args['headers']['User-Agent']);
+
+    // Include header in the output
+    curl_setopt($ch, CURLOPT_HEADER, true);
+
+    // Execute the request
+    $response = curl_exec($ch);
+
+    // Check for errors
+    if (curl_errno($ch)) {
+        $error_message = curl_error($ch);
+        curl_close($ch);
+        return new WP_Error('curl_error', $error_message);
+    }
+
+    // Close cURL session
+    curl_close($ch);
+
+    // Separate headers and body
+    list($headers, $body) = explode("\r\n\r\n", $response, 2);
+
+    // Parse headers into array
+    $header_lines = explode("\r\n", $headers);
+    $headers = array();
+    foreach ($header_lines as $line) {
+        $parts = explode(':', $line, 2);
+        if (count($parts) == 2) {
+            $headers[trim($parts[0])] = trim($parts[1]);
+        }
+    }
+
+    // Construct response array similar to wp_remote_get
+    $response = array(
+        'headers' => $headers,
+        'body' => $body,
+        'response' => array(
+            'code' => curl_getinfo($ch, CURLINFO_HTTP_CODE),
+            'message' => curl_getinfo($ch, CURLINFO_HTTP_CODE),
+        ),
+        'cookies' => array(),
+        'filename' => '',
+    );
+
+    return $response;
+}

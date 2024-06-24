@@ -3,7 +3,7 @@
  * Plugin Name:       BerqWP
  * Plugin URI:        https://berqwp.com
  * Description:       Automated Core Web Vitals Solution For WordPress. Optimize user experience, SEO and your growth.
- * Version:           1.7.1
+ * Version:           1.7.2
  * Requires at least: 5.3
  * Requires PHP:      7.4
  * Author:            Berqier Ltd
@@ -29,7 +29,7 @@ if (class_exists('berqWP')) {
 }
 
 if (!defined('BERQWP_VERSION')) {
-	define('BERQWP_VERSION', '1.7.1');
+	define('BERQWP_VERSION', '1.7.2');
 }
 
 if (!defined('optifer_PATH')) {
@@ -105,21 +105,7 @@ function berqwp_activation()
 	$dropin_file = ABSPATH . 'wp-content/advanced-cache.php';
 
 	// Dynamically create the drop-in file
-	$dropin_content = <<<EOD
-<?php
-/**
- * BerqWP Advanced Cache Drop-in
- */
-
-add_action('wp', function () {
-    if (!is_admin()) {
-        if (class_exists('berqCache')) {
-            \$berqCache = new berqCache();
-            \$berqCache->html_cache();
-        }
-    }
-});
-EOD;
+	$dropin_content = file_get_contents(optifer_PATH . 'advanced-cache.php');
 
 	// Write the drop-in content to the file, replacing any existing file
 	file_put_contents($dropin_file, $dropin_content);

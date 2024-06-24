@@ -22,7 +22,7 @@ if (!defined('ABSPATH'))
     </style>
     <div id="berqwp-license-activation">
         <div class="berq-info-box">
-            <h3 class="berq-box-title"><?php _e('BerqWP License Activation', 'searchpro'); ?></h3>
+            <!-- <h3 class="berq-box-title"><?php _e('BerqWP License Activation', 'searchpro'); ?></h3> -->
             <div class="berq-box-content">
                 <?php if (!$this->is_key_verified) { ?>
                 

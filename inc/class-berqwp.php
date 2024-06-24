@@ -69,7 +69,8 @@ if (!class_exists('berqWP')) {
 			
 			$url = get_option('berqwp_enable_sandbox') ? get_site_url().'/?berqwp' : get_site_url();
 		
-			$response = wp_remote_get($url);
+			// $response = wp_remote_get($url);
+			$response = bwp_wp_remote_get($url);
 		
 			if (is_array($response) && !is_wp_error($response)) {
 				$html = wp_remote_retrieve_body($response);
@@ -337,8 +338,13 @@ if (!class_exists('berqWP')) {
 		function berq_post_types()
 		{
 			// Get post type names
-			$post_type_names = get_post_types(array('public' => true), 'names');
+			$post_type_names = get_post_types(array(
+				'public' => true,
+				'exclude_from_search' => false,
+			), 'names');
 			unset($post_type_names['attachment']);
+
+			// var_dump($post_type_names);
 
 			// Modify which post types to optimize
 			$post_type_names = apply_filters( 'berqwp_post_types', $post_type_names );
@@ -373,28 +379,50 @@ if (!class_exists('berqWP')) {
 			
 			global $berq_log;
 			$transient_key = 'berq_lic_response_cache'; // Set a unique key for the transient
-
-			// Check if the response is already cached
-			$cached_response = get_transient($transient_key);
-
+			
 			if ($action !== 'slm_check') {
 				delete_transient( $transient_key );
 			}
 
-			if ((false === $cached_response && $action == 'slm_check') || $action !== 'slm_check') {
+			// Check if the response is already cached
+			$cached_response = get_transient($transient_key);
+
+
+			if (false === $cached_response) {
 				// If not cached, perform the API request
 
 				$berq_log->info('Checking the license key.');
 
 				$api_params = array(
+					'registered_domain' => $_SERVER['SERVER_NAME'],
 					'slm_action' => $action,
 					'secret_key' => BERQ_SECRET,
 					'license_key' => $license_key,
-					'registered_domain' => $_SERVER['SERVER_NAME'],
 				);
 
+				$endpoint_url = esc_url(add_query_arg($api_params, BERQ_SERVER));
+
+				$args = array(
+					'method' => 'POST',  // Only POST works for unknown reason
+					'timeout' => 30,
+					'redirection' => 5,
+					'blocking' => true,
+					'headers' => array(
+						'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+						'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8',
+						'Accept-Encoding' => 'gzip, deflate, br',
+						'Accept-Language' => 'en-US,en;q=0.9',
+						'Connection' => 'keep-alive',
+						'Referer' => 'https://berqwp.com/',  // Adjust based on actual referer
+					),
+					'cookies' => array(),
+					'sslverify' => false,  // Disable SSL verification (for debugging purposes)
+				);
+			
+				$response = wp_remote_request(add_query_arg($api_params, BERQ_SERVER), $args);
+
 				// Send query to the license manager server
-				$response = (array) wp_remote_get(add_query_arg($api_params, BERQ_SERVER), array('timeout' => 20, 'sslverify' => false));
+				// $response = (array) wp_remote_post($endpoint_url, array('timeout' => 20, 'sslverify' => false));
 
 				// if wp_remote_get didn't work
 				if (is_array($response) && empty($response['body'])) {
@@ -416,27 +444,30 @@ if (!class_exists('berqWP')) {
 					$context = stream_context_create($context_options);
 
 					// Make the GET request
-					$response = json_decode(file_get_contents(add_query_arg($api_params, BERQ_SERVER), false, $context));
+					$response = json_decode(file_get_contents($endpoint_url, false, $context));
 				}
 
 				if (is_array($response)) {
 					$cached_response = json_decode($response['body']);
 
-					if ($action == 'slm_check') {
+					if ($action == 'slm_check' && !empty($cached_response) && $cached_response->result == 'success' && $cached_response->status == 'active') {
 						// Cache the response for 10 hours
 						set_transient($transient_key, $cached_response, 10 * HOUR_IN_SECONDS);
 					}
+
 				} else {
 					$cached_response = $response;
 
-					if ($action == 'slm_check') {
+					if ($action == 'slm_check' && !empty($cached_response) && $cached_response->result == 'success' && $cached_response->status == 'active') {
 						// Cache the empty or non-array response for a shorter duration (e.g., 1 hour)
 						set_transient($transient_key, $cached_response, 1 * HOUR_IN_SECONDS);
 					}
+
 				}
+			} else {
+				$berq_log->info('Delivering license key object from the transient cache.');
 			}
 
-			$berq_log->info('Delivering license key object from the transient cache.');
 
 			// Return the cached response
 			return $cached_response;
@@ -521,12 +552,18 @@ if (!class_exists('berqWP')) {
 
 		function admin_page()
 		{
-			require_once optifer_PATH . 'admin/admin-page.php';
+			if ($this->is_key_verified) {
+				require_once optifer_PATH . 'admin/admin-page.php';
+			} else {
+				require_once optifer_PATH . 'admin/intro-page.php';
+
+			}
 
 		}
 
 
 	}
 
+	global $berqWP;
 	$berqWP = new berqWP();
 }

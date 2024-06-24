@@ -18,7 +18,7 @@ $url_lines = implode("\n", $exclude_urls);
             </h3>
             <div class="berq-box-content">
                 <p>
-                    <?php _e('Enter external JavaScript & CSS file URLs to exclude from optimization, one URL per line.', 'searchpro'); ?>
+                    <?php _e('Enter external JavaScript & CSS file URLs to exclude from optimization, one URL per line. Add relative URLs or filenames with no query parameters, like /wp-includes/js/jquery/jquery.min.js', 'searchpro'); ?>
                 </p>
                 <textarea name="berq_exclude_js_css" cols="30" rows="10"><?php echo esc_textarea($url_lines); ?></textarea>
             </div>
