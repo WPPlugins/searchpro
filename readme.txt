@@ -2,8 +2,8 @@
 Contributors: thevisionofhamza
 Tags: core web vitals, cache, cdn, critical css, speed
 Requires at least: 5.3
-Tested up to: 6.5.2
-Stable tag: 1.7.2
+Tested up to: 6.5.5
+Stable tag: 1.7.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -52,11 +52,11 @@ BerqWP automatically applies all modern speed optimization techniques recommende
 
 - **Fonts Optimization:** BerqWP prioritizes your website's fonts, freeing up bandwidth to download other important assets on a slow network connection.
 
-- **BerqWP CDN**: Deliver static files such as images, CSS, JavaScript, and web fonts at lightning speed from our 300 global points of presence (PoPs) for all websites using our BerqWP Premium.
+- **BerqWP CDN**: Deliver static files such as images, CSS, JavaScript, and web fonts at lightning speed from our 300 global points of presence (PoPs) for all websites.
 
-- **JavaScript Optimization**: BerqWP Premium offers specialized JavaScript optimization features, including JS delay and JS defer. It provides three distinct JavaScript optimization modes to address Core Web Vitals issues, such as render blocking. BerqWP Premium ensures that your website not only passes Core Web Vitals but also achieves a speed score of 90+ for both mobile and desktop.
+- **JavaScript Optimization**: BerqWP offers specialized JavaScript optimization features, including JS delay and JS defer. It provides three distinct JavaScript optimization modes to address Core Web Vitals issues, such as render blocking. BerqWP Premium ensures that your website not only passes Core Web Vitals but also achieves a speed score of 90+ for both mobile and desktop.
 
-- **Web Vitals Analytics:** With BerqWP Premium, you gain access to our Web Vitals Analytics on the BerqWP website. It enables you to track and monitor core web vitals and the website performance experienced by actual visitors.
+- **Web Vitals Analytics:** With BerqWP, you gain access to our Web Vitals Analytics on the BerqWP website. It enables you to track and monitor core web vitals and the website performance experienced by actual visitors.
 
 - **Much more!**
 
@@ -155,6 +155,9 @@ No worries, we have a dedicated support team ready to help you with any assistan
 5. BerqWP speed optimization results comparison.
 
 == Changelog ==
+
+= 1.7.3 =
+* [Bug] Fixed blank cache delivery on LiteSpeed webserver.
 
 = 1.7.2 =
 * [Enhancement] Added GZip compression for cache files, reducing cache file size by up to 70% and improving server response time.

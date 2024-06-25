@@ -906,7 +906,7 @@ if (!class_exists('berqCache')) {
                     // Hook to modify cache lifespan
                     $cache_life_span = apply_filters('berqwp_cache_lifespan', $cache_life_span);
                     
-                    if (bwp_is_gzip_supported() && file_exists($cache_directory . $cache_key . '.gz')) {
+                    if (bwp_is_gzip_supported() && file_exists($cache_directory . $cache_key . '.gz') && !bwp_is_openlitespeed_server()) {
                         $cache_file = $cache_directory . $cache_key . '.gz';
                         header('Content-Encoding: gzip');
                         header('Content-Type: text/html; charset=UTF-8');
@@ -982,13 +982,16 @@ if (!class_exists('berqCache')) {
                         header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $lastModified) . ' GMT');
                         header('Cache-Control: public, max-age=86400'); // Cache for one day
 
-                        if (bwp_is_gzip_supported() && file_exists($cache_directory . $cache_key . '.gz')) { 
+                        if (bwp_is_gzip_supported() && file_exists($cache_directory . $cache_key . '.gz') && !bwp_is_openlitespeed_server()) { 
                             readgzfile($cache_file);
-                        } else {
-                            readfile($cache_file);
+                            exit();
                         }
 
-                        exit();
+                        if (file_exists($cache_file)) {
+                            readfile($cache_file);
+                            exit();
+                        }
+
                     }
                 }
             }

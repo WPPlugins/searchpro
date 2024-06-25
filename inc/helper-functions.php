@@ -504,3 +504,7 @@ function bwp_wp_remote_get($url, $args = array()) {
 
     return $response;
 }
+
+function bwp_is_openlitespeed_server() {
+    return isset($_SERVER['SERVER_SOFTWARE']) && strpos($_SERVER['SERVER_SOFTWARE'], 'LiteSpeed') !== false;
+}
