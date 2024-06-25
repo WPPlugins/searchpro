@@ -10,4 +10,4 @@ add_action('wp', function () {
             $berqCache->html_cache();
         }
     }
-}, 2);
+});
