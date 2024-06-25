@@ -3,7 +3,7 @@ Contributors: thevisionofhamza
 Tags: core web vitals, cache, cdn, critical css, speed
 Requires at least: 5.3
 Tested up to: 6.5.5
-Stable tag: 1.7.3
+Stable tag: 1.7.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -156,7 +156,7 @@ No worries, we have a dedicated support team ready to help you with any assistan
 
 == Changelog ==
 
-= 1.7.3 =
+= 1.7.4 =
 * [Bug] Fixed blank cache delivery on LiteSpeed webserver.
 
 = 1.7.2 =
