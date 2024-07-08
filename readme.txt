@@ -3,7 +3,7 @@ Contributors: thevisionofhamza
 Tags: core web vitals, cache, cdn, critical css, speed
 Requires at least: 5.3
 Tested up to: 6.5.5
-Stable tag: 1.7.5
+Stable tag: 1.7.6
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -40,7 +40,7 @@ BerqWP automatically applies all modern speed optimization techniques recommende
 
 - **Image Optimization:** Convert images to the efficient WebP format. WebP conversion can reduce image file sizes by up to 85%.
 
-- **Sandbox Optimization:** Activate sandbox mode to test BerqWP optimizations without impacting actual website visitors".
+- **Sandbox Optimization:** Activate sandbox mode to test BerqWP optimizations without impacting actual website visitors.
 
 - **Lazy Load Images:** Lazy Loading for Images: Load images only when they're in the viewport, allowing other assets to download faster.
 
@@ -155,6 +155,9 @@ No worries, we have a dedicated support team ready to help you with any assistan
 5. BerqWP speed optimization results comparison.
 
 == Changelog ==
+
+= 1.7.6 =
+* [Improvement] Enhanced compatibility with built-in caching systems on SiteGround, Cloudways, and WPEngine.
 
 = 1.7.5 =
 * [Bug] Fixed issue causing blank page cache for gzip-compressed files.

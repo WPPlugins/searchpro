@@ -93,11 +93,11 @@ if (get_option('berq_exclude_urls', []) !== null) {
         $cart_url = wc_get_cart_url();
         $checkout_url = wc_get_checkout_url();
 
-        if (!empty($cart_url) && !in_array($cart_url, $urls)) {
+        if (!empty($cart_url) && !in_array($cart_url, $urls) && trailingslashit($cart_url) !== trailingslashit(home_url())) {
             $urls[] = esc_url($cart_url);
         }
 
-        if (!empty($checkout_url) && !in_array($checkout_url, $urls)) {
+        if (!empty($checkout_url) && !in_array($checkout_url, $urls) && trailingslashit($checkout_url) !== trailingslashit(home_url())) {
             $urls[] = esc_url($checkout_url);
         }
 

@@ -9,6 +9,7 @@ add_action('rest_api_init', function () {
         array(
             'methods' => 'POST',
             'callback' => [$this, 'get_media_ids'],
+            'permission_callback' => '__return_true',
         )
     );
 
@@ -18,6 +19,7 @@ add_action('rest_api_init', function () {
         array(
             'methods' => 'POST',
             'callback' => [$this, 'optimize_images'],
+            'permission_callback' => '__return_true',
         )
     );
 
@@ -27,6 +29,7 @@ add_action('rest_api_init', function () {
         array(
             'methods' => 'POST',
             'callback' => [$this, 'delete_images'],
+            'permission_callback' => '__return_true',
         )
     );
 
@@ -36,6 +39,7 @@ add_action('rest_api_init', function () {
         array(
             'methods' => 'POST',
             'callback' => [$this, 'clear_cache'],
+            'permission_callback' => '__return_true',
         )
     );
 
@@ -45,6 +49,7 @@ add_action('rest_api_init', function () {
         array(
             'methods' => 'POST',
             'callback' => [$this, 'warmup_cache'],
+            'permission_callback' => '__return_true',
         )
     );
 
@@ -54,6 +59,7 @@ add_action('rest_api_init', function () {
         array(
             'methods' => 'POST',
             'callback' => [$this, 'store_webp'],
+            'permission_callback' => '__return_true',
         )
     );
 
@@ -63,6 +69,7 @@ add_action('rest_api_init', function () {
         array(
             'methods' => 'POST',
             'callback' => [$this, 'store_cache'],
+            'permission_callback' => '__return_true',
         )
     );
 
@@ -72,6 +79,7 @@ add_action('rest_api_init', function () {
         array(
             'methods' => 'POST',
             'callback' => [$this, 'store_javascript_cache'],
+            'permission_callback' => '__return_true',
         )
     );
     

@@ -464,9 +464,10 @@ if (!class_exists('berqCache')) {
 
         function __construct()
         {
+
             add_filter( 'berqwp_ignored_urls_params', [$this, 'ingore_tracking_params'] );
 
-            $this->cache_file = berqwp_current_page_cache_file();
+            // $this->cache_file = berqwp_current_page_cache_file();
 
             // clear cache after migration
             if (get_option('berqwp_site_url', home_url()) !== home_url()) {
@@ -480,7 +481,8 @@ if (!class_exists('berqCache')) {
                 update_option('berqwp_site_url', home_url());
             }
 
-            if (!defined('WP_CACHE') || (defined('WP_CACHE') && !WP_CACHE)) {
+            global $berqwp_is_dropin;
+            if (empty($berqwp_is_dropin)) {
                 add_action('wp', [$this, 'html_cache'], 2);
             }
 
@@ -560,10 +562,12 @@ if (!class_exists('berqCache')) {
                 wp_reset_postdata();
 
             }
+
         }
 
         function warmup_queue()
         {
+
             if (!file_exists(ABSPATH . 'wp-content/advanced-cache.php')) {
                 // Specify the drop-in file path
                 $dropin_file = ABSPATH . 'wp-content/advanced-cache.php';
@@ -582,7 +586,6 @@ if (!class_exists('berqCache')) {
                 }
             }
 
-            // if (!get_transient('berqwp_doing_cache_warmup')) {
             if (false === as_has_scheduled_action('warmup_cache_by_slug')) {
                 $post_types = get_option('berqwp_optimize_post_types');
 
@@ -606,8 +609,10 @@ if (!class_exists('berqCache')) {
                 for ($page = 1; $page <= $total_pages; $page++) {
                     as_schedule_single_action(time() + (80 * $page), 'warmup_cache_by_slug', array($page));
                 }
+
+                wp_reset_postdata();
             }
-            // }
+
 
 
         }
@@ -950,17 +955,6 @@ if (!class_exists('berqCache')) {
                 $etag = md5_file($cache_file);
                 header('ETag: ' . $etag);
 
-                // if (isset($_SERVER['HTTP_IF_NONE_MATCH']) && $_SERVER['HTTP_IF_NONE_MATCH'] === $etag) {
-                //     // The client's cache is still valid, respond with a 304 Not Modified
-                //     header('HTTP/1.1 304 Not Modified');
-                // } else {
-                //     // Set other headers and output the content as before
-                //     header('Last-Modified: ' . gmdate('D, d M Y H:i:s', filemtime($cache_file)) . ' GMT');
-                //     header('Cache-Control: public, max-age=3600');
-                //     readfile($cache_file);
-                //     exit();
-                // }
-
                 // Check if the client has a cached copy and if it's still valid using ETag
                 if (isset($_SERVER['HTTP_IF_NONE_MATCH']) && $_SERVER['HTTP_IF_NONE_MATCH'] === $etag) {
                     // The client's cache is still valid based on ETag, respond with a 304 Not Modified
@@ -982,11 +976,6 @@ if (!class_exists('berqCache')) {
                         header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $lastModified) . ' GMT');
                         header('Cache-Control: public, max-age=86400'); // Cache for one day
 
-                        // var_dump($cache_file);
-                        // if (bwp_is_gzip_supported() && file_exists($cache_directory . $cache_key . '.gz') && !bwp_is_openlitespeed_server() && function_exists('readgzfile')) { 
-                        //     // readgzfile($cache_file);
-                        //     // exit();
-                        // }
 
                         if (file_exists($cache_file)) {
                             readfile($cache_file);

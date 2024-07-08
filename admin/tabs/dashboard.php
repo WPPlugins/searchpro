@@ -9,16 +9,11 @@ if (!defined('ABSPATH')) exit;
         </div>
             
     </div>
-    <?php if (!$this->is_key_verified) { ?>
-    <div class="berq-info-box unlock-js-optimization">
-        <h3><?php _e('🚀 Unlock Full Potential with BerqWP Premium!', 'searchpro'); ?></h3>
-        <p><?php _e('While BerqWP free version offers fantastic features, our premium version enhances performance even further with <b>JavaScript Optimization</b>. Boost speed, improve SEO, and deliver a seamless user experience.', 'searchpro'); ?></p>
-        <a href="https://berqwp.com/" target="_blank" class="upgrade-btn"><?php _e('Unlock 90+ Mobile & Desktop Score', 'searchpro'); ?></a>
-    </div>
-    <?php } ?>
+
     <div class="berq-info-box">
         <h3 class="berq-box-title"><?php _e('Optimization Mode', 'searchpro'); ?></h3>
         <div class="berq-box-content">
+            <p style="margin-bottom:20px"><?php _e("Optimization modes are the current settings that allow a user to prioritize website stability or optimization score.", 'searchpro'); ?> <a href="https://berqwp.com/help-center/berqwp-optimization-modes/" target="_blank"><?php _e("Learn more", 'searchpro'); ?></a> </p>
             <div class="optimzation-slider">
                 <input id="berq_opt_mode" name="berq_opt_mode" type="text" value="<?php echo get_option('berq_opt_mode'); ?>" style="display:none" />
             </div>

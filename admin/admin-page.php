@@ -264,6 +264,11 @@ $cached_pages = bwp_cached_pages_count();
                     },
                     success: function (data) {
                         let mobileSpeedScore = data.lighthouseResult.categories.performance.score * 100;
+
+                        if (mobileSpeedScore >= 80 && $('.bwp_feedback')) {
+                            $('.bwp_feedback').show();
+                        }
+
                         if (mobileSpeedScore >= 90) {
                             $('.with-berqwp .berq-speed-score').css('background', `radial-gradient(closest-side, white 79%, transparent 80% 100%), conic-gradient(#2eb91e ${mobileSpeedScore}%, #caffd1 0)`);
                             $('.with-berqwp .berq-speed-score').css('color', '#2eb91e');

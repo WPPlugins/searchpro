@@ -508,3 +508,24 @@ function bwp_wp_remote_get($url, $args = array()) {
 function bwp_is_openlitespeed_server() {
     return isset($_SERVER['SERVER_SOFTWARE']) && strpos($_SERVER['SERVER_SOFTWARE'], 'LiteSpeed') !== false;
 }
+
+function verify_request_origin($request) {
+    // Check the referrer header to ensure the request is coming from the same site
+    $referrer = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '';
+    $site_url = get_site_url();
+
+    // Optionally, check the origin header
+    $origin = isset($_SERVER['HTTP_ORIGIN']) ? $_SERVER['HTTP_ORIGIN'] : '';
+
+    // Ensure the request comes from the same site
+    if (strpos($referrer, $site_url) !== 0 && strpos($origin, $site_url) !== 0) {
+        return new WP_Error('rest_forbidden', esc_html__('You cannot access this resource.', 'searchpro'), array('status' => 403));
+    }
+
+    // Ensure the origin is a subdomain of berqwp.com
+    if (!preg_match('/^https?:\/\/([a-z0-9-]+\.)?berqwp\.com$/', $origin)) {
+        return new WP_Error('rest_forbidden', esc_html__('You cannot access this resource.', 'searchpro'), array('status' => 403));
+    }
+
+    return true;
+}

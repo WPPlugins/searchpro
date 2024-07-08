@@ -104,6 +104,7 @@ if (!class_exists('berqWP')) {
 					}
 				}
 			}
+
 		}
 
 		function activate_license_from_multi_site()
@@ -147,6 +148,7 @@ if (!class_exists('berqWP')) {
 
 		function initialize()
 		{
+
 			// Set default settings
 			require_once optifer_PATH . '/inc/initialize.php';
 
@@ -275,17 +277,20 @@ if (!class_exists('berqWP')) {
 
 		function notices()
 		{
-			// // Save settings from BerqWP admin page
-			// $this->save_settings();
 
-			// if (isset($_GET['page']) && $_GET['page'] == 'berqwp') {
-			// 	$notice = '<div class="notice notice-info is-dismissible">';
-			// 	$notice .= '<p>';
-			// 	$notice .= __('🎉 <b>Loving BerqWP\'s performance? 🚀</b> Show some love and help us grow 👉 - <a href="https://wordpress.org/support/plugin/searchpro/reviews/#new-post" target="_blank">Rate BerqWP Plugin</a>. Your insights shape our journey.', 'searchpro');
-			// 	$notice .= '</p>';
-			// 	$notice .= '</div>';
-			// 	echo $notice;
-			// }
+			if (isset($_GET['dismiss_feedback'])) {
+				set_transient( 'bqwp_hide_feedback_notice', true, WEEK_IN_SECONDS );
+			}
+
+			if (isset($_GET['page']) && $_GET['page'] == 'berqwp' && !get_transient( 'bqwp_hide_feedback_notice' )) {
+				$notice = '<div class="notice notice-info bwp_feedback" style="display:none">';
+				$notice .= '<p>';
+				$notice .= __('🎉 <b>Loving BerqWP\'s performance? 🚀</b> Show some love and help us grow 👉 - <a href="https://wordpress.org/support/plugin/searchpro/reviews/#new-post" target="_blank">Rate BerqWP Plugin</a>. Your insights shape our journey.', 'searchpro');
+				$notice .= '<a href="'.get_admin_url().'admin.php?page=berqwp&dismiss_feedback" style="display: table;margin-left: auto;color: #212121;">Dismiss</a>';
+				$notice .= '</p>';
+				$notice .= '</div>';
+				echo $notice;
+			}
 
 			if (berq_is_localhost()) {
 				?>
@@ -451,8 +456,8 @@ if (!class_exists('berqWP')) {
 					$cached_response = json_decode($response['body']);
 
 					if ($action == 'slm_check' && !empty($cached_response) && $cached_response->result == 'success' && $cached_response->status == 'active') {
-						// Cache the response for 10 hours
-						set_transient($transient_key, $cached_response, 10 * HOUR_IN_SECONDS);
+						// Cache the response for 48 hours
+						set_transient($transient_key, $cached_response, 48 * HOUR_IN_SECONDS);
 					}
 
 				} else {

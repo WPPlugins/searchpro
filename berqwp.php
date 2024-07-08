@@ -3,7 +3,7 @@
  * Plugin Name:       BerqWP
  * Plugin URI:        https://berqwp.com
  * Description:       Automated Core Web Vitals Solution For WordPress. Optimize user experience, SEO and your growth.
- * Version:           1.7.5
+ * Version:           1.7.6
  * Requires at least: 5.3
  * Requires PHP:      7.4
  * Author:            Berqier Ltd
@@ -12,8 +12,7 @@
  * Domain Path:       /languages
  */
 
-if (!defined('ABSPATH'))
-	exit;
+if (!defined('ABSPATH')) exit;
 
 if (class_exists('berqWP')) {
 	include_once(ABSPATH . 'wp-admin/includes/plugin.php');
@@ -29,7 +28,7 @@ if (class_exists('berqWP')) {
 }
 
 if (!defined('BERQWP_VERSION')) {
-	define('BERQWP_VERSION', '1.7.5');
+	define('BERQWP_VERSION', '1.7.6');
 }
 
 if (!defined('optifer_PATH')) {
@@ -82,9 +81,9 @@ if (get_option('berqwp_enable_sandbox') == 1 && !isset($_GET['berqwp']) && !is_a
 }
 
 
+require_once optifer_PATH . '/inc/class-MemoryLeakDetector.php';
 require_once optifer_PATH . '/vendor/autoload.php';
 require_once optifer_PATH . '/vendor/woocommerce/action-scheduler/action-scheduler.php';
-// require_once optifer_PATH . '/inc/caching-rules.php';
 require_once optifer_PATH . '/inc/class-berqlogs.php';
 require_once optifer_PATH . '/inc/helper-functions.php';
 require_once optifer_PATH . '/inc/classs-http.php';

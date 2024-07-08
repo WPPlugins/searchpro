@@ -4,6 +4,13 @@ if (!defined('ABSPATH')) {
 }
 
 $js_urls = $request->get_param('js_urls');
+$license_key_hash = sanitize_text_field($request->get_param('license_key_hash'));
+
+if (empty($license_key_hash) || $license_key_hash !== md5(get_option('berqwp_license_key'))) {
+    global $berq_log;
+    $berq_log->error("Exiting... Invalid license key.");
+    return;
+}
 
 if (empty($js_urls)) {
     return new WP_REST_Response('No JavaScript URLs provided.', 400);
@@ -27,6 +34,8 @@ foreach ($js_urls as $js_url) {
 
     // Save the content to the cache directory
     file_put_contents($file_path, $content);
+
+    unset($content, $response);
 
     $return_url[md5($js_url)] = get_site_url() . '/wp-content/cache/berqwp/js/' . md5($js_url) . '_' . $file_name;
     

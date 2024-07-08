@@ -12,7 +12,6 @@ class bwp_multi_http
 
     public function addRequest($method, $url, $data = null)
     {
-        error_log("curl_" . extension_loaded('curl'));
         $this->requests[] = array(
             'method' => $method,
             'url' => $url,

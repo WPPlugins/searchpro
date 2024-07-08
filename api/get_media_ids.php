@@ -32,3 +32,5 @@ foreach ($attachments as $attachment) {
 }
 
 echo json_encode($ids);
+
+unset($attachments, $ids);

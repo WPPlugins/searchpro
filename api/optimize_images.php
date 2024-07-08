@@ -20,3 +20,5 @@ foreach ($images as $image_id) {
 }
 
 echo json_encode([$done]);
+
+unset($images);
