@@ -3,7 +3,7 @@ Contributors: thevisionofhamza
 Tags: core web vitals, cache, cdn, critical css, speed
 Requires at least: 5.3
 Tested up to: 6.5.5
-Stable tag: 1.7.6
+Stable tag: 1.7.7
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -155,6 +155,9 @@ No worries, we have a dedicated support team ready to help you with any assistan
 5. BerqWP speed optimization results comparison.
 
 == Changelog ==
+
+= 1.7.7 =
+* [Improvement] Better security, secured API requests.
 
 = 1.7.6 =
 * [Improvement] Enhanced compatibility with built-in caching systems on SiteGround, Cloudways, and WPEngine.

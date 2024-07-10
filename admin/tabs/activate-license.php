@@ -3,7 +3,7 @@ if (!defined('ABSPATH'))
     exit;
 ?>
 <div id="activate-license" style="display:none">
-    <h2 class="berq-tab-title"><?php _e('BerqWP License', 'searchpro'); ?></h2>
+    <h2 class="berq-tab-title"><?php esc_html_e('BerqWP License', 'searchpro'); ?></h2>
     <style>
 
         div#berqwp-license-activation input[type="password"] {
@@ -22,15 +22,15 @@ if (!defined('ABSPATH'))
     </style>
     <div id="berqwp-license-activation">
         <div class="berq-info-box">
-            <!-- <h3 class="berq-box-title"><?php _e('BerqWP License Activation', 'searchpro'); ?></h3> -->
+            <!-- <h3 class="berq-box-title"><?php esc_html_e('BerqWP License Activation', 'searchpro'); ?></h3> -->
             <div class="berq-box-content">
                 <?php if (!$this->is_key_verified) { ?>
                 
-                <input type="password" placeholder="<?php _e('Enter your license key', 'searchpro'); ?>" name="berqwp_license_key">
-                <input type="submit" value="<?php _e('Activate', 'searchpro'); ?>">
+                <input type="password" placeholder="<?php esc_html_e('Enter your license key', 'searchpro'); ?>" name="berqwp_license_key">
+                <input type="submit" value="<?php esc_html_e('Activate', 'searchpro'); ?>">
                 
                 <?php } else { ?>
-                    <input type="submit" name="berq_deactivate_key" value="<?php _e('Deactivate license key', 'searchpro'); ?>" style="background-color:red;">
+                    <input type="submit" name="berq_deactivate_key" value="<?php esc_html_e('Deactivate license key', 'searchpro'); ?>" style="background-color:red;">
                     <!-- <a href="" style="color:red;font-size:16px">Deactivate license key</a> -->
                 <?php } ?>
             </div>
@@ -38,19 +38,19 @@ if (!defined('ABSPATH'))
 
         <?php if ($this->is_key_verified) { ?>
         <div class="berq-info-box">
-            <h3 class="berq-box-title"><?php _e('My Account', 'searchpro'); ?></h3>
+            <h3 class="berq-box-title"><?php esc_html_e('My Account', 'searchpro'); ?></h3>
             <div class="berq-box-content">
                 <?php if ($this->key_response->product_ref !== 'AppSumo Deal') { ?>
                 <p>
-                    <?php _e('License:', 'searchpro'); ?>
-                    <?php echo sanitize_text_field( $this->key_response->product_ref ); ?>
+                    <?php esc_html_e('License:', 'searchpro'); ?>
+                    <?php echo esc_html( $this->key_response->product_ref ); ?>
                 </p>
                 <?php } ?>
-                <p><?php _e('License status:', 'searchpro'); ?>
-                    <?php echo sanitize_text_field( $this->key_response->status ); ?>
+                <p><?php esc_html_e('License status:', 'searchpro'); ?>
+                    <?php echo esc_html( $this->key_response->status ); ?>
                 </p>
-                <p><?php _e('Expiration date:', 'searchpro'); ?>
-                    <?php echo sanitize_text_field( $this->key_response->date_expiry ); ?>
+                <p><?php esc_html_e('Expiration date:', 'searchpro'); ?>
+                    <?php echo esc_html( $this->key_response->date_expiry ); ?>
                 </p>
             </div>
         </div>

@@ -33,7 +33,7 @@ class berqNotifications {
 				$notice .= __($msg, 'searchpro');
 				$notice .= '</p>';
 				$notice .= '</div>';
-				echo $notice;
+				echo wp_kses_post($notice);
 			
             }
 

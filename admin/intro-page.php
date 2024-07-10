@@ -6,7 +6,7 @@ if (!defined('ABSPATH'))
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?php echo optifer_URL . '/admin/css/style.css?v=' . BERQWP_VERSION; ?>">
+<link rel="stylesheet" href="<?php echo esc_attr(optifer_URL . '/admin/css/style.css?v=' . BERQWP_VERSION); ?>">
 
 <div class="wrap">
     <h1 style="display:none">BerqWP</h1>
@@ -21,7 +21,7 @@ if (!defined('ABSPATH'))
         </form>
         <?php
         if (!empty($error)) {
-            echo '<p style="color:red">'.$error.'</p>';
+            echo wp_kses_post('<p style="color:red">'.$error.'</p>');
         }
         ?>
         <p class="license-msg">Create an account to obtain a BerqWP license key.</p>
@@ -48,7 +48,7 @@ if (!defined('ABSPATH'))
         </div>
     </div>
 </div>
-<script src="<?php echo optifer_URL . '/admin/js/bootstrap-slider.js?v=' . BERQWP_VERSION; ?>"></script>
+<script src="<?php echo esc_attr(optifer_URL . '/admin/js/bootstrap-slider.js?v=' . BERQWP_VERSION); ?>"></script>
 <script>
     (function($){
         $(document).ready(function() {

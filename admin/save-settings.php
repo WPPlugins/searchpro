@@ -24,7 +24,7 @@ if (isset($_POST['berqwp_save_nonce'])) {
 
             ?>
             <script>
-                location.href = '<?php echo get_admin_url() . 'admin.php?page=berqwp'; ?>';
+                location.href = '<?php echo esc_html(get_admin_url() . 'admin.php?page=berqwp'); ?>';
             </script>
             <?php
             exit();
@@ -36,7 +36,7 @@ if (isset($_POST['berqwp_save_nonce'])) {
 
             ?>
             <script>
-                location.href = '<?php echo get_admin_url() . 'admin.php?page=berqwp'; ?>';
+                location.href = '<?php echo esc_html(get_admin_url() . 'admin.php?page=berqwp'); ?>';
             </script>
             <?php
             exit();
@@ -173,7 +173,7 @@ if (isset($_POST['berqwp_save_nonce'])) {
 
         ?>
         <script>
-            location.href = '<?php echo get_admin_url() . 'admin.php?page=berqwp'; ?>';
+            location.href = '<?php echo esc_html(get_admin_url() . 'admin.php?page=berqwp'); ?>';
         </script>
         <?php
         exit;
@@ -223,7 +223,7 @@ if (isset($_POST['berqwp_save_nonce'])) {
     
     ?>
         <script>
-            location.href = '<?php echo get_admin_url() . 'admin.php?page=berqwp'; ?>';
+            location.href = '<?php echo esc_html(get_admin_url() . 'admin.php?page=berqwp'); ?>';
         </script>
         <?php
         exit;

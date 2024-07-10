@@ -3,15 +3,10 @@
  * BerqWP Advanced Cache Drop-in
  */
 
-if (!defined('ABSPATH')) {
-    exit;
-}
-
-add_action('wp', function () {
-    if (class_exists('berqCache')) {
+add_action('template_redirect', function () {
+    if (class_exists('berqCache') && !is_admin()) {
         global $berqwp_is_dropin;
         $berqwp_is_dropin = true;
-        header('X-BerqWP: HIT from advanced-cache');
         $berqCache = new berqCache();
         $berqCache->html_cache();
     }

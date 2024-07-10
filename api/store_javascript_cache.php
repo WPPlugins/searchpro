@@ -4,13 +4,6 @@ if (!defined('ABSPATH')) {
 }
 
 $js_urls = $request->get_param('js_urls');
-$license_key_hash = sanitize_text_field($request->get_param('license_key_hash'));
-
-if (empty($license_key_hash) || $license_key_hash !== md5(get_option('berqwp_license_key'))) {
-    global $berq_log;
-    $berq_log->error("Exiting... Invalid license key.");
-    return;
-}
 
 if (empty($js_urls)) {
     return new WP_REST_Response('No JavaScript URLs provided.', 400);

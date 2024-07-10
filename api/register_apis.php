@@ -9,7 +9,7 @@ add_action('rest_api_init', function () {
         array(
             'methods' => 'POST',
             'callback' => [$this, 'get_media_ids'],
-            'permission_callback' => '__return_true',
+            'permission_callback' => 'berq_rest_permission_callback',
         )
     );
 
@@ -19,7 +19,7 @@ add_action('rest_api_init', function () {
         array(
             'methods' => 'POST',
             'callback' => [$this, 'optimize_images'],
-            'permission_callback' => '__return_true',
+            'permission_callback' => 'berq_rest_permission_callback',
         )
     );
 
@@ -29,7 +29,7 @@ add_action('rest_api_init', function () {
         array(
             'methods' => 'POST',
             'callback' => [$this, 'delete_images'],
-            'permission_callback' => '__return_true',
+            'permission_callback' => 'berq_rest_permission_callback',
         )
     );
 
@@ -39,19 +39,20 @@ add_action('rest_api_init', function () {
         array(
             'methods' => 'POST',
             'callback' => [$this, 'clear_cache'],
-            'permission_callback' => '__return_true',
+            'permission_callback' => 'berq_rest_permission_callback',
         )
     );
 
-    register_rest_route(
-        'optifer/v1',
-        '/warmup-cache',
-        array(
-            'methods' => 'POST',
-            'callback' => [$this, 'warmup_cache'],
-            'permission_callback' => '__return_true',
-        )
-    );
+    // Not being used
+    // register_rest_route(
+    //     'optifer/v1',
+    //     '/warmup-cache',
+    //     array(
+    //         'methods' => 'POST',
+    //         'callback' => [$this, 'warmup_cache'],
+    //         'permission_callback' => '__return_true',
+    //     )
+    // );
 
     register_rest_route(
         'optifer/v1',
@@ -59,7 +60,7 @@ add_action('rest_api_init', function () {
         array(
             'methods' => 'POST',
             'callback' => [$this, 'store_webp'],
-            'permission_callback' => '__return_true',
+            'permission_callback' => 'berq_rest_verify_license_callback',
         )
     );
 
@@ -69,7 +70,7 @@ add_action('rest_api_init', function () {
         array(
             'methods' => 'POST',
             'callback' => [$this, 'store_cache'],
-            'permission_callback' => '__return_true',
+            'permission_callback' => 'berq_rest_verify_license_callback',
         )
     );
 
@@ -79,7 +80,7 @@ add_action('rest_api_init', function () {
         array(
             'methods' => 'POST',
             'callback' => [$this, 'store_javascript_cache'],
-            'permission_callback' => '__return_true',
+            'permission_callback' => 'berq_rest_verify_license_callback',
         )
     );
     

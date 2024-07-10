@@ -529,3 +529,28 @@ function verify_request_origin($request) {
 
     return true;
 }
+
+function berq_rest_permission_callback(WP_REST_Request $request) {
+    // Get the nonce from the request
+    $nonce = $request->get_header('X-WP-Nonce');
+
+    // Verify the nonce
+    if (!wp_verify_nonce($nonce, 'wp_rest')) {
+        return new WP_Error('rest_invalid_nonce', __('Invalid nonce', 'searchpro'), array('status' => 403));
+    }
+
+    return true; // Return true to allow the request
+}
+
+function berq_rest_verify_license_callback(WP_REST_Request $request) {
+    $license_key_hash = sanitize_text_field($request->get_param('license_key_hash'));
+
+    if (empty($license_key_hash) || $license_key_hash !== md5(get_option('berqwp_license_key'))) {
+        global $berq_log;
+        $berq_log->error("Exiting... Invalid license key.");
+        return new WP_Error('rest_invalid_nonce', __('Invalid license key', 'searchpro'), array('status' => 403));
+
+    }
+
+    return true; // Return true to allow the request
+}

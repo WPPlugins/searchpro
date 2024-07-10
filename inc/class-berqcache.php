@@ -483,7 +483,7 @@ if (!class_exists('berqCache')) {
 
             global $berqwp_is_dropin;
             if (empty($berqwp_is_dropin)) {
-                add_action('wp', [$this, 'html_cache'], 2);
+                add_action('template_redirect', [$this, 'html_cache'], 2);
             }
 
             // Add clear cache link to admin bar
@@ -823,7 +823,7 @@ if (!class_exists('berqCache')) {
         function html_cache()
         {
             // Check if the current user is logged in or if it's a POST request
-            if (is_user_logged_in() || $_SERVER['REQUEST_METHOD'] === 'POST') {
+            if (is_user_logged_in() || $_SERVER['REQUEST_METHOD'] === 'POST' || is_admin()) {
                 return;
             }
 
@@ -926,15 +926,16 @@ if (!class_exists('berqCache')) {
                         global $berq_log;
                         $startTime = microtime(true);
 
-                        $args = array(
-                            'blocking' => false,
-                            'timeout' => 0.01,
-                            'body' => array(
-                                'slug' => $slug,
-                            ),
-                        );
+                        warmup_cache_by_slug($slug);
+                        // $args = array(
+                        //     'blocking' => false,
+                        //     'timeout' => 0.01,
+                        //     'body' => array(
+                        //         'slug' => $slug,
+                        //     ),
+                        // );
 
-                        wp_remote_post(get_site_url() . '/wp-json/optifer/v1/warmup-cache', $args);
+                        // wp_remote_post(get_site_url() . '/wp-json/optifer/v1/warmup-cache', $args);
 
                         // Get end time
                         $endTime = microtime(true);
@@ -942,7 +943,7 @@ if (!class_exists('berqCache')) {
                         // Calculate runtime in milliseconds
                         $runtime = ($endTime - $startTime) * 1000;
 
-                        $berq_log->info("Requesting cache for $slug took $runtime ms.");
+                        $berq_log->info("Requesting cache for $slug took $runtime ms from frontend.");
 
                     }
 
@@ -954,35 +955,25 @@ if (!class_exists('berqCache')) {
                 $lastModified = filemtime($cache_file);
                 $etag = md5_file($cache_file);
                 header('ETag: ' . $etag);
+                header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $lastModified) . ' GMT');
 
-                // Check if the client has a cached copy and if it's still valid using ETag
-                if (isset($_SERVER['HTTP_IF_NONE_MATCH']) && $_SERVER['HTTP_IF_NONE_MATCH'] === $etag) {
-                    // The client's cache is still valid based on ETag, respond with a 304 Not Modified
+                // Check if the client has a cached copy and if it's still valid using Last-Modified
+                if ((isset($_SERVER['HTTP_IF_MODIFIED_SINCE']) && strtotime($_SERVER['HTTP_IF_MODIFIED_SINCE']) >= $lastModified) || (isset($_SERVER['HTTP_IF_NONE_MATCH']) && $_SERVER['HTTP_IF_NONE_MATCH'] === $etag)) {
+                    // The client's cache is still valid based on Last-Modified, respond with a 304 Not Modified
                     header('HTTP/1.1 304 Not Modified');
                     header('Expires: ' . gmdate('D, d M Y H:i:s') . ' GMT');
                     header('Cache-Control: no-cache, must-revalidate');
+                    exit();
 
                 } else {
-                    // Check if the client has a cached copy and if it's still valid using Last-Modified
-                    if (isset($_SERVER['HTTP_IF_MODIFIED_SINCE']) && strtotime($_SERVER['HTTP_IF_MODIFIED_SINCE']) >= $lastModified) {
-                        // The client's cache is still valid based on Last-Modified, respond with a 304 Not Modified
-                        header('HTTP/1.1 304 Not Modified');
-                        header('Expires: ' . gmdate('D, d M Y H:i:s') . ' GMT');
-                        header('Cache-Control: no-cache, must-revalidate');
 
-                    } else {
+                    header('Cache-Control: public, max-age=86400');
 
-                        // Set other headers and output the content as before
-                        header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $lastModified) . ' GMT');
-                        header('Cache-Control: public, max-age=86400'); // Cache for one day
-
-
-                        if (file_exists($cache_file)) {
-                            readfile($cache_file);
-                            exit();
-                        }
-
+                    if (file_exists($cache_file)) {
+                        readfile($cache_file);
+                        exit();
                     }
+
                 }
             }
 
@@ -1092,7 +1083,7 @@ if (!class_exists('berqCache')) {
                 <div class="notice notice-info is-dismissible">
                     <p>
                         <?php
-                        _e('Cache warmup is in progress... This process could take some time depending on the number of pages on your website.', 'searchpro');
+                        esc_html_e('Cache warmup is in progress... This process could take some time depending on the number of pages on your website.', 'searchpro');
                         ?>
                     </p>
                 </div>
@@ -1103,7 +1094,7 @@ if (!class_exists('berqCache')) {
                 ?>
                 <div class="notice notice-info is-dismissible">
                     <p>
-                        <?php _e('BerqWP is starting cache warmup. Please wait.', 'searchpro'); ?>
+                        <?php esc_html_e('BerqWP is starting cache warmup. Please wait.', 'searchpro'); ?>
                     </p>
                 </div>
                 <?php
@@ -1114,7 +1105,7 @@ if (!class_exists('berqCache')) {
                 ?>
                 <div class="notice notice-success is-dismissible">
                     <p>
-                        <?php _e('The cache has been cleared. Our automatic cache warm-up system will generate the cache. Alternatively, you can
+                        <?php esc_html_e('The cache has been cleared. Our automatic cache warm-up system will generate the cache. Alternatively, you can
                         visit any page to create its cache immediately.', 'searchpro'); ?>
                     </p>
                 </div>

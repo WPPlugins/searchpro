@@ -15,7 +15,7 @@ foreach ($images as $image_id) {
     }
     //catch exception
     catch (Exception $e) {
-        echo 'Message: ' . $e->getMessage();
+        echo wp_kses_post('Message: ' . $e->getMessage());
     }
 }
 

@@ -8,19 +8,19 @@ $cached_pages = bwp_cached_pages_count();
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?php echo optifer_URL . '/admin/css/style.css?v=' . BERQWP_VERSION; ?>">
-<link rel="stylesheet" href="<?php echo optifer_URL . '/admin/css/bootstrap-slider.min.css?v=' . BERQWP_VERSION; ?>">
-<link rel="stylesheet" href="<?php echo optifer_URL . '/admin/css/bootstrap.min.css?v=' . BERQWP_VERSION; ?>">
+<link rel="stylesheet" href="<?php echo esc_attr(optifer_URL . '/admin/css/style.css?v=' . BERQWP_VERSION); ?>">
+<link rel="stylesheet" href="<?php echo esc_attr(optifer_URL . '/admin/css/bootstrap-slider.min.css?v=' . BERQWP_VERSION); ?>">
+<link rel="stylesheet" href="<?php echo esc_attr(optifer_URL . '/admin/css/bootstrap.min.css?v=' . BERQWP_VERSION); ?>">
 
 <div class="wrap">
     <h1 style="display:none">BerqWP</h1>
     <div></div>
     <div class="berqwp-dashbaord">
         <div class="berqwp-header">
-            <img src="<?php echo optifer_URL . '/admin/img/berqwp-logo-light.png'; ?>" alt="BerqWP Logo">
+            <img src="<?php echo esc_attr(optifer_URL . '/admin/img/berqwp-logo-light.png'); ?>" alt="BerqWP Logo">
             <div class="berqwp-header-right">
                 <a href="https://wordpress.org/support/plugin/searchpro/reviews/#new-post" target="_blank" class="berqwp-support">
-                    <?php _e('Write a review', 'searchpro'); ?>
+                    <?php esc_html_e('Write a review', 'searchpro'); ?>
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
                             d="M11.0001 3C10.7349 3 10.4805 3.10536 10.293 3.29289C10.1054 3.48043 10.0001 3.73478 10.0001 4C10.0001 4.26522 10.1054 4.51957 10.293 4.70711C10.4805 4.89464 10.7349 5 11.0001 5H13.5861L7.29308 11.293C7.19757 11.3852 7.12139 11.4956 7.06898 11.6176C7.01657 11.7396 6.98898 11.8708 6.98783 12.0036C6.98668 12.1364 7.01198 12.2681 7.06226 12.391C7.11254 12.5139 7.18679 12.6255 7.28069 12.7194C7.37458 12.8133 7.48623 12.8875 7.60913 12.9378C7.73202 12.9881 7.8637 13.0134 7.99648 13.0123C8.12926 13.0111 8.26048 12.9835 8.38249 12.9311C8.50449 12.8787 8.61483 12.8025 8.70708 12.707L15.0001 6.414V9C15.0001 9.26522 15.1054 9.51957 15.293 9.70711C15.4805 9.89464 15.7349 10 16.0001 10C16.2653 10 16.5197 9.89464 16.7072 9.70711C16.8947 9.51957 17.0001 9.26522 17.0001 9V4C17.0001 3.73478 16.8947 3.48043 16.7072 3.29289C16.5197 3.10536 16.2653 3 16.0001 3H11.0001Z"
@@ -33,7 +33,7 @@ $cached_pages = bwp_cached_pages_count();
                 </a>
                 <?php if ($this->key_response->product_ref !== 'Free Account') { ?>
                     <a href="https://berqwp.com/support/" target="_blank" class="berqwp-support">
-                        <?php _e('Contact support', 'searchpro'); ?>
+                        <?php esc_html_e('Contact support', 'searchpro'); ?>
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
                                 d="M11.0001 3C10.7349 3 10.4805 3.10536 10.293 3.29289C10.1054 3.48043 10.0001 3.73478 10.0001 4C10.0001 4.26522 10.1054 4.51957 10.293 4.70711C10.4805 4.89464 10.7349 5 11.0001 5H13.5861L7.29308 11.293C7.19757 11.3852 7.12139 11.4956 7.06898 11.6176C7.01657 11.7396 6.98898 11.8708 6.98783 12.0036C6.98668 12.1364 7.01198 12.2681 7.06226 12.391C7.11254 12.5139 7.18679 12.6255 7.28069 12.7194C7.37458 12.8133 7.48623 12.8875 7.60913 12.9378C7.73202 12.9881 7.8637 13.0134 7.99648 13.0123C8.12926 13.0111 8.26048 12.9835 8.38249 12.9311C8.50449 12.8787 8.61483 12.8025 8.70708 12.707L15.0001 6.414V9C15.0001 9.26522 15.1054 9.51957 15.293 9.70711C15.4805 9.89464 15.7349 10 16.0001 10C16.2653 10 16.5197 9.89464 16.7072 9.70711C16.8947 9.51957 17.0001 9.26522 17.0001 9V4C17.0001 3.73478 16.8947 3.48043 16.7072 3.29289C16.5197 3.10536 16.2653 3 16.0001 3H11.0001Z"
@@ -46,7 +46,7 @@ $cached_pages = bwp_cached_pages_count();
                     </a>
                 <?php } else { ?>
                     <a href="https://berqwp.com/" target="_blank" class="upgrade-btn">
-                        <?php _e('Upgrade to Premium', 'searchpro'); ?>
+                        <?php esc_html_e('Upgrade to Premium', 'searchpro'); ?>
                     </a>
                 <?php } ?>
             </div>
@@ -54,33 +54,33 @@ $cached_pages = bwp_cached_pages_count();
         <div class="berqwp-dashbord-body">
             <div class="berqwp-tabs">
                 <div class="berqwp-tab active" data-tab="dashboard">
-                    <?php _e('Dashboard', 'searchpro'); ?>
+                    <?php esc_html_e('Dashboard', 'searchpro'); ?>
                     <p>
-                        <?php _e('Flush Cache, Sandbox Mode, Cached Pages', 'searchpro'); ?>
+                        <?php esc_html_e('Flush Cache, Sandbox Mode, Cached Pages', 'searchpro'); ?>
                     </p>
                 </div>
                 <div class="berqwp-tab" data-tab="cache-management">
-                    <?php _e('Cache Management', 'searchpro'); ?>
+                    <?php esc_html_e('Cache Management', 'searchpro'); ?>
                     <p>
-                        <?php _e('Exclude Pages, Ignore URL Parameters', 'searchpro'); ?>
+                        <?php esc_html_e('Exclude Pages, Ignore URL Parameters', 'searchpro'); ?>
                     </p>
                 </div>
                 <div class="berqwp-tab" data-tab="image-optimization">
-                    <?php _e('Image Optimization', 'searchpro'); ?>
+                    <?php esc_html_e('Image Optimization', 'searchpro'); ?>
                     <p>
-                        <?php _e('WebP Images, Image Resize, LazyLoad', 'searchpro'); ?>
+                        <?php esc_html_e('WebP Images, Image Resize, LazyLoad', 'searchpro'); ?>
                     </p>
                 </div>
                 <div class="berqwp-tab" data-tab="script-manager">
-                    <?php _e('Script Manager', 'searchpro'); ?>
+                    <?php esc_html_e('Script Manager', 'searchpro'); ?>
                     <p>
-                        <?php _e('JavaScript Modes, Emojis, YouTube', 'searchpro'); ?>
+                        <?php esc_html_e('JavaScript Modes, Emojis, YouTube', 'searchpro'); ?>
                     </p>
                 </div>
                 <div class="berqwp-tab" data-tab="activate-license">
-                    <?php _e('License', 'searchpro'); ?>
+                    <?php esc_html_e('License', 'searchpro'); ?>
                     <p>
-                        <?php _e('Deactivate License Key', 'searchpro'); ?>
+                        <?php esc_html_e('Deactivate License Key', 'searchpro'); ?>
                     </p>
                 </div>
             </div>
@@ -100,18 +100,23 @@ $cached_pages = bwp_cached_pages_count();
     </div>
 </div>
 <p class="below-settings-panel">Explore <a href="https://berqier.com" target="_blank">Berqier Ltd</a>, the creators of BerqWP. Want to know more? Reach out—we love talking WordPress!</p>
-<script src="<?php echo optifer_URL . '/admin/js/bootstrap-slider.js?v=' . BERQWP_VERSION; ?>"></script>
+<script src="<?php echo esc_attr(optifer_URL . '/admin/js/bootstrap-slider.js?v=' . BERQWP_VERSION); ?>"></script>
 <script>
     (function ($) {
         $(document).ready(function () {
+            let berq_nounce = '<?php echo esc_html(wp_create_nonce('wp_rest')); ?>';
+
             function numberWithCommas(x) {
                 return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
             }
 
             function berq_clear_cache() {
                 $.ajax({
-                    url: '<?php echo get_site_url(); ?>/wp-json/optifer/v1/clear-cache',
+                    url: '<?php echo esc_html(get_site_url()); ?>/wp-json/optifer/v1/clear-cache',
                     method: 'POST',
+                    beforeSend: function(xhr) {
+                        xhr.setRequestHeader('X-WP-Nonce', berq_nounce);
+                    },
                     success: function (response) {
 
                     }
@@ -121,7 +126,7 @@ $cached_pages = bwp_cached_pages_count();
             let opt_slider = new Slider('#berq_opt_mode', {
                 // min: 5, 
                 // max: 30, 
-                value: '<?php echo get_option('berq_opt_mode', 4); ?>',
+                value: '<?php echo esc_html(get_option('berq_opt_mode', 4)); ?>',
                 ticks_labels: ['Basic', 'Medium', 'Blaze', 'Aggressive'],
                 ticks: [1, 2, 3, 4],
                 // ticks_positions: [0, 50, 100],
@@ -208,7 +213,7 @@ $cached_pages = bwp_cached_pages_count();
                 method: 'GET',
                 url: 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed',
                 data: {
-                    url: '<?php echo get_site_url(); ?>?nocache&id=<?php echo uniqid(); ?>',
+                    url: '<?php echo esc_html(home_url()); ?>?nocache&id=<?php echo esc_html(uniqid()); ?>',
                     strategy: 'mobile'
                 },
                 success: function (data) {
@@ -239,6 +244,10 @@ $cached_pages = bwp_cached_pages_count();
                     type: 'POST',
                     data: {
                         action: 'berqwp_fetch_remote_html',
+                        nonce: berq_nounce,
+                    },
+                    beforeSend: function(xhr) {
+                        xhr.setRequestHeader('X-WP-Nonce', berq_nounce);
                     },
                     success: function (data) {
                         // 'data' contains the HTML content from the specified URL
@@ -259,7 +268,7 @@ $cached_pages = bwp_cached_pages_count();
                     method: 'GET',
                     url: 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed',
                     data: {
-                        url: '<?php echo get_option('berqwp_enable_sandbox') ? get_site_url() . '/?berqwp' : get_site_url(); ?>',
+                        url: '<?php echo get_option('berqwp_enable_sandbox') ? esc_html(home_url() . '/?berqwp') : esc_html(home_url()); ?>',
                         strategy: 'mobile'
                     },
                     success: function (data) {
@@ -301,7 +310,10 @@ $cached_pages = bwp_cached_pages_count();
 
             $.ajax({
                 method: 'POST',
-                url: '<?php echo get_site_url(); ?>/wp-json/optifer/v1/media-ids',
+                url: '<?php echo esc_html(get_site_url()); ?>/wp-json/optifer/v1/media-ids',
+                beforeSend: function(xhr) {
+                    xhr.setRequestHeader('X-WP-Nonce', berq_nounce);
+                },
                 success: function (data) {
                     let unoptimized_images = data['unoptimized'];
                     let optimized_images = data['optimized'];
@@ -328,10 +340,10 @@ $cached_pages = bwp_cached_pages_count();
                                 var start = currentBatchIndex * batchSize;
                                 var end = start + batchSize;
                                 var currentBatch = products.slice(start, end);
-                                var url = '<?php echo get_site_url(); ?>/wp-json/optifer/v1/optimize-images';
+                                var url = '<?php echo esc_html(get_site_url()); ?>/wp-json/optifer/v1/optimize-images';
 
                                 if (deleting) {
-                                    var url = '<?php echo get_site_url(); ?>/wp-json/optifer/v1/delete-images';
+                                    var url = '<?php echo esc_html(get_site_url()); ?>/wp-json/optifer/v1/delete-images';
                                 }
 
                                 $.ajax({
@@ -339,6 +351,9 @@ $cached_pages = bwp_cached_pages_count();
                                     method: 'POST',
                                     data: {
                                         images: JSON.stringify(currentBatch)
+                                    },
+                                    beforeSend: function(xhr) {
+                                        xhr.setRequestHeader('X-WP-Nonce', berq_nounce);
                                     },
                                     success: function (response) {
                                         // Handle the successful response from the server
@@ -378,17 +393,17 @@ $cached_pages = bwp_cached_pages_count();
                                     error: function (xhr, status, error) {
                                         loader.hide();
                                         // Handle errors that occur during the AJAX request
-                                        alert('<?php _e("Error: Unable to connect to the server. If the issue persists, please contact our support team.", "searchpro"); ?>');
+                                        alert('<?php esc_html_e("Error: Unable to connect to the server. If the issue persists, please contact our support team.", "searchpro"); ?>');
                                     }
                                 });
                             } else {
                                 loader.hide();
                                 berq_clear_cache();
                                 if (deleting) {
-                                    alert('<?php _e("All WebP images have been deleted.", "searchpro"); ?>');
+                                    alert('<?php esc_html_e("All WebP images have been deleted.", "searchpro"); ?>');
                                     location.reload();
                                 } else {
-                                    alert('<?php _e("Image optimization completed!", "searchpro"); ?>');
+                                    alert('<?php esc_html_e("Image optimization completed!", "searchpro"); ?>');
                                 }
                             }
                         }
@@ -401,7 +416,7 @@ $cached_pages = bwp_cached_pages_count();
                             loader.show();
                             sendBatch(unoptimized_images);
                         } else {
-                            alert('<?php _e("All images have already been optimized for speed.", "searchpro"); ?>');
+                            alert('<?php esc_html_e("All images have already been optimized for speed.", "searchpro"); ?>');
                         }
                     })
 

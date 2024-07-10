@@ -66,8 +66,10 @@ if (!class_exists('berqWP')) {
 		}
 
 		function fetch_remote_html() {
+
+			check_ajax_referer('wp_rest', 'nonce');
 			
-			$url = get_option('berqwp_enable_sandbox') ? get_site_url().'/?berqwp' : get_site_url();
+			$url = get_option('berqwp_enable_sandbox') ? home_url().'/?berqwp' : home_url();
 		
 			// $response = wp_remote_get($url);
 			$response = bwp_wp_remote_get($url);
@@ -126,7 +128,7 @@ if (!class_exists('berqWP')) {
 					if (is_admin()) {
 						?>
 						<div class="notice notice-success is-dismissible">
-							<?php _e('The BerqWP license has been activated for your parent multisite.', 'searchpro'); ?>
+							<?php esc_html_e('The BerqWP license has been activated for your parent multisite.', 'searchpro'); ?>
 						</div>
 						<?php
 					}
@@ -137,7 +139,7 @@ if (!class_exists('berqWP')) {
 					if (is_admin()) {
 						?>
 						<div class="notice notice-error is-dismissible">
-							<?php echo $error; ?>
+							<?php echo esc_html($error); ?>
 						</div>
 						<?php
 
@@ -286,17 +288,17 @@ if (!class_exists('berqWP')) {
 				$notice = '<div class="notice notice-info bwp_feedback" style="display:none">';
 				$notice .= '<p>';
 				$notice .= __('🎉 <b>Loving BerqWP\'s performance? 🚀</b> Show some love and help us grow 👉 - <a href="https://wordpress.org/support/plugin/searchpro/reviews/#new-post" target="_blank">Rate BerqWP Plugin</a>. Your insights shape our journey.', 'searchpro');
-				$notice .= '<a href="'.get_admin_url().'admin.php?page=berqwp&dismiss_feedback" style="display: table;margin-left: auto;color: #212121;">Dismiss</a>';
+				$notice .= '<a href="'.get_admin_url().'admin.php?page=berqwp&dismiss_feedback" style="display: table;margin-left: auto;color: #212121;display: table;">Dismiss</a>';
 				$notice .= '</p>';
 				$notice .= '</div>';
-				echo $notice;
+				echo wp_kses_post($notice);
 			}
 
 			if (berq_is_localhost()) {
 				?>
 				<div class="notice notice-warning">
 					<?php
-					_e("<p><b>Localhost Detected:</b> BerqWP doesn't operate in a localhost environment.</p>", 'searchpro');
+					echo wp_kses_post(__("<p><b>Localhost Detected:</b> BerqWP doesn't operate in a localhost environment.</p>", 'searchpro'));
 					?>
 				</div>
 				<?php
@@ -323,7 +325,7 @@ if (!class_exists('berqWP')) {
 					grid-template-columns: auto min-content;
 				}</style>";
 				echo '<div class="notice notice-error berqwp-plugin-conflict">';
-				echo __('<p><strong>BerqWP Plugin Conflict:</strong> The following plugins have a same nature as BerqWP plugin. Having multiple plugins of the same type can cause unexpected results.</p>', 'searchpro');
+				echo wp_kses_post(__('<p><strong>BerqWP Plugin Conflict:</strong> The following plugins have a same nature as BerqWP plugin. Having multiple plugins of the same type can cause unexpected results.</p>', 'searchpro'));
 				?>
 				<form action="<?php echo esc_url(get_site_url() . add_query_arg($_GET)); ?>" method="post">
 
@@ -335,7 +337,7 @@ if (!class_exists('berqWP')) {
 					<input type="submit" class="button-secondary alignright" value="Deactivate Conflicting Plugins">
 				</form>
 				<?php
-				echo "<ul>$plugins_to_deactivate</ul>";
+				echo wp_kses_post("<ul>$plugins_to_deactivate</ul>");
 				echo '</div>';
 			}
 		}

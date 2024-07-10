@@ -31,7 +31,7 @@ if (!defined('ABSPATH')) exit;
         <h1>BerqWP License Activation</h1>
         <?php
         if (!empty($error)) {
-            echo '<p style="color:red">'.$error.'</p>';
+            echo wp_kses_post('<p style="color:red">'.$error.'</p>');
         }
         ?>
         <form action="" method="post">
