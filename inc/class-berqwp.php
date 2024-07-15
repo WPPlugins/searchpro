@@ -84,31 +84,6 @@ if (!class_exists('berqWP')) {
 			die(); // Always exit in AJAX functions
 		}
 
-		function disable_advanced_cache()
-		{
-			// Disable advanced-cache.php
-			$wordpressContentPath = WP_CONTENT_DIR;
-			$cacheFileName = 'advanced-cache.php';
-			$cacheFilePath = $wordpressContentPath . '/' . $cacheFileName;
-
-			// Check if advanced-cache.php exists
-			if (file_exists($cacheFilePath)) {
-				// Disable by renaming the file
-				$newCacheFileName = 'advanced-cache-disabled.php';
-				$newCacheFilePath = $wordpressContentPath . '/' . $newCacheFileName;
-
-				// Rename the file
-				if (rename($cacheFilePath, $newCacheFilePath)) {
-
-					// Optionally, you may want to clear any opcode cache if in use
-					if (function_exists('opcache_invalidate')) {
-						opcache_invalidate($newCacheFilePath, true);
-					}
-				}
-			}
-
-		}
-
 		function activate_license_from_multi_site()
 		{
 			if (berq_is_localhost()) {
@@ -153,8 +128,6 @@ if (!class_exists('berqWP')) {
 
 			// Set default settings
 			require_once optifer_PATH . '/inc/initialize.php';
-
-			// $this->disable_advanced_cache();
 
 			// Activate the license from parent site
 			if (defined('BERQWP_LICENSE_KEY')) {
@@ -288,7 +261,7 @@ if (!class_exists('berqWP')) {
 				$notice = '<div class="notice notice-info bwp_feedback" style="display:none">';
 				$notice .= '<p>';
 				$notice .= __('🎉 <b>Loving BerqWP\'s performance? 🚀</b> Show some love and help us grow 👉 - <a href="https://wordpress.org/support/plugin/searchpro/reviews/#new-post" target="_blank">Rate BerqWP Plugin</a>. Your insights shape our journey.', 'searchpro');
-				$notice .= '<a href="'.get_admin_url().'admin.php?page=berqwp&dismiss_feedback" style="display: table;margin-left: auto;color: #212121;display: table;">Dismiss</a>';
+				$notice .= '<a href="'.get_admin_url().'admin.php?page=berqwp&dismiss_feedback" style="display: table;margin-left: 50px;color: #212121;display: table;">Dismiss</a>';
 				$notice .= '</p>';
 				$notice .= '</div>';
 				echo wp_kses_post($notice);

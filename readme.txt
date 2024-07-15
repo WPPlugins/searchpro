@@ -1,14 +1,14 @@
-=== BerqWP - Core Web Vitals & PageSpeed Optimization Using Cloud ===
+=== BerqWP - Automated All-In-One PageSpeed Optimization Plugin for Core Web Vitals, Cache, CDN, Images, CSS, and JavaScript ===
 Contributors: thevisionofhamza
 Tags: core web vitals, cache, cdn, critical css, speed
 Requires at least: 5.3
 Tested up to: 6.5.5
-Stable tag: 1.7.7
+Stable tag: 1.7.8
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Automatically pass core web vitals for WordPress and boost speed score to 90+ for mobile and desktop.
+Automatically pass Core Web Vitals for WordPress and boost your speed score to 90+ for both mobile and desktop without any technical skills.
 
 == Description ==
 
@@ -18,6 +18,7 @@ BerqWP automatically applies all modern speed optimization techniques recommende
 
 ## Why do people love BerqWP?
 
+- **BerqWP automatically applies Google (web.dev) recommended optimizations to your website.**
 - **100% automatic (no configuration needed)**
 - **100% SEO friendly**
 - **Passes Core Web Vitals assessment**
@@ -54,7 +55,7 @@ BerqWP automatically applies all modern speed optimization techniques recommende
 
 - **BerqWP CDN**: Deliver static files such as images, CSS, JavaScript, and web fonts at lightning speed from our 300 global points of presence (PoPs) for all websites.
 
-- **JavaScript Optimization**: BerqWP offers specialized JavaScript optimization features, including JS delay and JS defer. It provides three distinct JavaScript optimization modes to address Core Web Vitals issues, such as render blocking. BerqWP Premium ensures that your website not only passes Core Web Vitals but also achieves a speed score of 90+ for both mobile and desktop.
+- **JavaScript Optimization**: BerqWP offers specialized JavaScript optimization features, including JS delay and JS defer. It provides three distinct JavaScript optimization modes to address Core Web Vitals issues, such as render blocking. BerqWP ensures that your website not only passes Core Web Vitals but also achieves a speed score of 90+ for both mobile and desktop.
 
 - **Web Vitals Analytics:** With BerqWP, you gain access to our Web Vitals Analytics on the BerqWP website. It enables you to track and monitor core web vitals and the website performance experienced by actual visitors.
 
@@ -155,6 +156,10 @@ No worries, we have a dedicated support team ready to help you with any assistan
 5. BerqWP speed optimization results comparison.
 
 == Changelog ==
+
+= 1.7.8 =
+* [Improvement] Up to 80% faster loading for cached pages.
+* [Improvement] Better support for LiteSpeed hosting.
 
 = 1.7.7 =
 * [Improvement] Better security, secured API requests.

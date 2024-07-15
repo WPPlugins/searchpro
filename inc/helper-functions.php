@@ -32,12 +32,12 @@ function berqwp_get_page_params($slug, $is_forced = false) {
 
     $cache_directory = optifer_cache . '/html/';
     $cache_file = $cache_directory . $slug_md5 . '.html';
-    $key = uniqid();
+    $key = '';
 
-    if (!file_exists($cache_file)) {
-        // Priority 1
-        $key = '';
-    }
+    // if (!file_exists($cache_file)) {
+    //     // Priority 1
+    //     $key = '';
+    // }
 
     $optimization_mode = get_option('berq_opt_mode');
 
@@ -117,6 +117,13 @@ function warmup_cache_by_slug($slug, $is_forced = false)
     $cache_directory = optifer_cache . '/html/';
     $cache_file = $cache_directory . $slug_md5 . '.html';
     $cache_life_span = time() - (20 * 60 * 60);
+
+    // Return if page is excluded from cache
+    $pages_to_exclude = get_option('berq_exclude_urls', []);
+
+    if (in_array(home_url() . $slug, $pages_to_exclude)) {
+        return;
+    }
     
     // Hook to modify cache lifespan
     $cache_life_span = apply_filters('berqwp_cache_lifespan', $cache_life_span);
@@ -126,7 +133,7 @@ function warmup_cache_by_slug($slug, $is_forced = false)
     }
 
     // API endpoint URL
-    $api_endpoint = 'https://boost.berqwp.com/photon/?t='.time();
+    $api_endpoint = 'https://boost.berqwp.com/photon/';
     
     if (get_site_url() == 'http://berq-test.local') {
         $api_endpoint = 'http://dev-berqwp.local/photon/';

@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) exit;
     <div class="berq-info-box">
         <h3 class="berq-box-title"><?php esc_html_e('Optimization Mode', 'searchpro'); ?></h3>
         <div class="berq-box-content">
-            <p style="margin-bottom:20px"><?php esc_html_e("Optimization modes are the current settings that allow a user to prioritize website stability or optimization score.", 'searchpro'); ?> <a href="https://berqwp.com/help-center/berqwp-optimization-modes/" target="_blank"><?php esc_html_e("Learn more", 'searchpro'); ?></a> </p>
+            <p style="margin-bottom:20px"><?php esc_html_e("Optimization modes are optimization presets that allow you to balance your website between the best optimization score and website functionality stability.", 'searchpro'); ?> <a href="https://berqwp.com/help-center/berqwp-optimization-modes/" target="_blank"><?php esc_html_e("Learn more", 'searchpro'); ?></a> </p>
             <div class="optimzation-slider">
                 <input id="berq_opt_mode" name="berq_opt_mode" type="text" value="<?php echo esc_attr( get_option('berq_opt_mode') ); ?>" style="display:none" />
             </div>
@@ -103,8 +103,7 @@ if (!defined('ABSPATH')) exit;
     <div class="berq-info-box">
         <h3 class="berq-box-title"><?php esc_html_e('Sandbox', 'searchpro'); ?></h3>
         <div class="berq-box-content">
-            <p><?php esc_html_e("The Sandbox feature allows you to test BerqWP's optimizations without impacting real
-                visitors.", 'searchpro'); ?> <a href="https://berqwp.com/help-center/sandbox-mode-and-how-to-use-it/" target="_blank"><?php esc_html_e("Learn more", 'searchpro'); ?></a> </p>
+            <p><?php esc_html_e("The Sandbox feature allows you to test BerqWP's optimizations without impacting real visitors. Note that pages will load slower when sandbox mode is enabled.", 'searchpro'); ?> <a href="https://berqwp.com/help-center/sandbox-mode-and-how-to-use-it/" target="_blank"><?php esc_html_e("Learn more", 'searchpro'); ?></a> </p>
             <label class="berq-check">
                 <input type="checkbox" name="berqwp_enable_sandbox" <?php checked(1, get_option('berqwp_enable_sandbox'), true); ?>>
                 <?php esc_html_e('Enable sandbox', 'searchpro'); ?>

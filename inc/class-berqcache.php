@@ -8,460 +8,6 @@ if (!class_exists('berqCache')) {
         public $cache_file;
         public $max_page_per_batch = 5;
 
-        // Special Thanks: https://github.com/mpchadwick/tracking-query-params-registry/blob/master/_data/params.csv
-        public $ignored_query_params = [
-            'Browser',
-            'C',
-            'GCCON',
-            'MCMP',
-            'MarketPlace',
-            'PD',
-            'Refresh',
-            'Sens',
-            'ServiceVersion',
-            'Source',
-            'Topic',
-            '__WB_REVISION__',
-            '__cf_chl_jschl_tk__',
-            '__d',
-            '__hsfp',
-            '__hssc',
-            '__hstc',
-            '__s',
-            '_branch_match_id',
-            '_bta_c',
-            '_bta_tid',
-            '_com',
-            '_escaped_fragment_',
-            '_ga',
-            '_ga-ft',
-            '_gl',
-            '_hsmi',
-            '_ke',
-            '_kx',
-            '_paged',
-            '_sm_byp',
-            '_sp',
-            '_szp',
-            '_thumbnail_id',
-            '3x',
-            'a',
-            'a_k',
-            'ac',
-            'acpage',
-            'action-box',
-            'action_object_map',
-            'action_ref_map',
-            'action_type_map',
-            'activecampaign_id',
-            'ad',
-            'ad_frame_full',
-            'ad_frame_root',
-            'ad_name',
-            'adclida',
-            'adid',
-            'adlt',
-            'adsafe_ip',
-            'adset_name',
-            'advid',
-            'aff_sub2',
-            'afftrack',
-            'afterload',
-            'ak_action',
-            'alt_id',
-            'am',
-            'amazingmurphybeds',
-            'amp;',
-            'amp;amp',
-            'amp;amp;amp',
-            'amp;amp;amp;amp',
-            'amp;utm_campaign',
-            'amp;utm_medium',
-            'amp;utm_source',
-            'amp%3Butm_content',
-            'ampStoryAutoAnalyticsLinker',
-            'ampstoryautoanalyticslinke',
-            'an',
-            'ap',
-            'ap_id',
-            'apif',
-            'apipage',
-            'as_occt',
-            'as_q',
-            'as_qdr',
-            'askid',
-            'atFileReset',
-            'atfilereset',
-            'aucid',
-            'auct',
-            'audience',
-            'author',
-            'awt_a',
-            'awt_l',
-            'awt_m',
-            'b2w',
-            'back',
-            'bannerID',
-            'blackhole',
-            'blockedAdTracking',
-            'blog-reader-used',
-            'blogger',
-            'body',
-            'br',
-            'bsft_aaid',
-            'bsft_clkid',
-            'bsft_eid',
-            'bsft_ek',
-            'bsft_lx',
-            'bsft_mid',
-            'bsft_mime_type',
-            'bsft_tv',
-            'bsft_uid',
-            'bvMethod',
-            'bvTime',
-            'bvVersion',
-            'bvb64',
-            'bvb64resp',
-            'bvplugname',
-            'bvprms',
-            'bvprmsmac',
-            'bvreqmerge',
-            'cacheburst',
-            'campaign',
-            'campaign_id',
-            'campaign_name',
-            'campid',
-            'catablog-gallery',
-            'channel',
-            'checksum',
-            'ck_subscriber_id',
-            'cmplz_region_redirect',
-            'cmpnid',
-            'cn-reloaded',
-            'code',
-            'comment',
-            'content_ad_widget',
-            'cost',
-            'cr',
-            'crl8_id',
-            'crlt.pid',
-            'crlt_pid',
-            'crrelr',
-            'crtvid',
-            'ct',
-            'cuid',
-            'daksldlkdsadas',
-            'dcc',
-            'dfp',
-            'dm_i',
-            'domain',
-            'dosubmit',
-            'dsp_caid',
-            'dsp_crid',
-            'dsp_insertion_order_id',
-            'dsp_pub_id',
-            'dsp_tracker_token',
-            'dt',
-            'dur',
-            'durs',
-            'e',
-            'ee',
-            'ef_id',
-            'el',
-            'emailID',
-            'env',
-            'epik',
-            'erprint',
-            'et_blog',
-            'exch',
-            'externalid',
-            'fb_action_ids',
-            'fb_action_types',
-            'fb_ad',
-            'fb_source',
-            'fbclid',
-            'fbzunique',
-            'fg-aqp',
-            'fireglass_rsn',
-            'firstName',
-            'fo',
-            'fp_sid',
-            'fpa',
-            'fref',
-            'fs',
-            'furl',
-            'fwp_lunch_restrictions',
-            'ga_action',
-            'gclid',
-            'gclsrc',
-            'gdffi',
-            'gdfms',
-            'gdftrk',
-            'gf_page',
-            'gidzl',
-            'goal',
-            'gooal',
-            'gpu',
-            'gtVersion',
-            'haibwc',
-            'hash',
-            'hc_location',
-            'hemail',
-            'hid',
-            'highlight',
-            'hl',
-            'home',
-            'hsa_acc',
-            'hsa_ad',
-            'hsa_cam',
-            'hsa_grp',
-            'hsa_kw',
-            'hsa_mt',
-            'hsa_net',
-            'hsa_src',
-            'hsa_tgt',
-            'hsa_ver',
-            'ias_campId',
-            'ias_chanId',
-            'ias_dealId',
-            'ias_dspId',
-            'ias_impId',
-            'ias_placementId',
-            'ias_pubId',
-            'ical',
-            'ict',
-            'ie',
-            'igshid',
-            'im',
-            'ipl',
-            'jw_start',
-            'jwsource',
-            'k',
-            'key1',
-            'key2',
-            'klaviyo',
-            'ksconf',
-            'ksref',
-            'l',
-            'label',
-            'lang',
-            'ldtag_cl',
-            'level1',
-            'level2',
-            'level3',
-            'level4',
-            'limit',
-            'lng',
-            'load_all_comments',
-            'lt',
-            'ltclid',
-            'ltd',
-            'lucky',
-            'm',
-            'm?sales_kw',
-            'matomo_campaign',
-            'matomo_cid',
-            'matomo_content',
-            'matomo_group',
-            'matomo_keyword',
-            'matomo_medium',
-            'matomo_placement',
-            'matomo_source',
-            'max-results',
-            'mc_cid',
-            'mc_eid',
-            'mdrv',
-            'mediaserver',
-            'memset',
-            'mibextid',
-            'mkcid',
-            'mkevt',
-            'mkrid',
-            'mkwid',
-            'mkt_tok',
-            'ml_subscriber',
-            'ml_subscriber_hash',
-            'mobileOn',
-            'mode',
-            'moderation-hash',
-            'modernpatio',
-            'month',
-            'msID',
-            'msclkid',
-            'msg',
-            'mtm_campaign',
-            'mtm_cid',
-            'mtm_content',
-            'mtm_group',
-            'mtm_keyword',
-            'mtm_medium',
-            'mtm_placement',
-            'mtm_source',
-            'murphybedstoday',
-            'mwprid',
-            'n',
-            'name',
-            'native_client',
-            'navua',
-            'nb',
-            'nb_klid',
-            'nowprocketcache',
-            'o',
-            'okijoouuqnqq',
-            'org',
-            'pa_service_worker',
-            'partnumber',
-            'pcmtid',
-            'pcode',
-            'pcrid',
-            'pfstyle',
-            'phrase',
-            'pid',
-            'piwik_campaign',
-            'piwik_keyword',
-            'piwik_kwd',
-            'pk_campaign',
-            'pk_keyword',
-            'pk_kwd',
-            'placement',
-            'plat',
-            'platform',
-            'playsinline',
-            'position',
-            'pp',
-            'pr',
-            'preview',
-            'preview_id',
-            'preview_nonce',
-            'prid',
-            'print',
-            'q',
-            'q1',
-            'qsrc',
-            'r',
-            'rd',
-            'rdt_cid',
-            'redig',
-            'redir',
-            'ref',
-            'reftok',
-            'relatedposts_hit',
-            'relatedposts_origin',
-            'relatedposts_position',
-            'remodel',
-            'replytocom',
-            'rest_route',
-            'reverse-paginate',
-            'rid',
-            'rnd',
-            'rndnum',
-            'robots_txt',
-            'rq',
-            'rsd',
-            's_kwcid',
-            'sa',
-            'safe',
-            'said',
-            'sales_cat',
-            'sales_kw',
-            'sb_referer_host',
-            'scrape',
-            'script',
-            'scrlybrkr',
-            'search',
-            'sellid',
-            'sersafe',
-            'sfn_data',
-            'sfn_trk',
-            'sfns',
-            'sfw',
-            'sha1',
-            'share',
-            'shared',
-            'showcomment',
-            'showComment',
-            'si',
-            'sid',
-            'sid1',
-            'sid2',
-            'sidewalkShow',
-            'sig',
-            'site',
-            'site_id',
-            'siteid',
-            'slicer1',
-            'slicer2',
-            'source',
-            'spref',
-            'spvb',
-            'sra',
-            'src',
-            'srk',
-            'srp',
-            'ssp_iabi',
-            'ssts',
-            'stylishmurphybeds',
-            'subId1 ',
-            'subId2 ',
-            'subId3',
-            'subid',
-            'swcfpc',
-            'tail',
-            'teaser',
-            'test',
-            'timezone',
-            'toWww',
-            'triplesource',
-            'trk_contact',
-            'trk_module',
-            'trk_msg',
-            'trk_sid',
-            'tsig',
-            'turl',
-            'u',
-            'unapproved',
-            'up_auto_log',
-            'upage',
-            'updated-max',
-            'uptime',
-            'us_privacy',
-            'usegapi',
-            'userConsent',
-            'usqp',
-            'utm',
-            'utm_campa',
-            'utm_campaign',
-            'utm_content',
-            'utm_expid',
-            'utm_id',
-            'utm_medium',
-            'utm_reader',
-            'utm_referrer',
-            'utm_source',
-            'utm_sq',
-            'utm_ter',
-            'utm_term',
-            'v',
-            'vc',
-            'vf',
-            'vgo_ee',
-            'vp',
-            'vrw',
-            'vz',
-            'wbraid',
-            'webdriver',
-            'wing',
-            'wpdParentID',
-            'wpmp_switcher',
-            'wref',
-            'wswy',
-            'wtime',
-            'x',
-            'zMoatImpID',
-            'zarsrc',
-            'zeffdn'
-        ];
-
         function __construct()
         {
 
@@ -510,7 +56,7 @@ if (!class_exists('berqCache')) {
         }
 
         function ingore_tracking_params($tracking_params) {
-            $tracking_params = array_merge($tracking_params, $this->ignored_query_params);
+            $tracking_params = array_merge($tracking_params, ignoreParams::$query_params);
             return $tracking_params;
         }
 
@@ -567,8 +113,13 @@ if (!class_exists('berqCache')) {
 
         function warmup_queue()
         {
+            $wp_content_adv_cache = ABSPATH . 'wp-content/advanced-cache.php';
+            $bwp_adv_cache = optifer_PATH . 'advanced-cache.php';
 
-            if (!file_exists(ABSPATH . 'wp-content/advanced-cache.php')) {
+            if (
+                (!file_exists($wp_content_adv_cache) && get_option('berqwp_enable_sandbox') !== 1)
+                || (file_exists($wp_content_adv_cache) && md5_file($wp_content_adv_cache) !== md5_file($bwp_adv_cache))
+                ) {
                 // Specify the drop-in file path
                 $dropin_file = ABSPATH . 'wp-content/advanced-cache.php';
 
@@ -584,6 +135,10 @@ if (!class_exists('berqCache')) {
                 if (function_exists('wp_cache_flush')) {
                     wp_cache_flush(); // Clear the entire object cache.
                 }
+            }
+
+            if (get_option('berqwp_enable_sandbox') == 1 && file_exists($wp_content_adv_cache)) {
+                unlink($wp_content_adv_cache);
             }
 
             if (false === as_has_scheduled_action('warmup_cache_by_slug')) {
@@ -819,11 +374,22 @@ if (!class_exists('berqCache')) {
             }
         }
 
+        static function is_cache_file_expired($cache_file) {
+            $cache_max_life = filemtime($cache_file) + (20 * 60 * 60);
+            
+            // is still valide
+            if ($cache_max_life > time()) {
+                return false;
+            }
+
+            return true;
+        }
+
 
         function html_cache()
         {
             // Check if the current user is logged in or if it's a POST request
-            if (is_user_logged_in() || $_SERVER['REQUEST_METHOD'] === 'POST' || is_admin()) {
+            if (is_user_logged_in() || $_SERVER['REQUEST_METHOD'] === 'POST') {
                 return;
             }
 
@@ -905,7 +471,7 @@ if (!class_exists('berqCache')) {
             
             if (!isset($_GET['creating_cache'])) {
                 if (strpos($slug, '?creating_cache') === false) {
-                    $page_modified_time = berqwp_get_last_modified_timestamp();
+                    // $page_modified_time = berqwp_get_last_modified_timestamp();
                     $cache_life_span = time() - (20 * 60 * 60);
                     
                     // Hook to modify cache lifespan
@@ -919,23 +485,22 @@ if (!class_exists('berqCache')) {
 
                     if (
                         !file_exists($cache_file) ||
-                        (file_exists($cache_file) && filemtime($cache_file) < $cache_life_span) ||
-                        (file_exists($cache_file) && !empty($page_modified_time) && $page_modified_time > filemtime($cache_file))
+                        (file_exists($cache_file) && $this->is_cache_file_expired($cache_file)) 
+                        // || (file_exists($cache_file) && !empty($page_modified_time) && $page_modified_time > filemtime($cache_file))
                     ) {
 
                         global $berq_log;
                         $startTime = microtime(true);
 
-                        warmup_cache_by_slug($slug);
-                        // $args = array(
-                        //     'blocking' => false,
-                        //     'timeout' => 0.01,
-                        //     'body' => array(
-                        //         'slug' => $slug,
-                        //     ),
-                        // );
+                        $args = array(
+                            'blocking' => false,
+                            'timeout' => 0.01,
+                            'body' => array(
+                                'slug' => $slug,
+                            ),
+                        );
 
-                        // wp_remote_post(get_site_url() . '/wp-json/optifer/v1/warmup-cache', $args);
+                        wp_remote_post(get_site_url() . '/wp-json/optifer/v1/warmup-cache', $args);
 
                         // Get end time
                         $endTime = microtime(true);
@@ -1036,6 +601,17 @@ if (!class_exists('berqCache')) {
                 $url = trailingslashit(get_permalink());
                 $slug = str_replace(home_url(), '', $url);
                 $post_data = berqwp_get_page_params($slug);
+
+                // Skip if page is excluded from cache
+                $pages_to_exclude = get_option('berq_exclude_urls', []);
+
+                if (in_array($url, $pages_to_exclude)) {
+                    continue;
+                }
+
+                if (berqwp_is_slug_excludable($slug)) {
+                    continue;
+                }
 
                 // Attempt to retrieve the cached HTML from the cache directory
                 $cache_directory = optifer_cache . '/html/';
