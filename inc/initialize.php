@@ -10,7 +10,7 @@ if (get_option('berqwp_webp_max_width') == null) {
 }
 
 if (get_option('berqwp_webp_quality') == null) {
-    update_option('berqwp_webp_quality', 90);
+    update_option('berqwp_webp_quality', 80);
 }
 
 if (get_option('berqwp_image_lazyloading') == null) {
@@ -26,7 +26,7 @@ if (get_option('berqwp_enable_cdn') == null) {
 }
 
 if (get_option('berqwp_preload_fontfaces') == null) {
-    update_option('berqwp_preload_fontfaces', 0);
+    update_option('berqwp_preload_fontfaces', 1);
 }
 
 if (get_option('berqwp_disable_emojis') == null) {
@@ -50,7 +50,7 @@ if (get_option('berqwp_interaction_delay') == null) {
 }
 
 if (get_option('berq_opt_mode') == null) {
-    update_option('berq_opt_mode', 4);
+    update_option('berq_opt_mode', 3);
 }
 
 if (get_option('berqwp_optimize_post_types') == null) {

@@ -257,8 +257,8 @@ if (!class_exists('berqWP')) {
 				set_transient( 'bqwp_hide_feedback_notice', true, WEEK_IN_SECONDS );
 			}
 
-			if (isset($_GET['page']) && $_GET['page'] == 'berqwp' && !get_transient( 'bqwp_hide_feedback_notice' )) {
-				$notice = '<div class="notice notice-info bwp_feedback" style="display:none">';
+			if (isset($_GET['page']) && $_GET['page'] == 'berqwp' && !get_transient( 'bqwp_hide_feedback_notice' ) && $this->is_key_verified) {
+				$notice = '<div class="notice notice-info bwp_feedback">';
 				$notice .= '<p>';
 				$notice .= __('🎉 <b>Loving BerqWP\'s performance? 🚀</b> Show some love and help us grow 👉 - <a href="https://wordpress.org/support/plugin/searchpro/reviews/#new-post" target="_blank">Rate BerqWP Plugin</a>. Your insights shape our journey.', 'searchpro');
 				$notice .= '<a href="'.get_admin_url().'admin.php?page=berqwp&dismiss_feedback" style="display: table;margin-left: 50px;color: #212121;display: table;">Dismiss</a>';

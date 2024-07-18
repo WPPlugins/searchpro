@@ -3,7 +3,7 @@
  * Plugin Name:       BerqWP
  * Plugin URI:        https://berqwp.com
  * Description:       Automatically pass Core Web Vitals for WordPress and boost your speed score to 90+ for both mobile and desktop without any technical skills.
- * Version:           1.7.8
+ * Version:           1.7.9
  * Requires at least: 5.3
  * Requires PHP:      7.4
  * Author:            Berqier Ltd
@@ -28,7 +28,7 @@ if (class_exists('berqWP')) {
 }
 
 if (!defined('BERQWP_VERSION')) {
-	define('BERQWP_VERSION', '1.7.8');
+	define('BERQWP_VERSION', '1.7.9');
 }
 
 if (!defined('optifer_PATH')) {

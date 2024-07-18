@@ -2,8 +2,8 @@
 Contributors: thevisionofhamza
 Tags: core web vitals, cache, cdn, critical css, speed
 Requires at least: 5.3
-Tested up to: 6.5.5
-Stable tag: 1.7.8
+Tested up to: 6.6
+Stable tag: 1.7.9
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -156,6 +156,11 @@ No worries, we have a dedicated support team ready to help you with any assistan
 5. BerqWP speed optimization results comparison.
 
 == Changelog ==
+
+= 1.7.9 =
+* [Improvement] Decreased cache lifespan to a maximum of 10 hours.
+* [Improvement] Default optimization mode switched to "Blaze".
+* [Improvement] Font preloading is now enabled by default.
 
 = 1.7.8 =
 * [Improvement] Up to 80% faster loading for cached pages.

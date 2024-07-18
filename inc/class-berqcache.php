@@ -25,6 +25,7 @@ if (!class_exists('berqCache')) {
 
                 $this->delete_cache_files();
                 update_option('berqwp_site_url', home_url());
+                delete_transient( 'berq_lic_response_cache' );
             }
 
             global $berqwp_is_dropin;
@@ -375,7 +376,7 @@ if (!class_exists('berqCache')) {
         }
 
         static function is_cache_file_expired($cache_file) {
-            $cache_max_life = filemtime($cache_file) + (20 * 60 * 60);
+            $cache_max_life = filemtime($cache_file) + (10 * 60 * 60);
             
             // is still valide
             if ($cache_max_life > time()) {
@@ -472,7 +473,7 @@ if (!class_exists('berqCache')) {
             if (!isset($_GET['creating_cache'])) {
                 if (strpos($slug, '?creating_cache') === false) {
                     // $page_modified_time = berqwp_get_last_modified_timestamp();
-                    $cache_life_span = time() - (20 * 60 * 60);
+                    $cache_life_span = time() - (10 * 60 * 60);
                     
                     // Hook to modify cache lifespan
                     $cache_life_span = apply_filters('berqwp_cache_lifespan', $cache_life_span);
@@ -619,16 +620,15 @@ if (!class_exists('berqCache')) {
                 // Generate a unique cache key based on the current page URL
                 $cache_key = md5($slug);
                 $cache_file = $cache_directory . $cache_key . '.html';
-
                 $page_modified_time = berqwp_get_last_modified_timestamp();
-                $cache_life_span = time() - (20 * 60 * 60);
+                $cache_life_span = time() - (10 * 60 * 60);
 
                 // Hook to modify cache lifespan
                 $cache_life_span = apply_filters('berqwp_cache_lifespan', $cache_life_span);
 
                 if (
                     !file_exists($cache_file) ||
-                    (file_exists($cache_file) && filemtime($cache_file) < $cache_life_span) ||
+                    ($this->is_cache_file_expired($cache_file)) ||
                     (file_exists($cache_file) && !empty($page_modified_time) && $page_modified_time > filemtime($cache_file))
                 ) {
                     $httpMulti->addRequest('POST', $api_endpoint, $post_data);

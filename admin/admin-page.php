@@ -104,6 +104,7 @@ $cached_pages = bwp_cached_pages_count();
 <script>
     (function ($) {
         $(document).ready(function () {
+            $('.bwp_feedback').hide();
             let berq_nounce = '<?php echo esc_html(wp_create_nonce('wp_rest')); ?>';
 
             function numberWithCommas(x) {
@@ -126,7 +127,7 @@ $cached_pages = bwp_cached_pages_count();
             let opt_slider = new Slider('#berq_opt_mode', {
                 // min: 5, 
                 // max: 30, 
-                value: '<?php echo esc_html(get_option('berq_opt_mode', 4)); ?>',
+                value: '<?php echo esc_html(get_option('berq_opt_mode', 3)); ?>',
                 ticks_labels: ['Basic', 'Medium', 'Blaze', 'Aggressive'],
                 ticks: [1, 2, 3, 4],
                 // ticks_positions: [0, 50, 100],

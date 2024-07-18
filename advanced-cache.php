@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' && !bwp_is_user_logged_in() && !bwp_is
     $cache_directory = ABSPATH . '/wp-content/cache/berqwp/html/';
     $cache_file = $cache_directory . $cache_key . '.html';
     $gzip_support = function_exists('gzencode') && isset($_SERVER['HTTP_ACCEPT_ENCODING']) && strpos($_SERVER['HTTP_ACCEPT_ENCODING'], 'gzip') !== false;
-    $cache_max_life = @filemtime($cache_file) + (20 * 60 * 60);
+    $cache_max_life = @filemtime($cache_file) + (10 * 60 * 60);
 
     if (file_exists($cache_file) && $cache_max_life > time()) {
         if ($gzip_support && file_exists($cache_directory . $cache_key . '.gz')) {
